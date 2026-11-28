@@ -19,12 +19,14 @@ describe('SEO loaders [SEO-R6, R15, R18]', () => {
     expect(mockFetch).toHaveBeenCalledWith(expect.objectContaining({ tags: ['siteSettings'] }));
   });
 
-  it('getRoutableDocs includes registered pages and services with collection tags [PB-R5, SERVICES-R5]', async () => {
-    mockFetch.mockResolvedValueOnce([{ _type: 'page', slug: 'about', title: withStega('About') }]);
+  it('getRoutableDocs fetches published pages and services with collection tags [PB-R5, SERVICES-R5, ABOUT-R4, ABOUT-R5]', async () => {
+    mockFetch.mockClear();
+    mockPublishedFetch.mockResolvedValueOnce([{ _type: 'page', slug: 'about', title: withStega('About') }]);
     await expect(getRoutableDocs()).resolves.toEqual([{ _type: 'page', slug: 'about', title: 'About' }]);
-    expect(mockFetch).toHaveBeenCalledWith(
+    expect(mockPublishedFetch).toHaveBeenCalledWith(
       expect.objectContaining({ params: { types: ['page', 'service'] }, tags: ['siteSettings', 'page', 'service'] }),
     );
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it('getSiteSeo can fetch published settings without the draft-aware loader [SEO-R9]', async () => {
@@ -63,7 +65,7 @@ describe('SEO loaders [SEO-R6, R15, R18]', () => {
     mockPublishedFetch.mockRejectedValue(new Error('network down'));
     await expect(getSiteSeo()).resolves.toBeNull();
     await expect(getSiteSeo({ publishedOnly: true })).resolves.toBeNull();
-    await expect(getRoutableDocs()).resolves.toEqual([]);
+    await expect(getRoutableDocs()).rejects.toThrow('network down');
     await expect(getOgTitle('service', 'x')).resolves.toBeNull();
     await expect(getHomeFaqs()).resolves.toEqual([]);
     mockFetch.mockReset();

@@ -1,6 +1,6 @@
 # Constitution — Wy'east Digital Studio website
 
-**Status:** Approved · **Version:** 3.0.0
+**Status:** Approved · **Version:** 4.0.0
 
 These principles override any individual spec, plan, or task. If a spec conflicts with the constitution, the constitution wins. Change it only through an amendment that the owner approves (see the end of this file).
 
@@ -15,10 +15,10 @@ The site is the studio's primary **lead-generation** tool. It shows small busine
 ## 2. Brand and voice
 
 - Voice: **bespoke, crafted, Pacific Northwest, approachable, professional.** Write in plain language, avoid jargon, and keep a warm but confident tone.
-- Visual design follows the Figma file. Figma is the source of truth for layout, spacing, and type, and the `Wy'east` design tokens are the source of truth for color and radius.
+- Visual design follows the existing site design system and owner-approved feature references for layout, spacing, and type. The `Wy'east` design tokens are the source of truth for color and radius.
 - Use only design tokens (`bg-background`, `text-primary`, `rounded-lg`, …). Raw hex, OKLCH, or arbitrary values in components are prohibited unless the plan justifies them.
 - Light and dark themes are both first-class and must be verified in both modes. The default follows the OS preference (`prefers-color-scheme`), and a user toggle overrides it.
-- **Mobile-first.** Base styles target the smallest viewport (375 px), and larger layouts are added with `sm:`/`md:`/`lg:`/`xl:` min-width breakpoints. Desktop-first `max-*` overrides need a justification in the plan. Specs and Figma reviews start at mobile.
+- **Mobile-first.** Base styles target the smallest viewport (375 px), and larger layouts are added with `sm:`/`md:`/`lg:`/`xl:` min-width breakpoints. Desktop-first `max-*` overrides need a justification in the plan. Specs and design reviews start at mobile.
 
 ## 3. Technology stack
 
@@ -99,7 +99,7 @@ A task is done only when **all** of these pass:
 
 A **feature** is done when all its tasks are done and it has passed the **UX review**:
 
-- An AI review agent captures screenshots at 375, 768, 1280, and 1920 px in light and dark mode, then compares them to the spec's UX checklist and the Figma frames.
+- An AI review agent captures screenshots at 375, 768, 1280, and 1920 px in light and dark mode, then compares them to the spec's UX checklist and the owner-approved feature references.
 - Findings are recorded in `specs/NNN-feature/review/`. Blocking findings are fixed.
 - **The owner signs off.**
 
@@ -124,5 +124,6 @@ Propose amendments by editing this file in a PR or task with the reason stated. 
 
 ### Amendment log
 
+- **4.0.0 (2026-11-28):** §§2 and 9 replace Figma as the design and UX-review reference with the existing site design system, design tokens, and owner-approved feature references. Screenshot review, the UX checklist, and owner sign-off remain required. Approved by the owner; Figma is no longer used.
 - **3.0.0 (2026-11-18):** §6 adds an owner-approved exception solely for the intentionally noindex page-builder demo. Lighthouse's weighted `is-crawlable` audit necessarily fails on noindex, so a four-category 100 gate contradicts PB-R23. All other applicable SEO audits remain blocking, as do the other three category scores and Home's four-category 100 gate. The major version records the redefined performance-audit principle.
 - **2.0.0 (2026-11-18):** §4 replaces the hybrid model (fixed templates for core pages, page builder for landing pages) with the page builder for every page. Reason: owner decision Q-A in [004 Page builder](./004-page-builder/spec.md).

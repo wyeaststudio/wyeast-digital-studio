@@ -24,13 +24,8 @@ export async function getSiteSeo({ publishedOnly = false }: { publishedOnly?: bo
 export async function getRoutableDocs(): Promise<RoutableDoc[]> {
   const types = routableTypes();
   if (types.length === 0) return [];
-  try {
-    const docs = await sanityFetch({ query: ROUTABLE_DOCS_QUERY, params: { types }, tags: ['siteSettings', ...types] });
-    return stegaClean(docs);
-  } catch (error) {
-    console.error('Failed to load routable documents from Sanity', error);
-    return [];
-  }
+  const docs = await sanityFetchPublished({ query: ROUTABLE_DOCS_QUERY, params: { types }, tags: ['siteSettings', ...types] });
+  return stegaClean(docs);
 }
 
 /** Published title for a document's social card, or null if it is missing or noindex (SEO-R9). */

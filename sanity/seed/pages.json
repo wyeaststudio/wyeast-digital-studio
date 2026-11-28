@@ -352,6 +352,67 @@
     ]
   },
   {
+    "_id": "about",
+    "_type": "page",
+    "title": "About",
+    "slug": { "_type": "slug", "current": "about" },
+    "seo": {
+      "_type": "seo",
+      "title": "About Wy'east Digital Studio",
+      "description": "Meet Kelly Gibbens, founder of Wy'east Digital Studio, a Portland-area boutique studio creating custom, accessible, modern websites."
+    },
+    "sections": [
+      {
+        "_key": "meet-kelly",
+        "_type": "richTextSection",
+        "surface": "background",
+        "heading": "Meet Kelly",
+        "body": [
+          { "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east Digital Studio is a solo boutique web design and development studio founded by Kelly Gibbens. As founder, designer, and developer, Kelly creates custom, modern websites with accessibility and performance in mind." }
+          ] }
+        ]
+      },
+      {
+        "_key": "why-wyeast",
+        "_type": "richTextSection",
+        "surface": "card",
+        "heading": "Why Wy'east",
+        "body": [
+          { "_key": "story", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "After more than 10 years in enterprise development, Kelly started Wy'east to bring that experience to people who need a website. Based in the Portland metro area, the studio welcomes clients with different needs and considers projects on a case-by-case basis." }
+          ] }
+        ]
+      },
+      {
+        "_key": "approach",
+        "_type": "richTextSection",
+        "surface": "background",
+        "heading": "A thoughtful foundation",
+        "body": [
+          { "_key": "services", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east offers custom design with a focus on fast, accessible, modern websites. The studio also works with search engine optimization (SEO), answer engine optimization (AEO), and generative engine optimization (GEO) to help make information easier to find and understand." }
+          ] },
+          { "_key": "lighthouse", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east aims for Lighthouse scores of 95 or higher as a project target, not a guarantee. Results can vary by project." }
+          ] }
+        ]
+      },
+      {
+        "_key": "about-next-step",
+        "_type": "ctaBannerSection",
+        "surface": "primary",
+        "heading": "Take the next step",
+        "body": "Booking details are coming soon. Visit the Home page for the latest information.",
+        "cta": {
+          "_type": "labelledLink",
+          "label": "Booking details coming soon",
+          "link": { "_type": "siteLink", "href": "/#booking" }
+        }
+      }
+    ]
+  },
+  {
     "_id": "testimonial-placeholder",
     "_type": "testimonial",
     "quote": "Placeholder: this is an example testimonial for testing the page builder. It is not a real client endorsement and must be replaced before launch.",
