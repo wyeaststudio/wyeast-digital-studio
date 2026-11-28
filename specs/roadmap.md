@@ -4,6 +4,8 @@
 
 Features are built in this order. Each one goes through the spec → plan → tasks → implement → UX review flow described in [README.md](./README.md).
 
+**Owner direction for 007–009 (2026-11-28):** There are no dedicated designs yet. Create the page designs using the best available visual design agent and the existing Figma design system, and seed provisional copy. Preserve existing editor content when seeding. This direction does not approve each feature's spec, plan, tasks, operational claims, or final copy; those follow the normal approval gates. Final UX review and launch approval remain in 011.
+
 | # | Feature | Depends on | Status |
 | --- | --- | --- | --- |
 | 001 | **Foundation**: testing toolchain (Vitest, Playwright, axe, Lighthouse CI), fonts, theme toggle, TypeGen, Sanity Visual Editing and draft mode, the `.dark` class wired through `next-themes` | — | In progress |
@@ -12,7 +14,7 @@ Features are built in this order. Each one goes through the spec → plan → ta
 | 004 | **Page builder**: section block library (hero, trust bar, feature grid, CTA banner, process steps, FAQ, rich text, testimonials), the `page` type, and the Home page singleton | 002, 003 | Phases A–D implemented; automated gate passed; UX review and owner sign-off pending (authenticated Presentation checks owner-deferred, 2026-11-18) |
 | 005 | **Home page**: realistic interim copy on the page builder, final copy/photo approval before launch readiness, and the booking section from 009 (copy-only placeholder until then) | 004; 009 for real booking integration | Interim implementation ready to proceed to 006; real booking remains deferred to 009, and final copy/photo approval plus UX testing remain 011 launch gates (owner, 2026-11-19) |
 | 006 | **Services**: overview and service detail pages | 004 | Provisional Phase D content implemented and seeded; final non-UX typecheck blocked by recurring duplicate generated files. Final copy approval and UX testing remain deferred to 011 |
-| 007 | **Process page** (no Figma design yet) | 004 | Not started |
+| 007 | **Process page** (new design needed) | 004 | Specification, plan, and tasks approved; implementation not started |
 | 008 | **About page** | 004 | Not started |
 | 009 | **Contact**: inquiry form with email notification, Google Workspace booking embed, spam protection, and privacy notice | 002, 003 | Not started |
 | 010 | **Accessibility and audit request**: a page detailing the studio's accessibility service, with a form to request an audit of an existing website (reuses the 009 form infrastructure) | 004, 009 | Not started |
