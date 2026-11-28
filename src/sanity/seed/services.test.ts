@@ -6,6 +6,48 @@ import services from '../../../sanity/seed/services.json';
 import { HOME_PAGE_QUERY, PAGE_QUERY, SERVICE_QUERY } from '../queries';
 
 describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES-R2, SERVICES-R7]', () => {
+  it('places the same ordered process on Services without adding a Process destination [PROCESS-R1, PROCESS-R2, PROCESS-R3]', async () => {
+    const [homeResult, servicesResult] = await Promise.all([
+      evaluate(parse(HOME_PAGE_QUERY), { dataset: [...pages, ...services] }),
+      evaluate(parse(PAGE_QUERY), {
+        dataset: [...pages, ...services],
+        params: { slug: 'services' },
+      }),
+    ]);
+    const home = await homeResult.get();
+    const overview = await servicesResult.get();
+    if (!home || !overview) throw new Error('Home or Services fixture is missing');
+
+    const homeProcess = home.sections.find((section: { _type: string }) => section._type === 'processStepsSection');
+    const servicesProcess = overview.sections.find((section: { _type: string }) => section._type === 'processStepsSection');
+    const sectionKeys = overview.sections.map((section: { _key: string }) => section._key);
+
+    expect(sectionKeys.indexOf('process')).toBe(sectionKeys.indexOf('services-list') + 1);
+    expect(sectionKeys.indexOf('process')).toBeLessThan(sectionKeys.indexOf('services-next-step'));
+    expect(servicesProcess).toEqual(homeProcess);
+    expect(servicesProcess.steps.map((step: { title: string }) => step.title)).toEqual([
+      'Discover and plan',
+      'Design and build',
+      'Test and refine',
+      'Launch and hand over',
+    ]);
+    expect(overview.sections.find((section: { _key: string }) => section._key === 'services-next-step')).toMatchObject({
+      _type: 'ctaBannerSection',
+      heading: 'Take the next step',
+      cta: { label: 'Booking details coming soon', href: '/#booking' },
+    });
+    expect(pages.find((document) => document._type === 'page' && document.slug?.current === 'process')).toBeUndefined();
+
+    const navigation = shell.find((document) => document._id === 'navigation');
+    if (!navigation) throw new Error('Navigation fixture is missing');
+    const headerItems = navigation.headerLinks?.flatMap((item) => [
+      { label: item.label, href: item.link.href },
+      ...(item.children?.map((child) => ({ label: child.label, href: child.link.href })) ?? []),
+    ]) ?? [];
+    const footerItems = navigation.footerLinks?.map((item) => ({ label: item.label, href: item.link.href })) ?? [];
+    expect([...headerItems, ...footerItems].some(({ label, href }) => label === 'Process' || href === '/process')).toBe(false);
+  });
+
   it('links the Services overview to every service fixture', async () => {
     const result = await evaluate(parse(PAGE_QUERY), {
       dataset: [...pages, ...services],

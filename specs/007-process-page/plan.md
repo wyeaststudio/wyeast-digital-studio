@@ -1,55 +1,52 @@
-# 007 — Process page: Plan
+# 007 — Process section on Services overview: Plan
 
-**Status:** Approved · **Spec:** [spec.md](./spec.md) · Approved by owner.
+**Status:** Approved · **Spec:** [spec.md](./spec.md) · Revised 2026-11-28.
 
 ## Approach
 
-Create a provisional, mobile-first Process design in the [existing Wy'east Figma file](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio), using its design system and the best available visual design agent. Record links to the resulting mobile and desktop, light and dark frames in the spec before implementing against them. Final visual review, copy approval, and owner UX sign-off remain in 011; the design is not a substitute for that review.
+Reuse the existing `processStepsSection` already shown on Home in the existing `/services` page-builder document. Add the same heading, introduction, four stages, icons, and descriptions to the Services overview after `services-list` and before `services-next-step`. Preserve Home's existing process section and the rest of the Services page.
 
-Use the existing page builder at `/process`: a `page` document, shared shell, existing section renderer, SEO pipeline, and preview/cache paths. Compose a page-specific introduction, four ordered process stages, and a CTA to the Home booking placeholder from existing blocks. Write useful provisional copy without claiming fixed commercial terms or guaranteed outcomes. Use images only if the design needs them; any asset must be licensed or locally created, with alt text or an explicit decorative designation.
+Do not create a `/process` page, navigation link, page-specific SEO, Figma design, new content type, route, or schema field. The `labelledLink` schema/query/rendering change from the superseded Process-page plan is not needed and should be removed as part of this revision.
 
-Add a reusable optional link to the existing process-steps block so Home can link contextually to `/process` without changing Home's seven-section order. Add a primary-navigation link through the existing navigation singleton. Both links are introduced only after the published destination is confirmed. No new standalone page template or contact/booking functionality is planned.
-
-Read the relevant installed Next.js documentation and current Sanity documentation before implementation or CMS mutation. The existing dynamic route uses async `params`, `generateStaticParams`, `notFound()`, and the project's Cache Components handling; preserve those behaviors.
+Before any live Sanity mutation, inspect the published and draft `services` document and its revision. The existing document was created for 006, so `--missing` will not apply. If the owner separately authorizes a live update, use a revision-guarded, field-scoped patch that inserts only the section and preserves all editor-managed content. Stop and ask if the section already exists, the content conflicts, or a safe patch cannot be made.
 
 ## Constitution check
 
 | Principle | How this plan complies |
 | --- | --- |
-| §2 Brand and design | Design in the existing Figma file, starting at mobile; use existing tokens, light and dark themes, and plain-language copy. |
-| §3 Technology and components | Reuse the installed stack and server-rendered page builder; the optional process link remains presentational, with typed query-derived props. |
-| §4 Content model | Use the existing `page`, SEO object, section array, navigation singleton, and Visual Editing. Extend the reusable process block rather than creating a one-off Home template. |
-| §5 Accessibility | Preserve semantic ordered stages and headings, meaningful links, keyboard access, focus, reduced motion, and the 44 px target goal. Axe and manual checks remain required at 011. |
-| §6 Performance | Keep content server-rendered and reuse existing image handling if imagery is needed. Lighthouse and Core Web Vitals targets remain launch gates. |
-| §7 SEO/GEO/AEO | Reuse metadata, canonical, sitemap, `llms.txt`, and applicable visible-content structured data; write direct, clear stage descriptions. |
-| §8 Security and privacy | No forms, new third-party embeds, or personal data collection. |
-| §9 Definition of Done | Run non-UX validation during implementation; browser tests, axe, Lighthouse, manual/visual review and sign-off remain deferred to 011. Tasks requiring these checks remain open until all applicable gates pass. |
+| §2 Brand and design | Reuse the Home process section and the existing Services page patterns, tokens, and responsive layout. No new Figma design is needed. |
+| §3 Technology and components | Reuse the installed page builder, Sanity v6, TypeScript, and existing dependencies; no Next.js route/API change is planned. |
+| §3.1 Presentational components | Reuse the existing presentational `ProcessStepsSection`; keep data in the Services page fixture/document. |
+| §4 Content model | Keep the existing Services `page` document, SEO fields, and ordered section array; add no schema or content type. |
+| §5 Accessibility | Reuse the semantic ordered list, heading structure, keyboard behavior, and focus styling already implemented by the process section. |
+| §6 Performance | Add only one existing server-rendered page section; use the existing Sanity cache and page-builder paths. |
+| §7 SEO/GEO/AEO | Keep `/services` metadata and discovery unchanged; do not add a Process route or metadata record. |
+| §8 Security and privacy | No forms, new origins, or personal data collection. |
+| §9 Definition of Done | Run focused fixture tests, lint, typecheck, and build after task approval. Defer browser/UX checks and owner sign-off to 011. |
 
-## Sanity schema and queries
+## Schema and queries
 
-- Add an optional `labelledLink` to `processStepsSection`; existing documents without it continue to render unchanged. Reuse existing link validation and rendering patterns.
-- Project the optional link in the shared section projection in `src/sanity/queries.ts`, matching the existing flattened link shape. Regenerate Sanity TypeGen types and update affected typed fixtures.
-- Reuse the existing `page` schema, slug, SEO, and section types. No new document type or route-specific query is planned. If the Figma design needs a new block or changes beyond this optional link, stop and seek approval for a plan change.
+- Reuse the existing `processStepsSection` schema, query projection, component, and `page` document.
+- Remove the obsolete `labelledLink` field/projection/rendering/tests from the preceding Process-page implementation and regenerate Sanity TypeGen types.
+- Add no route-specific query or SEO changes.
 
 ## Routes, components, and content
 
 | File or area | Purpose |
 | --- | --- |
-| `src/app/(web)/[slug]/page.tsx`, page loaders and SEO helpers | Reuse the dynamic route, metadata, discovery, preview and cache behavior; test rather than duplicate it. |
-| `src/sanity/schemas/objects/process-steps-section.ts`, `src/sanity/queries.ts`, generated types | Add and project the optional contextual link. |
-| `src/components/sections/process-steps-section.tsx` | Render the optional validated, accessible link using existing shared link patterns; retain existing output when absent. |
-| `sanity/seed/pages.json` | Add a provisional Process page and the Home process-section link for fresh datasets. |
-| `sanity/seed/shell.json` | Add the primary-navigation link for fresh datasets. |
-| `README.md` | Document provisional content, safe setup, and targeted edits for existing datasets. |
+| `sanity/seed/pages.json` | Insert a copy of Home's process section into the existing Services page fixture before its CTA. |
+| `src/sanity/seed/services.test.ts` | Assert section order and Home/Services process content parity while preserving current service cards and CTA. |
+| `src/sanity/schemas/objects/process-steps-section.ts`, `src/sanity/queries.ts`, generated types | Remove only the obsolete optional link extension from the prior scope. |
+| Existing `services` Sanity document | After explicit authorization, add only the section using a revision-guarded patch that preserves editor content. |
 
-Use the Home fixture's four stages as a starting point, with page-specific plain-language descriptions. Use the existing CTA pattern and `/#booking` while 009 is unavailable; coordinate the eventual destination update with 009. Reuse FAQs only where relevant and do not duplicate shared FAQ documents.
+Keep the Services CTA and all other Services sections unchanged.
 
 ## Safe content rollout
 
-- Before writing, inspect the configured dataset for published **and draft** documents with the intended ID and `process` slug, and inspect the relevant Home and navigation fields. Treat collisions or existing editor-owned content as conflicts to resolve with the owner, not as permission to overwrite.
-- Create only a missing Process document with the existing `--missing` workflow. Verify the published document and route are available before introducing links. For an existing Home or navigation singleton, use targeted edits that preserve unrelated fields, sections, array keys, and editor changes; never replace the whole document. Do not overwrite or publish an existing draft as a side effect. If a safe targeted update cannot be made, stop and ask.
-- Fresh-dataset setup must likewise publish the Process page before exposing its navigation and Home links; keep setup repeatable and non-destructive. Confirm no duplicate links are introduced on reruns. If the page is later unpublished, remove its links as part of that change.
-- Record copy and any imagery as provisional, with source and attribution where applicable. Final content and asset approval is part of 011.
+- The Services document already exists in the configured dataset. Read its published and draft state, revision, sections, and target insertion point before writing.
+- After explicit owner authorization, apply a revision-guarded patch that inserts only the new section immediately before `services-next-step`. Preserve all existing fields, section keys, order, and draft content; do not use full-document `--replace` or `--missing` for this existing document.
+- Stop and ask if a process section already exists, the target section differs from the fixture, a draft would be overwritten, or the document changed since inspection.
+- Keep the copy provisional until 011.
 
 ## Dependencies and environment
 
@@ -57,15 +54,14 @@ No new package, environment variable, external origin, or CSP change is planned.
 
 ## Testing strategy
 
-Tests reference `PROCESS-R1`–`PROCESS-R8` where applicable.
+Tests reference `PROCESS-R1`–`PROCESS-R6`.
 
-- **Vitest and fixture checks:** validate Process fixture shape, stage order and safe interim CTA; verify the optional process link renders correctly and the link-absent case is unchanged. Check navigation and Home fixture links, relevant schema/query types, and existing page/SEO regressions.
-- **Non-UX implementation checks:** lint, typecheck, relevant Vitest tests, and build. Investigate the existing 006 duplicate generated-type issue rather than concealing a failure. Verify safe seed behavior and conflict handling in an isolated dataset or equivalent non-destructive test.
-- **011 browser and UX gate:** Playwright covers route, links, headings, metadata, sitemap/`llms.txt`, indexability, draft/published behavior and publish refresh; authenticated Presentation checks cover click-to-edit. Run axe in both themes and Lighthouse 100 for all four categories on mobile and desktop. Complete keyboard, screen-reader, zoom/reflow, reduced-motion and Figma comparison checks at the spec's viewport sizes, then obtain owner sign-off.
+- **Vitest:** verify the Services fixture contains the process section in the correct position, its content matches Home's process section, all four steps remain ordered, and the existing service cards and CTA are unchanged.
+- **Interim checks:** run the focused seed test, lint, typecheck, and build. Regenerate Sanity types after removing the obsolete optional link field.
+- **011 browser and UX gate:** include `/services` with the added process section in Playwright, axe in both themes, Lighthouse, keyboard/screen-reader/zoom/reflow checks, visual comparison, and owner sign-off.
 
 ## Risks and alternatives
 
-- Adding another Home section would change its approved seven-section order; an optional link on the existing process section keeps the link contextual and the order intact.
-- Existing navigation and Home documents may contain editor changes or drafts; a missing-only import cannot update them safely. Use targeted, conflict-aware edits and stop on ambiguity.
-- A design that cannot be represented by the existing blocks requires a reviewed plan update rather than an unapproved one-off implementation.
-- Page availability and navigation can drift after publishing; verify the destination before adding links and remove links if the page is unpublished.
+- A second copy of the process data in the Services page fixture can drift from Home; a focused parity test keeps both copies aligned.
+- The existing Services document contains editor-managed content; use a revision-guarded insertion and stop on conflicts.
+- A standalone Process page and its navigation/SEO/seed work are explicitly rejected by the revised owner direction.

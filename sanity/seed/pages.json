@@ -325,6 +325,19 @@
         ]
       },
       {
+        "_key": "process",
+        "_type": "processStepsSection",
+        "surface": "background",
+        "heading": "From first conversation to launch.",
+        "intro": "A clear process keeps the work focused and helps you know what comes next.",
+        "steps": [
+          { "_key": "discover", "_type": "processStep", "icon": "target", "title": "Discover and plan", "description": "Talk through your goals, your customers, and what your website needs to do. Agree on the scope before we build." },
+          { "_key": "design", "_type": "processStep", "icon": "shapes", "title": "Design and build", "description": "Shape a website around your brand, with clear content and accessibility considered throughout." },
+          { "_key": "test", "_type": "processStep", "icon": "bar-chart", "title": "Test and refine", "description": "Check the details across screen sizes, keyboards, and assistive technology, then refine performance and usability." },
+          { "_key": "launch", "_type": "processStep", "icon": "rocket", "title": "Launch and hand over", "description": "Bring the site online with guidance for managing content and a clear agreement on any ongoing support." }
+        ]
+      },
+      {
         "_key": "services-next-step",
         "_type": "ctaBannerSection",
         "surface": "primary",

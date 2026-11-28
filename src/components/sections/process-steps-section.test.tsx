@@ -18,6 +18,7 @@ describe('ProcessStepsSection [PB-R9, PB-R17]', () => {
     const items = within(list).getAllByRole('listitem');
     expect(items.map((item) => within(item).getByRole('heading', { level: 3 }).textContent)).toEqual(['Audit', 'Build', 'Launch']);
     items.forEach((item, index) => expect(item).toHaveTextContent(`Step 0${index + 1}`));
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
     const arrows = container.querySelectorAll('.lucide-arrow-right');
     expect(arrows).toHaveLength(2);
     arrows.forEach((arrow) => expect(arrow).toHaveAttribute('aria-hidden', 'true'));
