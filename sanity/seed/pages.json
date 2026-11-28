@@ -36,32 +36,38 @@
           {
             "_key": "accessibility", "_type": "featureCard", "icon": "accessibility", "badge": "A11Y",
             "title": "Accessible websites",
-            "description": "Help more people use your website. We build with clear structure, keyboard access, and WCAG accessibility standards in mind."
+            "description": "Help more people use your website. We build with clear structure, keyboard access, and WCAG accessibility standards in mind.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/accessibility" } }
           },
           {
             "_key": "performance", "_type": "featureCard", "icon": "zap", "badge": "FAST",
             "title": "Fast-loading websites",
-            "description": "Keep the path to your business quick and straightforward, with focused pages and carefully sized images."
+            "description": "Keep the path to your business quick and straightforward, with focused pages and carefully sized images.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/high-performance" } }
           },
           {
             "_key": "aeo", "_type": "featureCard", "icon": "message-square", "badge": "AEO",
             "title": "Clear answers for search tools",
-            "description": "Make common questions easy to answer, with useful content and structured information that search and answer tools can understand."
+            "description": "Make common questions easy to answer, with useful content and structured information that search and answer tools can understand.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/answer-engine-optimization" } }
           },
           {
             "_key": "geo", "_type": "featureCard", "icon": "cpu", "badge": "GEO",
             "title": "Content AI search can understand",
-            "description": "Give AI-powered search tools clear, consistent information about what you do and who you help."
+            "description": "Give AI-powered search tools clear, consistent information about what you do and who you help.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/generative-engine-optimization" } }
           },
           {
             "_key": "seo", "_type": "featureCard", "icon": "search", "badge": "SEO",
             "title": "Search-friendly foundations",
-            "description": "Help search engines understand your pages through meaningful content, clear page titles, and sound technical foundations."
+            "description": "Help search engines understand your pages through meaningful content, clear page titles, and sound technical foundations.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/search-engine-optimization" } }
           },
           {
             "_key": "local", "_type": "featureCard", "icon": "map-pin", "badge": "LOCAL",
             "title": "Websites for local businesses",
-            "description": "Show nearby customers what you offer, where you work, and how to reach you."
+            "description": "Show nearby customers what you offer, where you work, and how to reach you.",
+            "link": { "_type": "labelledLink", "label": "Learn about this service", "link": { "_type": "siteLink", "href": "/services/local-business-websites" } }
           }
         ]
       },
@@ -226,6 +232,109 @@
         "_key": "testimonials", "_type": "testimonialsSection", "surface": "background",
         "heading": "An example, not a client endorsement",
         "items": [{ "_key": "example", "_type": "reference", "_ref": "testimonial-placeholder" }]
+      }
+    ]
+  },
+  {
+    "_id": "services",
+    "_type": "page",
+    "title": "Services",
+    "slug": { "_type": "slug", "current": "services" },
+    "seo": {
+      "_type": "seo",
+      "description": "Explore website services for small businesses, from accessibility and performance to search and clear local information."
+    },
+    "sections": [
+      {
+        "_key": "services-intro",
+        "_type": "richTextSection",
+        "surface": "background",
+        "body": [
+          {
+            "_key": "services-intro-copy",
+            "_type": "block",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_key": "services-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Thoughtful websites bring clear design, accessibility, performance, and useful content together. Explore the services below to find a starting point for your business. These service outlines are provisional and subject to change."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "services-list",
+        "_type": "featureGridSection",
+        "surface": "card",
+        "eyebrow": "Services",
+        "heading": "Ways we can help",
+        "intro": "Choose an area to explore, or consider how they can work together for your website.",
+        "cards": [
+          {
+            "_key": "accessibility",
+            "_type": "featureCard",
+            "icon": "accessibility",
+            "title": "Accessibility",
+            "description": "Consider the ways people navigate and use your site, with accessibility in mind.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/accessibility" } }
+          },
+          {
+            "_key": "high-performance",
+            "_type": "featureCard",
+            "icon": "zap",
+            "title": "High Performance",
+            "description": "Explore a lighter, more responsive experience for your visitors.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/high-performance" } }
+          },
+          {
+            "_key": "answer-engine-optimization",
+            "_type": "featureCard",
+            "icon": "message-square",
+            "title": "Answer Engine Optimization",
+            "description": "Make common customer questions easier to find and understand.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/answer-engine-optimization" } }
+          },
+          {
+            "_key": "generative-engine-optimization",
+            "_type": "featureCard",
+            "icon": "cpu",
+            "title": "Generative Engine Optimization",
+            "description": "Present clear, consistent information for people and AI-powered search tools.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/generative-engine-optimization" } }
+          },
+          {
+            "_key": "search-engine-optimization",
+            "_type": "featureCard",
+            "icon": "search",
+            "title": "Search Engine Optimization",
+            "description": "Build a clear search foundation with useful content and page information.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/search-engine-optimization" } }
+          },
+          {
+            "_key": "local-business-websites",
+            "_type": "featureCard",
+            "icon": "map-pin",
+            "title": "Local Business Websites",
+            "description": "Give your business a clear online home and help visitors find their next step.",
+            "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/local-business-websites" } }
+          }
+        ]
+      },
+      {
+        "_key": "services-next-step",
+        "_type": "ctaBannerSection",
+        "surface": "primary",
+        "heading": "Take the next step",
+        "body": "Booking details are coming soon. Visit the Home page for the latest information.",
+        "cta": {
+          "_type": "labelledLink",
+          "label": "Booking details coming soon",
+          "link": { "_type": "siteLink", "href": "/#booking" }
+        }
       }
     ]
   },

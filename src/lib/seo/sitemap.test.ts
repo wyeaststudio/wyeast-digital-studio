@@ -34,6 +34,17 @@ describe('buildSitemap [SEO-R14]', () => {
     expect(sitemap[1].url).toMatch(/^https?:\/\//);
   });
 
+  it('includes published services through the shared registry [SERVICES-R5]', () => {
+    const service: RoutableDoc = {
+      _type: 'service',
+      slug: 'accessibility',
+      _updatedAt: '2026-11-28T00:00:00Z',
+      title: 'Accessibility',
+      description: 'Placeholder service description.',
+    };
+    expect(buildSitemap([service], null).map((entry) => entry.url)).toContain(absoluteUrl('/services/accessibility'));
+  });
+
   it('skips documents whose type is not registered', () => {
     const sitemap = buildSitemap([doc({ slug: 'hello' })], null, { routes: {} });
 

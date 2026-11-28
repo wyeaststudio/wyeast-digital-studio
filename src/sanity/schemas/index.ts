@@ -1,5 +1,6 @@
 import { faq } from './documents/faq';
 import { page } from './documents/page';
+import { service } from './documents/service';
 import { testimonial } from './documents/testimonial';
 import { iconName } from './objects/icon-name';
 import { ctaBannerSection } from './objects/cta-banner-section';
@@ -21,6 +22,7 @@ import { singletonTypes } from './singletons';
 export const schemaTypes = [
   ...singletonTypes,
   page,
+  service,
   faq,
   testimonial,
   iconName,

@@ -22,6 +22,7 @@ export default defineConfig({
       resolve: {
         mainDocuments: defineDocuments([
           { route: '/', filter: '_type == "homePage" && _id == "homePage"' },
+          { route: '/services/:slug', filter: '_type == "service" && slug.current == $slug' },
           { route: '/:slug', filter: '_type == "page" && slug.current == $slug' },
         ]),
         locations: {
@@ -30,6 +31,12 @@ export default defineConfig({
             select: { title: 'title', slug: 'slug.current' },
             resolve: (doc) => ({
               locations: doc?.slug ? [{ title: doc.title || 'Untitled page', href: `/${doc.slug}` }] : [],
+            }),
+          }),
+          service: defineLocations({
+            select: { title: 'title', slug: 'slug.current' },
+            resolve: (doc) => ({
+              locations: doc?.slug ? [{ title: doc.title || 'Untitled service', href: `/services/${doc.slug}` }] : [],
             }),
           }),
         },

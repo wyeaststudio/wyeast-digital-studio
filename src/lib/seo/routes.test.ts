@@ -5,7 +5,7 @@ const routes = { page: '/', service: '/services/' };
 
 describe('route registry [SEO-R14]', () => {
   it('registers page-builder documents at the root [PB-R5]', () => {
-    expect(routableTypes()).toEqual(['page']);
+    expect(routableTypes()).toEqual(['page', 'service']);
     expect(pathFor('page', 'about', ROUTES)).toBe('/about');
     expect(resolvePath('/about')).toEqual({ kind: 'document', type: 'page', slug: 'about' });
   });
@@ -30,5 +30,13 @@ describe('route registry [SEO-R14]', () => {
     expect(resolvePath('/services', routes)).toEqual({ kind: 'document', type: 'page', slug: 'services' });
     expect(resolvePath('/a/b/c', routes)).toBeNull();
     expect(resolvePath('/about', {})).toBeNull();
+  });
+
+  it('resolves published service paths through the shared registry [SERVICES-R5]', () => {
+    expect(resolvePath('/services/accessibility')).toEqual({
+      kind: 'document',
+      type: 'service',
+      slug: 'accessibility',
+    });
   });
 });

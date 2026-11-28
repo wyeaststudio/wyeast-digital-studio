@@ -1,0 +1,30 @@
+// @vitest-environment node
+import { describe, expect, it, vi } from 'vitest';
+import { presentationTool } from 'sanity/presentation';
+import '../../sanity.config';
+
+vi.mock('sanity/presentation', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('sanity/presentation')>();
+  return { ...actual, presentationTool: vi.fn(actual.presentationTool) };
+});
+
+describe('Presentation service mapping [SERVICES-R8]', () => {
+  it('resolves service routes and supplies document preview locations', () => {
+    const resolve = vi.mocked(presentationTool).mock.calls[0]?.[0]?.resolve;
+    expect(resolve?.mainDocuments).toContainEqual({
+      route: '/services/:slug',
+      filter: '_type == "service" && slug.current == $slug',
+    });
+    const locations = resolve?.locations;
+    if (!locations || typeof locations === 'function') throw new Error('Location mappings are missing');
+    const service = locations.service;
+    expect(service).toEqual(expect.objectContaining({ select: { title: 'title', slug: 'slug.current' } }));
+    if (!service || typeof service === 'function' || !('resolve' in service) || typeof service.resolve !== 'function') {
+      throw new Error('Service location resolver is missing');
+    }
+    expect(service.resolve({ title: 'Accessibility', slug: 'accessibility' })).toEqual({
+      locations: [{ title: 'Accessibility', href: '/services/accessibility' }],
+    });
+    expect(service.resolve({ title: 'Untitled', slug: null })).toEqual({ locations: [] });
+  });
+});

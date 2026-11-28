@@ -4,7 +4,7 @@ import type { HomeFaq } from '@/sanity/loaders/seo';
 import { withStega } from '@/test-utils/stega';
 import { SITE_URL, absoluteUrl, resolveSite, type ResolvedSite } from './site';
 import type { BlockData, PageSection } from '@/components/sections/types';
-import { breadcrumbList, compact, faqPage, faqPageForSections, serializeJsonLd, siteGraph } from './json-ld';
+import { breadcrumbList, compact, faqPage, faqPageForSections, serializeJsonLd, serviceJsonLd, siteGraph } from './json-ld';
 
 const site: ResolvedSite = {
   siteName: "Wy'east Digital Studio",
@@ -192,6 +192,37 @@ describe('breadcrumbList [SEO-R11]', () => {
   it('cleans stega from names', () => {
     const crumbs = breadcrumbList([{ name: withStega('Services'), path: '/services' }]);
     expect(crumbs?.itemListElement[0].name).toBe('Services');
+  });
+});
+
+describe('serviceJsonLd [SERVICES-R6]', () => {
+  it('uses the visible service name and description with the existing business provider identity', () => {
+    expect(serviceJsonLd({
+      name: 'Accessibility',
+      description: 'Placeholder service description.',
+      path: '/services/accessibility',
+    })).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${SITE_URL}/services/accessibility#service`,
+      name: 'Accessibility',
+      description: 'Placeholder service description.',
+      provider: { '@id': `${SITE_URL}/#business` },
+      url: `${SITE_URL}/services/accessibility`,
+    });
+  });
+
+  it('cleans Visual Editing data and omits the node if visible fields are missing', () => {
+    expect(serviceJsonLd({
+      name: withStega('Accessibility'),
+      description: withStega('A service description.'),
+      path: '/services/accessibility',
+    })).toEqual(serviceJsonLd({
+      name: 'Accessibility',
+      description: 'A service description.',
+      path: '/services/accessibility',
+    }));
+    expect(serviceJsonLd({ name: 'Accessibility', description: null, path: '/services/accessibility' })).toBeNull();
   });
 });
 

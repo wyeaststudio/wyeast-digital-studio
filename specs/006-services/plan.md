@@ -1,6 +1,6 @@
 # 006 — Services: Plan
 
-**Status:** Approved · **Spec:** [spec.md](./spec.md)
+**Status:** Approved · **Spec:** [spec.md](./spec.md) · Phase D approved by owner on 2026-11-28.
 
 ## Approach
 
@@ -8,7 +8,17 @@ Use the existing page-builder `page` document for the `/services` overview and t
 
 The working detail route is `src/app/(web)/services/[slug]/page.tsx`; `/services` remains a top-level page-builder document served by the existing `[slug]` route. `generateStaticParams` and asynchronous `params` behavior must follow the installed Next.js 16 documentation, not older routing examples. The project enables Cache Components, so dynamic route generation must preserve its non-empty-params build requirement and its existing missing-document/404 behavior.
 
-Docs consulted: [Layouts and Pages](../../node_modules/next/dist/docs/01-app/01-getting-started/03-layouts-and-pages.md), [page.js](../../node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/page.md), [generateStaticParams](../../node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-static-params.md), and [Migrating to Cache Components](../../node_modules/next/dist/docs/01-app/02-guides/migrating-to-cache-components.md). Sanity client mutations are not planned.
+Docs consulted: [Layouts and Pages](../../node_modules/next/dist/docs/01-app/01-getting-started/03-layouts-and-pages.md), [page.js](../../node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/page.md), [generateStaticParams](../../node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-static-params.md), and [Migrating to Cache Components](../../node_modules/next/dist/docs/01-app/02-guides/migrating-to-cache-components.md). The original plan did not include Sanity client mutations; the Phase D proposal below makes any dataset seeding subject to separate authorization.
+
+## Phase D — Provisional copy and page designs
+
+The owner requested provisional Services copy and designs. Extend the existing overview and uniform service-detail experience using established page-builder patterns, design tokens, and responsive styles; do not introduce dedicated Figma frames or a separate template for each service. Any placeholder image must be licensed or locally created, decorative or supplied with alt text, and replaceable before launch; imagery is optional.
+
+Replace generic placeholder prose in the overview and six working-inventory fixtures with useful, distinct interim explanations, scope, process, and service-specific metadata. Clearly document that all content and the service inventory remain provisional, without inventing pricing, timelines, availability, rankings, compliance outcomes, or guarantees. Continue to link the CTA to `/#booking` until 009.
+
+The currently configured dataset was checked and has no published Services overview or service documents. The owner separately authorized creating missing provisional documents. Seed the reviewed fixture documents using `--missing` only, after checking for existing slugs and IDs; do not overwrite existing documents or editor content. Existing Home and navigation changes, if needed, require targeted Studio edits rather than replacing their singleton documents. Confirm published document availability without exposing unrelated content.
+
+Phase D receives focused non-UX validation and the existing implementation checks. All browser/UX testing, axe, Lighthouse, final inventory/copy approval, and owner sign-off remain in 011.
 
 ## Confirmed decisions and remaining launch gates
 
