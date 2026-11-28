@@ -51,6 +51,27 @@ describe('buildMetadata [SEO-R1, R2, R3, R4, R5, R6]', () => {
     expect(meta.openGraph?.url).toBe(`${SITE_URL}/services/web-design`);
   });
 
+  it('builds unique canonical and social metadata for a service route [SERVICES-R5]', () => {
+    const meta = buildMetadata({
+      site,
+      path: '/services/accessibility',
+      title: 'Accessibility',
+      seo: { title: 'Accessibility support', description: 'Placeholder accessibility service description.' },
+      indexable: true,
+    });
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/services/accessibility`);
+    expect(meta.description).toBe('Placeholder accessibility service description.');
+    expect(meta.openGraph).toMatchObject({
+      url: `${SITE_URL}/services/accessibility`,
+      title: 'Accessibility support',
+      description: 'Placeholder accessibility service description.',
+    });
+    expect(meta.twitter).toMatchObject({
+      title: 'Accessibility support',
+      description: 'Placeholder accessibility service description.',
+    });
+  });
+
   it('returns whole openGraph, twitter, and robots objects when the page sets only a title', () => {
     const meta = buildMetadata({ site, path: '/about', title: 'About', indexable: true });
     expect(meta.openGraph).toMatchObject({

@@ -9,7 +9,7 @@ export async function pageBuilderFixtures() {
     if (!('sections' in document)) return document;
     return {
       ...document,
-      sections: document.sections?.map((section) => section._type === 'heroSection' ? {
+      sections: document.sections?.map((section) => section._type === 'heroSection' && 'image' in section ? {
         ...section,
         image: {
           ...section.image,

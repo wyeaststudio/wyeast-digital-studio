@@ -19,11 +19,11 @@ describe('SEO loaders [SEO-R6, R15, R18]', () => {
     expect(mockFetch).toHaveBeenCalledWith(expect.objectContaining({ tags: ['siteSettings'] }));
   });
 
-  it('getRoutableDocs includes page documents with collection tags and cleans stega [PB-R5]', async () => {
+  it('getRoutableDocs includes registered pages and services with collection tags [PB-R5, SERVICES-R5]', async () => {
     mockFetch.mockResolvedValueOnce([{ _type: 'page', slug: 'about', title: withStega('About') }]);
     await expect(getRoutableDocs()).resolves.toEqual([{ _type: 'page', slug: 'about', title: 'About' }]);
     expect(mockFetch).toHaveBeenCalledWith(
-      expect.objectContaining({ params: { types: ['page'] }, tags: ['siteSettings', 'page'] }),
+      expect.objectContaining({ params: { types: ['page', 'service'] }, tags: ['siteSettings', 'page', 'service'] }),
     );
   });
 

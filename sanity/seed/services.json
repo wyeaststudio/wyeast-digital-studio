@@ -1,0 +1,74 @@
+[
+  {
+    "_id": "service-accessibility",
+    "_type": "service",
+    "title": "Accessibility",
+    "slug": { "_type": "slug", "current": "accessibility" },
+    "summary": "Placeholder: accessibility service details and scope are provisional pending owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the accessibility service scope and deliverables before launch. This service detail is separate from the 010 audit-request workflow." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: accessibility service details and scope are provisional pending owner approval." }
+  },
+  {
+    "_id": "service-high-performance",
+    "_type": "service",
+    "title": "High Performance",
+    "slug": { "_type": "slug", "current": "high-performance" },
+    "summary": "Placeholder: high performance service details and scope are provisional pending owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the performance service scope and deliverables before launch." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: high performance service details and scope are provisional pending owner approval." }
+  },
+  {
+    "_id": "service-answer-engine-optimization",
+    "_type": "service",
+    "title": "Answer Engine Optimization",
+    "slug": { "_type": "slug", "current": "answer-engine-optimization" },
+    "summary": "Placeholder: answer engine optimization service details and scope await owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the answer engine optimization scope and deliverables before launch." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: answer engine optimization service details and scope await owner approval." }
+  },
+  {
+    "_id": "service-generative-engine-optimization",
+    "_type": "service",
+    "title": "Generative Engine Optimization",
+    "slug": { "_type": "slug", "current": "generative-engine-optimization" },
+    "summary": "Placeholder: generative engine optimization service details and scope await owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the generative engine optimization scope and deliverables before launch." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: generative engine optimization service details and scope await owner approval." }
+  },
+  {
+    "_id": "service-search-engine-optimization",
+    "_type": "service",
+    "title": "Search Engine Optimization",
+    "slug": { "_type": "slug", "current": "search-engine-optimization" },
+    "summary": "Placeholder: search engine optimization service details and scope await owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the search engine optimization scope and deliverables before launch." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: search engine optimization service details and scope await owner approval." }
+  },
+  {
+    "_id": "service-local-business-websites",
+    "_type": "service",
+    "title": "Local Business Websites",
+    "slug": { "_type": "slug", "current": "local-business-websites" },
+    "summary": "Placeholder: local business website service details and scope await owner approval.",
+    "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: this service description is provisional and requires owner approval." }] }],
+    "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the local business website scope and deliverables before launch." }] }],
+    "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Placeholder: confirm the service process with the owner before launch." }] }],
+    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "seo": { "_type": "seo", "description": "Placeholder: local business website service details and scope await owner approval." }
+  }
+]

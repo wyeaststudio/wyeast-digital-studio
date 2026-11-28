@@ -31,4 +31,12 @@ describe('route registry [SEO-R14]', () => {
     expect(resolvePath('/a/b/c', routes)).toBeNull();
     expect(resolvePath('/about', {})).toBeNull();
   });
+
+  it('resolves published service paths through the shared registry [SERVICES-R5]', () => {
+    expect(resolvePath('/services/accessibility')).toEqual({
+      kind: 'document',
+      type: 'service',
+      slug: 'accessibility',
+    });
+  });
 });

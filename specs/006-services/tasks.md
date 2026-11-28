@@ -13,9 +13,9 @@ Implementation is approved to proceed one task at a time. Do not mark a task com
 
 ## Phase B — Overview, discovery, and SEO
 
-- [ ] **T5 — Add the Services overview page and service fixtures** · _Covers:_ SERVICES-R1, SERVICES-R2, SERVICES-R7 · _Blocked by:_ T1 and T4 · _Verify:_ `/services` uses the page builder and links to every published in-scope service with a meaningful accessible name; any interim copy is clearly provisional.
-- [ ] **T6 — Add service metadata and structured data** · _Covers:_ SERVICES-R5, SERVICES-R6 · _Blocked by:_ T2, T3, T4 · _Verify:_ canonical/social metadata, sitemap/`llms.txt`, `Service` JSON-LD, and breadcrumb data match published visible content; no invented commercial properties are emitted.
-- [ ] **T7 — Connect navigation and Home capability links** · _Covers:_ SERVICES-R4, SERVICES-R7 · _Blocked by:_ T3, T5 · _Verify:_ existing navigation paths and Home capability links resolve to the approved service inventory; unavailable 009 behavior uses only the Home placeholder.
+- [x] **T5 — Add the Services overview page and service fixtures** · _Covers:_ SERVICES-R1, SERVICES-R2, SERVICES-R7 · _Blocked by:_ T1 and T4 · _Verify:_ `/services` uses the page builder and links to every published in-scope service with a meaningful accessible name; any interim copy is clearly provisional.
+- [x] **T6 — Add service metadata and structured data** · _Covers:_ SERVICES-R5, SERVICES-R6 · _Blocked by:_ T2, T3, T4 · _Verify:_ canonical/social metadata, sitemap/`llms.txt`, `Service` JSON-LD, and breadcrumb data match published visible content; no invented commercial properties are emitted.
+- [x] **T7 — Connect navigation and Home capability links** · _Covers:_ SERVICES-R4, SERVICES-R7 · _Blocked by:_ T3, T5 · _Verify:_ existing navigation paths and Home capability links resolve to the approved service inventory; unavailable 009 behavior uses only the Home placeholder.
 
 ## Phase C — Validation and readiness
 

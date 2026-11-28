@@ -39,6 +39,18 @@ describe('buildLlmsTxt [SEO-R17]', () => {
     expect(text.match(/^- \[/gm)).toHaveLength(3);
   });
 
+  it('includes published service routes and descriptions [SERVICES-R5]', () => {
+    const service: RoutableDoc = {
+      _type: 'service',
+      slug: 'accessibility',
+      _updatedAt: '2026-11-28T00:00:00Z',
+      title: 'Accessibility',
+      description: 'Placeholder service description.',
+    };
+    const text = buildLlmsTxt({ site: resolveSite(null), docs: [service] });
+    expect(text).toContain(`- [Accessibility](${absoluteUrl('/services/accessibility')}): Placeholder service description.`);
+  });
+
   it('omits documents whose type has no registered path', () => {
     const text = buildLlmsTxt({ site: resolveSite(null), docs: [doc({})], routes: {} });
     expect(text).not.toContain('web-design');

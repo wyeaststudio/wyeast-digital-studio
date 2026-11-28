@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ServiceDetail } from '@/components/sections/service-detail';
+import { JsonLd } from '@/components/seo/json-ld';
+import { breadcrumbList, serviceJsonLd } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { isIndexableDeployment, resolveSite } from '@/lib/seo/site';
 import { getService, getServiceSlugs } from '@/sanity/loaders/services';
@@ -33,6 +35,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { service } = await loadService(params);
-  return <ServiceDetail service={service} />;
+  const { service, slug } = await loadService(params);
+  const path = `/services/${slug}`;
+  return (
+    <>
+      <ServiceDetail service={service} />
+      <JsonLd data={serviceJsonLd({ name: service.title, description: service.summary, path })} />
+      <JsonLd data={service.title ? breadcrumbList([
+        { name: 'Home', path: '/' },
+        { name: 'Services', path: '/services' },
+        { name: service.title, path },
+      ]) : null} />
+    </>
+  );
 }

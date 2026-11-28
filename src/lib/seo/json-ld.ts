@@ -61,6 +61,16 @@ export type BreadcrumbListNode = {
   }[];
 };
 
+export type ServiceNode = {
+  '@context': typeof SCHEMA_CONTEXT;
+  '@type': 'Service';
+  '@id': string;
+  name: string;
+  description: string;
+  provider: JsonLdRef;
+  url: string;
+};
+
 export type FaqPageNode = {
   '@context': typeof SCHEMA_CONTEXT;
   '@type': 'FAQPage';
@@ -158,6 +168,32 @@ export function breadcrumbList(items: BreadcrumbItem[]): BreadcrumbListNode | nu
       item: absoluteUrl(item.path),
     })),
   });
+}
+
+/** A Service node from the visible service title and summary (SERVICES-R6). */
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string | null | undefined;
+  description: string | null | undefined;
+  path: string;
+}): ServiceNode | null {
+  const visibleName = clean(name ?? '');
+  const visibleDescription = clean(description ?? '');
+  if (!visibleName || !visibleDescription) return null;
+
+  const url = absoluteUrl(path);
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: visibleName,
+    description: visibleDescription,
+    provider: { '@id': `${SITE_URL}/#business` },
+    url,
+  };
 }
 
 /**
