@@ -1,6 +1,6 @@
 # 006 — Services: Plan
 
-**Status:** Approved · **Spec:** [spec.md](./spec.md) · Phase D approved by owner on 2026-11-28.
+**Status:** Approved — 009 reconciliation (2026-11-28) · **Spec:** [spec.md](./spec.md)
 
 ## Approach
 
@@ -14,7 +14,7 @@ Docs consulted: [Layouts and Pages](../../node_modules/next/dist/docs/01-app/01-
 
 The owner requested provisional Services copy and designs. Extend the existing overview and uniform service-detail experience using established page-builder patterns, design tokens, and responsive styles; do not introduce dedicated Figma frames or a separate template for each service. Any placeholder image must be licensed or locally created, decorative or supplied with alt text, and replaceable before launch; imagery is optional.
 
-Replace generic placeholder prose in the overview and six working-inventory fixtures with useful, distinct interim explanations, scope, process, and service-specific metadata. Clearly document that all content and the service inventory remain provisional, without inventing pricing, timelines, availability, rankings, compliance outcomes, or guarantees. Continue to link the CTA to `/#booking` until 009.
+Replace generic placeholder prose in the overview and six working-inventory fixtures with useful, distinct interim explanations, scope, process, and service-specific metadata. Clearly document that all content and the service inventory remain provisional, without inventing pricing, timelines, availability, rankings, compliance outcomes, or guarantees. Continue to use the approved interim Contact placeholder navigation until 009 supplies the reusable contact experience.
 
 The currently configured dataset was checked and has no published Services overview or service documents. The owner separately authorized creating missing provisional documents. Seed the reviewed fixture documents using `--missing` only, after checking for existing slugs and IDs; do not overwrite existing documents or editor content. Existing Home and navigation changes, if needed, require targeted Studio edits rather than replacing their singleton documents. Confirm published document availability without exposing unrelated content.
 
@@ -22,7 +22,7 @@ Phase D receives focused non-UX validation and the existing implementation check
 
 ## Confirmed decisions and remaining launch gates
 
-- **Confirmed by owner:** 006 includes the Accessibility service detail and 010 owns a separate audit-request page/form; use existing page-builder patterns and design tokens without dedicated Services Figma frames; use a uniform structured detail template with an introduction, scope/deliverables, process, optional service-specific FAQs, and CTA; use structured breadcrumbs without visible breadcrumb UI.
+- **Confirmed by owner:** 006 includes the Accessibility service detail; a future live audit-request workflow is outside 006 and 009. Use existing page-builder patterns and design tokens without dedicated Services Figma frames; use a uniform structured detail template with an introduction, scope/deliverables, process, optional service-specific FAQs, and CTA; use structured breadcrumbs without visible breadcrumb UI.
 - **Confirmed by existing project decisions:** Services overview is a page-builder page; service detail routes are nested under `/services/`; the route registry maps a `service` document to `/services/`; all public content uses the shared shell and SEO pipeline.
 - The six service slugs in the existing navigation fixture remain the working inventory. Final inventory and copy approval remain launch gates.
 
@@ -39,7 +39,7 @@ Final copy approval and all UX testing are deferred to 011 by owner direction; t
 | §5 Accessibility | One `h1`, semantic headings/links, keyboard operability, focus visibility, target sizing, reduced motion, and axe checks in both themes. |
 | §6 Performance | Server-render service content and structured data, use the existing Sanity cache/tag patterns, and meet the indexable-route Lighthouse and Core Web Vitals gates. |
 | §7 SEO/GEO/AEO | Register `service` once in the route registry; generate canonical metadata, sitemap/`llms.txt` records, `Service` JSON-LD, and breadcrumb structured data from published visible content. |
-| §8 Security and privacy | No forms or new origins. 009/010 retain ownership of booking, contact data, privacy, spam protection, and related CSP changes. |
+| §8 Security and privacy | No forms or new origins. 009 owns the development-only contact preview; future live delivery requires a separately approved scope and privacy/CSP safeguards. |
 | §9 Definition of Done | Run non-UX checks during implementation. Per owner direction, defer all browser/UX tests, axe, Lighthouse, visual/manual review, final copy approval, and owner sign-off to 011. No production code is written before the tasks are Approved. |
 
 ## Approved Sanity schema
@@ -82,7 +82,7 @@ None planned. Any runtime dependency requires a justified plan update and owner 
 
 ## Environment variables
 
-None planned. 009 and 010 own form and booking configuration.
+None planned. 009 owns the development-only Contact configuration. A future live audit-request workflow requires separate approval.
 
 ## Testing strategy
 
@@ -97,5 +97,5 @@ Tests reference `SERVICES-R*` IDs.
 
 - **One-off page for every service:** rejected in the draft plan because it duplicates route and rendering logic; reconsider only if the owner requires materially different layouts.
 - **Service pages as root `page` documents:** rejected because 004 explicitly deferred nested routes and the SEO registry already anticipates a `service` type.
-- **Accessibility detail versus 010 audit request:** 006 owns the service detail and 010 owns a separate request page/form; keep form, privacy, and spam-protection behavior in 010.
+- **Accessibility detail versus a future audit request:** 006 owns only the service detail; live request forms, privacy, and spam protection require separate future approval.
 - **Service copy and visuals:** use provisional copy and existing design patterns during implementation; final copy approval and all UX testing remain deferred to 011.

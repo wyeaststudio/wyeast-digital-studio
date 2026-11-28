@@ -22,7 +22,7 @@ describe('SiteHeader [SHELL-R3, R4, R5, R7, R23]', () => {
 
   it('renders the CTA as a 44px link', () => {
     render(<SiteHeader siteName="Site" navItems={navItemsFixture} cta={ctaFixture} />);
-    const cta = screen.getByRole('link', { name: 'Book Appointment' });
+    const cta = screen.getByRole('link', { name: 'View contact form' });
     expect(cta).toHaveAttribute('href', '/contact');
     expect(cta).toHaveClass('h-11');
   });

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createDataAttribute } from 'next-sanity';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { pageBuilderFixtures } from '@/test-utils/page-builder';
+import { withStega } from '@/test-utils/stega';
 import { faqPageForSections } from '@/lib/seo/json-ld';
 import { PageSections } from './page-sections';
 import type { PageSection } from './types';
@@ -34,16 +35,60 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(html).not.toContain('<script');
   });
 
-  it('renders all seven Home sections, the booking placeholder, and FAQ order matching JSON-LD [HOME-R1, HOME-R4, HOME-R6]', () => {
+  it('renders both Home contact forms and FAQ order matching JSON-LD [HOME-R1, HOME-R4, HOME-R6, CONTACT-R2, R3]', () => {
     const { container } = renderPage(fixtures.home.sections);
     expect(container.querySelectorAll('section')).toHaveLength(7);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Thoughtful websites. Built to help your business grow.');
-    expect(screen.getByRole('heading', { name: 'Booking is coming soon' })).toBeInTheDocument();
-    expect(screen.getByText("We're preparing our scheduling details. Please check back soon for booking information.")).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Booking details coming soon' })).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: 'Have a project in mind?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: "Let's talk about your website" })).toBeInTheDocument();
+    const forms = screen.getAllByRole('form', { name: 'Contact form' });
+    expect(forms).toHaveLength(2);
+    expect(forms[0]?.querySelector('input')?.id).not.toBe(forms[1]?.querySelector('input')?.id);
+    expect(screen.getAllByText('Development preview — this form cannot send or store your inquiry.')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'View contact form' })).toHaveAttribute('href', '/#booking');
+    expect(container.querySelector('#booking')).toBeInTheDocument();
+    expect(screen.queryByText(/booking details|scheduling details|booking is coming soon/i)).not.toBeInTheDocument();
     expect([...container.querySelectorAll('summary')].map((node) => node.textContent)).toEqual(
       faqPageForSections(fixtures.home.sections)?.mainEntity.map((question) => question.name),
     );
+  });
+
+  it('renders the shared form in Services and About contact sections [CONTACT-R2, R3]', () => {
+    for (const page of [fixtures.services, fixtures.about]) {
+      const { container, unmount } = renderPage(page.sections);
+      expect(container.querySelectorAll('form')).toHaveLength(1);
+      expect(container.querySelectorAll('[data-sanity*="path=sections:services-next-step;"], [data-sanity*="path=sections:about-next-step;"]')).toHaveLength(1);
+      expect(container.textContent).not.toMatch(/booking details|scheduling details/i);
+      unmount();
+    }
+  });
+
+  it('renders the Contact page section with Visual Editing data and an accessible form [CONTACT-R1, R4, R6, R7]', () => {
+    const { container } = renderPage(fixtures.contact.sections);
+    const section = container.querySelector('section');
+
+    expect(section).toHaveAttribute('data-sanity', expect.stringContaining('path=sections:contact-form;'));
+    expect(screen.getByRole('heading', { level: 1, name: 'Demo page' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Let\'s talk about your website' })).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
+    expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('preserves Contact field edit metadata and the primary surface foreground [CONTACT-R6, R7]', () => {
+    const contact = fixtures.contact.sections?.find((section) => section._type === 'contactSection');
+    if (!contact) throw new Error('Expected seeded Contact section');
+    const heading = withStega('Contact heading');
+    const intro = withStega('Contact introduction');
+    const { container } = renderPage([{ ...contact, heading, intro, surface: 'primary' }]);
+    const section = container.querySelector('section');
+    const headingElement = section?.querySelector('h2');
+    const introElement = headingElement?.nextElementSibling;
+
+    expect(headingElement?.textContent).toBe(heading);
+    expect(introElement?.textContent).toBe(intro);
+    expect(section).toHaveClass('bg-primary', 'text-primary-foreground');
+    expect(introElement).not.toHaveClass('text-muted-foreground');
   });
 
   it('skips unknown, incomplete and misplaced blocks, while supplying one fallback h1', () => {
@@ -102,21 +147,25 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
 
   it('skips missing required content for each block without throwing', () => {
     const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const contactSection = fixtures.contact.sections?.find((section) => section._type === 'contactSection');
+    if (!contactSection) throw new Error('Expected seeded Contact section');
     const incomplete = fixtures.demo.sections!.map((section): PageSection => {
       switch (section._type) {
         case 'heroSection': return { ...section, image: null };
         case 'trustBarSection': return { ...section, items: null };
         case 'featureGridSection': return { ...section, cards: null };
         case 'ctaBannerSection': return { ...section, cta: null };
+        case 'contactSection': return { ...section, heading: null };
         case 'processStepsSection': return { ...section, steps: null };
         case 'faqSection': return { ...section, items: null };
         case 'richTextSection': return { ...section, body: null };
         case 'testimonialsSection': return { ...section, items: null };
       }
     });
+    incomplete.push({ ...contactSection, heading: null });
     const { container } = renderPage(incomplete);
     expect(container.querySelector('section')).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Demo page');
-    expect(log).toHaveBeenCalledTimes(8);
+    expect(log).toHaveBeenCalledTimes(9);
   });
 });

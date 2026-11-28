@@ -15,4 +15,4 @@ export const navItemsFixture: NavItem[] = [
   { key: 'contact', label: 'Contact', href: '/contact', children: [] },
 ];
 
-export const ctaFixture: NavLink = { key: 'cta', label: 'Book Appointment', href: '/contact' };
+export const ctaFixture: NavLink = { key: 'cta', label: 'View contact form', href: '/contact' };

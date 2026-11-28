@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/axe';
 
-test('About page presents the story, navigation, and interim CTA [ABOUT-R1, ABOUT-R2, ABOUT-R3]', async ({ page, isMobile }) => {
+test('About page presents the story, navigation, and shared Contact form [ABOUT-R1, ABOUT-R2, ABOUT-R3, CONTACT-R2]', async ({ page, isMobile }) => {
   expect((await page.goto('/about'))?.status()).toBe(200);
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
@@ -12,15 +12,13 @@ test('About page presents the story, navigation, and interim CTA [ABOUT-R1, ABOU
   ]);
   await expect(main.getByText(/founder, designer, and developer/i)).toBeVisible();
   await expect(main.getByText(/95 or higher as a project target, not a guarantee/i)).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Booking details coming soon' })).toHaveAttribute('href', '/#booking');
+  await expect(main.getByRole('form', { name: 'Contact form' })).toBeVisible();
+  await expect(main.getByText('Development preview — this form cannot send or store your inquiry.')).toBeVisible();
 
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about');
   if (isMobile) await page.getByRole('button', { name: 'Close menu' }).click();
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about');
-  await main.getByRole('link', { name: 'Booking details coming soon' }).click();
-  await expect(page).toHaveURL(/\/#booking$/);
-  await expect(page.getByRole('heading', { name: 'Booking is coming soon' })).toBeVisible();
 });
 
 test('About metadata and discovery use the published page [ABOUT-R4, ABOUT-R5]', async ({ page, request }) => {

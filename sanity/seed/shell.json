@@ -30,7 +30,7 @@
       { "_key": "about", "_type": "navItem", "label": "About", "link": { "_type": "siteLink", "href": "/about" } },
       { "_key": "contact", "_type": "navItem", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } }
     ],
-    "headerCta": { "_type": "labelledLink", "label": "Book Appointment", "link": { "_type": "siteLink", "href": "/contact" } },
+    "headerCta": { "_type": "labelledLink", "label": "View contact form", "link": { "_type": "siteLink", "href": "/contact" } },
     "footerLinks": [
       { "_key": "services", "_type": "labelledLink", "label": "Services", "link": { "_type": "siteLink", "href": "/services" } },
       { "_key": "about", "_type": "labelledLink", "label": "About", "link": { "_type": "siteLink", "href": "/about" } },

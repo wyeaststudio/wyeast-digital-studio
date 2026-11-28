@@ -30,21 +30,23 @@ const service = {
   seo: null,
 } as NonNullable<SERVICE_QUERY_RESULT>;
 
-describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9]', () => {
-  it('renders the uniform structure once and forces the approved booking placeholder CTA', () => {
+describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9, CONTACT-R2, R3]', () => {
+  it('renders the uniform structure once and uses the shared development-only form', () => {
     render(<ServiceDetail service={service} />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: 'Accessibility' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Scope and deliverables' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Process' })).toBeInTheDocument();
     expect(screen.getByText('What does accessibility support include?')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Discuss your project' })).toHaveAttribute('href', '/#booking');
-    expect(document.querySelector('form')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Explore accessibility for your project' })).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
+    expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /booking|discuss/i })).not.toBeInTheDocument();
   });
 
-  it('uses a clear fallback label and omits optional FAQ markup when none exist', () => {
+  it('keeps the form when a draft has no CTA data and omits optional FAQ markup', () => {
     const { container } = render(<ServiceDetail service={{ ...service, cta: null, faqs: null }} />);
-    expect(screen.getByRole('link', { name: 'Discuss this service' })).toHaveAttribute('href', '/#booking');
+    expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
     expect(container.querySelector('details')).not.toBeInTheDocument();
   });
 

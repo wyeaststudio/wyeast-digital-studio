@@ -12,6 +12,7 @@ export const pageSections = defineType({
     'ctaBannerSection',
     'processStepsSection',
     'faqSection',
+    'contactSection',
     'richTextSection',
     'testimonialsSection',
   ].map((type) => defineArrayMember({ type })),

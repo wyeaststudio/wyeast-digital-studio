@@ -8,7 +8,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Accessible design considers how people use keyboards, screen readers, touchscreens, and other tools. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Depending on your project, the work may include reviewing page structure, keyboard navigation, color contrast, and content clarity. The scope and deliverables are agreed together." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We start by discussing your site and its visitors, agree on priorities, and plan the work. We then review changes and next steps together." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore a practical approach to website accessibility, from navigation and content to an agreed scope of work." }
   },
   {
@@ -20,7 +20,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "A lightweight website helps visitors find information without unnecessary delays. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Depending on your project, the work may include examining page loading, image sizes, and the impact of third-party tools. The scope and deliverables are agreed together." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We discuss your goals, identify opportunities to reduce unnecessary work, and agree on priorities. Changes can then be checked against the project's needs." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore a thoughtful approach to website performance, including page loading, image sizes, and third-party tools." }
   },
   {
@@ -32,7 +32,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Answer engine optimization focuses on useful answers that people and search tools can understand. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "The agreed work may include identifying customer questions, organizing answers, and adding appropriate structured information that reflects visible page content." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We begin with your customers' questions and the information you can provide. Together we prioritize answers and review how they fit into your site." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore answer engine optimization with clear customer answers and structured information that reflects your content." }
   },
   {
@@ -44,7 +44,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Generative engine optimization considers how well your website explains what you do and who you help. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "The agreed work may include reviewing business descriptions, organizing useful content, and making key information consistent across your pages." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We discuss your business and audience, review the information already on your site, and agree on content improvements to make together." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore generative engine optimization through clear, consistent content about your business and its services." }
   },
   {
@@ -56,7 +56,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Search engine optimization helps organize the information people and search engines encounter on your website. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "Depending on the project, the work may include page titles, descriptions, internal links, and content structure. We agree on the scope before work begins." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We review your goals and existing pages, identify useful improvements, and agree on priorities. Search visibility depends on many factors and cannot be guaranteed." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore search engine optimization foundations, including page descriptions, internal links, and useful content." }
   },
   {
@@ -68,7 +68,7 @@
     "introduction": [{ "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "A local business website should make it easy to understand your services and take the next step. This provisional service outline is subject to change." }] }],
     "scope": [{ "_key": "scope", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "The agreed project may include page design, useful business information, and a way for visitors to find your contact details. Scope depends on your needs." }] }],
     "process": [{ "_key": "process", "_type": "block", "style": "normal", "markDefs": [], "children": [{ "_key": "text", "_type": "span", "text": "We discuss your customers and goals, agree on the pages and content, then design and build around that plan. We review the site together before launch." }] }],
-    "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+    "cta": { "_type": "labelledLink", "label": "Contact", "link": { "_type": "siteLink", "href": "/contact" } },
     "seo": { "_type": "seo", "description": "Explore an approach to local business websites with clear services, useful information, and contact details." }
   }
 ]

@@ -5,7 +5,7 @@ import shell from '../../../sanity/seed/shell.json';
 import { PAGE_QUERY, ROUTABLE_DOCS_QUERY } from '../queries';
 
 describe('About fixture [ABOUT-R1, ABOUT-R2, ABOUT-R3, ABOUT-R4]', () => {
-  it('uses the existing page builder and booking placeholder', async () => {
+  it('uses the existing page builder and shared contact section', async () => {
     const aboutPages = pages.filter((doc) => doc._type === 'page' && doc.slug?.current === 'about');
     expect(aboutPages).toHaveLength(1);
     const result = await evaluate(parse(PAGE_QUERY), { dataset: pages, params: { slug: 'about' } });
@@ -20,8 +20,9 @@ describe('About fixture [ABOUT-R1, ABOUT-R2, ABOUT-R3, ABOUT-R4]', () => {
         { _key: 'approach', _type: 'richTextSection', heading: 'A thoughtful foundation' },
         {
           _key: 'about-next-step',
-          _type: 'ctaBannerSection',
-          cta: { label: 'Booking details coming soon', href: '/#booking' },
+          _type: 'contactSection',
+          heading: 'Take the next step',
+          intro: 'Use this development preview to check your project details. Nothing is sent or saved.',
         },
       ],
     });

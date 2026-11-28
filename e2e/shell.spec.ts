@@ -47,7 +47,7 @@ test.describe('Desktop header [SHELL-R4..R7]', () => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Main' });
     await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
-    const box = await page.getByRole('banner').getByRole('link', { name: 'Book Appointment' }).boundingBox();
+    const box = await page.getByRole('banner').getByRole('link', { name: 'View contact form' }).boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   });
@@ -94,7 +94,7 @@ test.describe('Header visibility [SHELL-R8, SHELL-R9]', () => {
     await makeScrollable(page);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
-    const target = page.locator('main > section').first().getByRole('link', { name: 'Booking details coming soon', exact: true });
+    const target = page.locator('main > section').first().getByRole('link', { name: 'View contact form', exact: true });
     await target.focus();
 
     await expect.poll(() => headerIsVisible(page)).toBe(true);

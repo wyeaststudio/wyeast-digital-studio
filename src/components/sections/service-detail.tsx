@@ -1,8 +1,6 @@
 import { FaqSection } from '@/components/sections/faq-section';
 import { Section } from '@/components/sections/section';
-import { SiteLink } from '@/components/layout/site-link';
-import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { ContactFormContainer } from '@/components/sections/contact-form-container';
 import { visibleFaqs } from '@/lib/page-sections';
 import { RichText } from '@/components/rich-text/rich-text';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
@@ -10,7 +8,6 @@ import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
 type Service = NonNullable<SERVICE_QUERY_RESULT>;
 
 export function ServiceDetail({ service }: { service: Service }) {
-  const ctaLabel = service.cta?.label?.trim() || 'Discuss this service';
   const faqs = visibleFaqs(service.faqs);
 
   return (
@@ -57,20 +54,17 @@ export function ServiceDetail({ service }: { service: Service }) {
         />
       ) : null}
 
-      <Section headingId="service-cta" className="py-8 lg:py-8">
-        <div className="flex flex-col gap-6 rounded-xl bg-primary p-8 text-primary-foreground lg:flex-row lg:items-center lg:justify-between lg:p-12">
-          <h2 id="service-cta" className="max-w-180 text-2xl font-bold">
-            Ready to talk about {service.title?.toLowerCase()}?
-          </h2>
-          <SiteLink
-            href="/#booking"
-            className={cn(buttonVariants({
-              variant: 'outline',
-              className: 'min-h-11 h-auto self-start whitespace-normal px-5 py-3 text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current dark:bg-background dark:hover:bg-muted lg:self-center',
-            }))}
-          >
-            {ctaLabel}
-          </SiteLink>
+      <Section headingId="service-cta" surface="primary">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12">
+          <div className="space-y-4 lg:sticky lg:top-32">
+            <h2 id="service-cta" className="font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl">
+              Explore {service.title?.toLowerCase()} for your project
+            </h2>
+            <p className="max-w-prose text-base leading-7">
+              Use this development preview to check your project details. Nothing is sent or saved.
+            </p>
+          </div>
+          <ContactFormContainer />
         </div>
       </Section>
     </article>

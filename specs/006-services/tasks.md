@@ -1,6 +1,6 @@
 # 006 — Services: Tasks
 
-**Status:** Approved · **Plan:** [plan.md](./plan.md) · Phase D approved by owner on 2026-11-28.
+**Status:** Approved — 009 reconciliation (2026-11-28) · **Plan:** [plan.md](./plan.md)
 
 Implementation proceeds one task at a time. Do not mark a task complete until its Definition of Done passes.
 

@@ -1,6 +1,6 @@
 # Constitution — Wy'east Digital Studio website
 
-**Status:** Approved · **Version:** 4.0.0
+**Status:** Approved · **Version:** 4.2.0
 
 These principles override any individual spec, plan, or task. If a spec conflicts with the constitution, the constitution wins. Change it only through an amendment that the owner approves (see the end of this file).
 
@@ -97,6 +97,8 @@ A task is done only when **all** of these pass:
 6. `npm run build` passes.
 7. Tests reference the requirement IDs they verify.
 
+**Owner-approved implementation exception for 009 (2026-11-28):** T3–T5 may be checked complete after the front-end implementation and available local checks pass. Playwright, axe in both themes, mobile/desktop Lighthouse, and connected-content public/draft lifecycle checks are deferred to 011, when the test connection is available. These checks remain required before feature 009 is Done or released.
+
 A **feature** is done when all its tasks are done and it has passed the **UX review**:
 
 - An AI review agent captures screenshots at 375, 768, 1280, and 1920 px in light and dark mode, then compares them to the spec's UX checklist and the owner-approved feature references.
@@ -124,6 +126,8 @@ Propose amendments by editing this file in a PR or task with the reason stated. 
 
 ### Amendment log
 
+- **4.2.0 (2026-11-28):** Extends the 009 implementation exception to T4 and T5. Available local checks remain required; browser, axe, Lighthouse, and connected-content checks are deferred to 011 and remain feature-completion gates.
+- **4.1.0 (2026-11-28):** Adds an owner-approved, T3-only exception for deferring Playwright, axe, and Lighthouse until 011 test connections are available. These checks remain required before feature 009 is Done or released.
 - **4.0.0 (2026-11-28):** §§2 and 9 replace Figma as the design and UX-review reference with the existing site design system, design tokens, and owner-approved feature references. Screenshot review, the UX checklist, and owner sign-off remain required. Approved by the owner; Figma is no longer used.
 - **3.0.0 (2026-11-18):** §6 adds an owner-approved exception solely for the intentionally noindex page-builder demo. Lighthouse's weighted `is-crawlable` audit necessarily fails on noindex, so a four-category 100 gate contradicts PB-R23. All other applicable SEO audits remain blocking, as do the other three category scores and Home's four-category 100 gate. The major version records the redefined performance-audit principle.
 - **2.0.0 (2026-11-18):** §4 replaces the hybrid model (fixed templates for core pages, page builder for landing pages) with the page builder for every page. Reason: owner decision Q-A in [004 Page builder](./004-page-builder/spec.md).

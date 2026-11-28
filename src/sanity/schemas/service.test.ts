@@ -68,7 +68,7 @@ function validService() {
     introduction: richText('A plain-language introduction to accessibility support.'),
     scope: richText('Clear scope and deliverables.'),
     process: richText('A practical process from discovery to implementation.'),
-    cta: { _type: 'labelledLink', label: 'Return to booking', link: { _type: 'siteLink', href: '/#booking' } },
+    cta: { _type: 'labelledLink', label: 'Contact', link: { _type: 'siteLink', href: '/contact' } },
   };
 }
 
