@@ -242,7 +242,7 @@
     "slug": { "_type": "slug", "current": "services" },
     "seo": {
       "_type": "seo",
-      "description": "Placeholder: an overview of Wy'east Digital Studio's web design and digital services."
+      "description": "Explore website services for small businesses, from accessibility and performance to search and clear local information."
     },
     "sections": [
       {
@@ -260,7 +260,7 @@
                 "_key": "services-intro-text",
                 "_type": "span",
                 "marks": [],
-                "text": "Placeholder: explore the services Wy'east Digital Studio is developing for small businesses. Final scope and copy require owner approval."
+                "text": "Thoughtful websites bring clear design, accessibility, performance, and useful content together. Explore the services below to find a starting point for your business. These service outlines are provisional and subject to change."
               }
             ]
           }
@@ -270,16 +270,16 @@
         "_key": "services-list",
         "_type": "featureGridSection",
         "surface": "card",
-        "eyebrow": "Placeholder: services",
+        "eyebrow": "Services",
         "heading": "Ways we can help",
-        "intro": "Placeholder: service descriptions and inventory are provisional until approved.",
+        "intro": "Choose an area to explore, or consider how they can work together for your website.",
         "cards": [
           {
             "_key": "accessibility",
             "_type": "featureCard",
             "icon": "accessibility",
             "title": "Accessibility",
-            "description": "Placeholder: accessibility service details are subject to owner approval.",
+            "description": "Consider the ways people navigate and use your site, with accessibility in mind.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/accessibility" } }
           },
           {
@@ -287,7 +287,7 @@
             "_type": "featureCard",
             "icon": "zap",
             "title": "High Performance",
-            "description": "Placeholder: performance service details are subject to owner approval.",
+            "description": "Explore a lighter, more responsive experience for your visitors.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/high-performance" } }
           },
           {
@@ -295,7 +295,7 @@
             "_type": "featureCard",
             "icon": "message-square",
             "title": "Answer Engine Optimization",
-            "description": "Placeholder: answer engine service details are subject to owner approval.",
+            "description": "Make common customer questions easier to find and understand.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/answer-engine-optimization" } }
           },
           {
@@ -303,7 +303,7 @@
             "_type": "featureCard",
             "icon": "cpu",
             "title": "Generative Engine Optimization",
-            "description": "Placeholder: generative engine service details are subject to owner approval.",
+            "description": "Present clear, consistent information for people and AI-powered search tools.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/generative-engine-optimization" } }
           },
           {
@@ -311,7 +311,7 @@
             "_type": "featureCard",
             "icon": "search",
             "title": "Search Engine Optimization",
-            "description": "Placeholder: search engine service details are subject to owner approval.",
+            "description": "Build a clear search foundation with useful content and page information.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/search-engine-optimization" } }
           },
           {
@@ -319,7 +319,7 @@
             "_type": "featureCard",
             "icon": "map-pin",
             "title": "Local Business Websites",
-            "description": "Placeholder: local business website details are subject to owner approval.",
+            "description": "Give your business a clear online home and help visitors find their next step.",
             "link": { "_type": "labelledLink", "label": "Explore the service", "link": { "_type": "siteLink", "href": "/services/local-business-websites" } }
           }
         ]
@@ -329,7 +329,7 @@
         "_type": "ctaBannerSection",
         "surface": "primary",
         "heading": "Take the next step",
-        "body": "Placeholder: booking details are not available yet.",
+        "body": "Booking details are coming soon. Visit the Home page for the latest information.",
         "cta": {
           "_type": "labelledLink",
           "label": "Booking details coming soon",

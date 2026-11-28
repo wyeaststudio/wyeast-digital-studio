@@ -1,8 +1,8 @@
 # 006 — Services: Tasks
 
-**Status:** Approved · **Plan:** [plan.md](./plan.md)
+**Status:** Approved · **Plan:** [plan.md](./plan.md) · Phase D approved by owner on 2026-11-28.
 
-Implementation is approved to proceed one task at a time. Do not mark a task complete until its Definition of Done passes.
+Implementation proceeds one task at a time. Do not mark a task complete until its Definition of Done passes.
 
 ## Phase A — Content model and routes
 
@@ -19,8 +19,14 @@ Implementation is approved to proceed one task at a time. Do not mark a task com
 
 ## Phase C — Validation and readiness
 
-- [ ] **T8 — Verify service fixtures and non-UX regressions** · _Covers:_ SERVICES-R1–R8 · _Blocked by:_ T1–T7 · _Verify:_ focused Vitest for schema helpers, route/metadata/structured-data builders, fixture shapes, lint, typecheck, and build pass. Do not run browser, axe, Lighthouse, visual, or manual UX checks before 011.
-- [ ] **T9 — Complete deferred UX and launch-readiness review** · _Covers:_ SERVICES-R1–R10 · _Blocked by:_ T8 and final content/design approval · _Verify in 011:_ Playwright, axe in both themes, Lighthouse budgets, manual keyboard/screen-reader/zoom/reflow checks, design-system comparison, fix blockers, and obtain owner sign-off before marking 006 Done.
+- [x] **T8 — Verify service fixtures and non-UX regressions** · _Covers:_ SERVICES-R1–R8 · _Blocked by:_ T1–T7 · _Verify:_ focused Vitest for schema helpers, route/metadata/structured-data builders, fixture shapes, lint, typecheck, and build pass. Do not run browser, axe, Lighthouse, visual, or manual UX checks before 011.
+- [ ] **T9 — Complete deferred UX and launch-readiness review** · _Covers:_ SERVICES-R1–R10 · _Blocked by:_ T8, Phase D, and final content/design approval · _Verify in 011:_ Playwright, axe in both themes, Lighthouse budgets, manual keyboard/screen-reader/zoom/reflow checks, design-system comparison, fix blockers, and obtain owner sign-off before marking 006 Done.
+
+## Phase D — Provisional copy and designs
+
+- [x] **T10 — Refine the Services page designs** · _Covers:_ SERVICES-R1, SERVICES-R3, SERVICES-R9 · _Blocked by:_ none · _Verify:_ the overview uses page-builder sections and the details use one consistent responsive template, existing patterns and tokens; any placeholder image has appropriate rights and alt/decorative handling.
+- [x] **T11 — Write provisional Services content** · _Covers:_ SERVICES-R1–R6, SERVICES-R10 · _Blocked by:_ T10 · _Verify:_ the overview and six service fixtures contain useful, distinct interim content and metadata, use the booking placeholder, and make no unconfirmed promises; final copy remains a launch gate.
+- [ ] **T12 — Verify and optionally seed provisional content** · _Covers:_ SERVICES-R1–R8 · _Blocked by:_ recurring duplicate generated `.next/types` files causing standalone typecheck errors · _Verify:_ focused fixture, route and renderer tests, lint, typecheck, and build pass. With separate owner authorization, create only missing documents in the configured Sanity dataset, verify published routes have matching documents, and preserve existing editor content; defer all UX checks to 011. The seven missing documents were created and verified; lint, focused tests and build pass, but duplicate generated types reappeared after cleanup and prevent a final standalone typecheck.
 
 ## UX review
 

@@ -40,13 +40,14 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
     for (const service of results) {
       expect(service).toMatchObject({
         title: expect.any(String),
-        summary: expect.stringContaining('Placeholder:'),
+        summary: expect.any(String),
         introduction: expect.any(Array),
         scope: expect.any(Array),
         process: expect.any(Array),
         cta: { label: 'Booking details coming soon', href: '/#booking' },
-        seo: { description: expect.stringContaining('Placeholder:') },
+        seo: { description: expect.any(String) },
       });
+      expect(service.introduction[0].children[0].text).toContain('provisional');
     }
   });
 
