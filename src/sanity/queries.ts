@@ -90,3 +90,15 @@ export const PAGE_QUERY = defineQuery(
 );
 
 export const PAGE_SLUGS_QUERY = defineQuery(`*[_type == "page" && defined(slug.current)].slug.current`);
+
+export const SERVICE_QUERY = defineQuery(
+  `*[_type == "service" && slug.current == $slug][0]{
+    _id, _type, title, "slug": slug.current, summary,
+    introduction, scope, process,
+    "faqs": faqs[]->{ ${FAQ_PROJECTION} },
+    cta{ label, "href": link.href },
+    seo
+  }`,
+);
+
+export const SERVICE_SLUGS_QUERY = defineQuery(`*[_type == "service" && defined(slug.current)].slug.current`);

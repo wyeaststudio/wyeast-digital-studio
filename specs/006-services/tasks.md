@@ -6,10 +6,10 @@ Implementation is approved to proceed one task at a time. Do not mark a task com
 
 ## Phase A — Content model and routes
 
-- [ ] **T1 — Add the service document schema and validation** · _Covers:_ SERVICES-R2, SERVICES-R3 · _Blocked by:_ none · _Verify:_ one `service` document type has the approved uniform fields, one-segment unique slugs, helpful Studio validation, and no duplicate page/SEO model.
-- [ ] **T2 — Add service queries, loader, and generated types** · _Covers:_ SERVICES-R2, SERVICES-R5, SERVICES-R8 · _Blocked by:_ T1 · _Verify:_ typed queries return published services and slugs; missing or failed fetches use repository-standard behavior; cache tags cover service documents and the service collection.
-- [ ] **T3 — Register and serve nested service routes** · _Covers:_ SERVICES-R2, SERVICES-R5, SERVICES-R8 · _Blocked by:_ T2 · _Verify:_ `/services/{slug}` resolves to the `service` type; `/services` remains the page-builder overview; unknown and over-nested paths return 404/noindex; build output remains valid with Cache Components.
-- [ ] **T4 — Build the consistent service detail renderer** · _Covers:_ SERVICES-R3, SERVICES-R4, SERVICES-R9 · _Blocked by:_ T1 and T3 · _Verify:_ each service renders an introduction, scope/deliverables, process, optional service-specific FAQs, and CTA in order, with exactly one `h1`, semantic sections, and no unconfirmed claims or form behavior.
+- [x] **T1 — Add the service document schema and validation** · _Covers:_ SERVICES-R2, SERVICES-R3 · _Blocked by:_ none · _Verify:_ one `service` document type has the approved uniform fields, one-segment unique slugs, helpful Studio validation, and no duplicate page/SEO model.
+- [x] **T2 — Add service queries, loader, and generated types** · _Covers:_ SERVICES-R2, SERVICES-R5, SERVICES-R8 · _Blocked by:_ T1 · _Verify:_ typed queries return published services and slugs; missing or failed fetches use repository-standard behavior; cache tags cover service documents and the service collection.
+- [x] **T3 — Register and serve nested service routes** · _Covers:_ SERVICES-R2, SERVICES-R5, SERVICES-R8 · _Blocked by:_ T2 · _Verify:_ `/services/{slug}` resolves to the `service` type; `/services` remains the page-builder overview; unknown and over-nested paths return 404/noindex; build output remains valid with Cache Components.
+- [x] **T4 — Build the consistent service detail renderer** · _Covers:_ SERVICES-R3, SERVICES-R4, SERVICES-R9 · _Blocked by:_ T1 and T3 · _Verify:_ each service renders an introduction, scope/deliverables, process, optional service-specific FAQs, and CTA in order, with exactly one `h1`, semantic sections, and no unconfirmed claims or form behavior.
 
 ## Phase B — Overview, discovery, and SEO
 

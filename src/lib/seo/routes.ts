@@ -4,7 +4,7 @@
  */
 export type RouteRegistry = Readonly<Record<string, string>>;
 
-export const ROUTES: RouteRegistry = { page: '/' };
+export const ROUTES: RouteRegistry = { page: '/', service: '/services/' };
 
 export type ResolvedPath = { kind: 'home' } | { kind: 'document'; type: string; slug: string };
 
