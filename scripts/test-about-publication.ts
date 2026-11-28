@@ -119,7 +119,7 @@ async function main() {
       }
       return Promise.all(responses.map(async (response) => {
         const text = await response.text();
-        if (!text.includes('/about')) throw new Error('Existing About entry is missing from discovery.');
+        if (!/https?:\/\/[^/\s<)]+\/about(?:<\/loc>|\))/.test(text)) throw new Error('Existing About entry is missing from discovery.');
         return text.includes(`/${testSlug}`);
       }));
     }
