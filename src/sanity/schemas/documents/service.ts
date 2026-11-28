@@ -33,7 +33,10 @@ export const service = defineType({
       type: 'text',
       rows: 3,
       description: 'Short overview for cards and metadata.',
-      validation: (rule) => rule.required().min(70).max(300).custom(seoDescriptionWarning),
+      validation: (rule) => [
+        rule.required().min(70).max(300).error(),
+        rule.custom(seoDescriptionWarning).warning(),
+      ],
     }),
     defineField({
       name: 'introduction',

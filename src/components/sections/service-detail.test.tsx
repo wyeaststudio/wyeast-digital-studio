@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
+import { withStega } from '@/test-utils/stega';
 import { ServiceDetail } from './service-detail';
 
 const richText = (text: string) => [{
@@ -45,5 +46,17 @@ describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9]', () => {
     const { container } = render(<ServiceDetail service={{ ...service, cta: null, faqs: null }} />);
     expect(screen.getByRole('link', { name: 'Discuss this service' })).toHaveAttribute('href', '/#booking');
     expect(container.querySelector('details')).not.toBeInTheDocument();
+  });
+
+  it('omits incomplete draft FAQs while retaining complete ones [SERVICES-R3, SERVICES-R8]', () => {
+    const faq = service.faqs![0];
+    render(<ServiceDetail service={{ ...service, faqs: [
+      { ...faq, _id: 'empty-question', question: withStega('  ') },
+      { ...faq, _id: 'empty-answer', answer: [] },
+      { ...faq, _id: 'blank-answer', answer: richText(withStega('  ')) },
+      faq,
+    ] }} />);
+    expect(screen.getAllByRole('group')).toHaveLength(1);
+    expect(screen.getByText(faq.question!)).toBeInTheDocument();
   });
 });

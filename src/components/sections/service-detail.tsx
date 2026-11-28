@@ -3,6 +3,7 @@ import { Section } from '@/components/sections/section';
 import { SiteLink } from '@/components/layout/site-link';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { visibleFaqs } from '@/lib/page-sections';
 import { RichText } from '@/components/rich-text/rich-text';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
 
@@ -10,11 +11,7 @@ type Service = NonNullable<SERVICE_QUERY_RESULT>;
 
 export function ServiceDetail({ service }: { service: Service }) {
   const ctaLabel = service.cta?.label?.trim() || 'Discuss this service';
-  const faqs = (service.faqs ?? []).flatMap((faq) =>
-    faq?.question && faq.answer
-      ? [{ _id: faq._id, question: faq.question, answer: faq.answer }]
-      : [],
-  );
+  const faqs = visibleFaqs(service.faqs);
 
   return (
     <article>

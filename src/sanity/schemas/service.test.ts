@@ -41,8 +41,8 @@ function richText(text: string) {
   }];
 }
 
-async function serviceErrors(document: Record<string, unknown>) {
-  const markers = await validateDocument({
+async function serviceMarkers(document: Record<string, unknown>) {
+  return validateDocument({
     document: {
       _id: 'test-service',
       _type: 'service',
@@ -54,7 +54,10 @@ async function serviceErrors(document: Record<string, unknown>) {
     workspace,
     getDocumentExists: async () => true,
   });
-  return markers.filter((marker) => marker.level === 'error');
+}
+
+async function serviceErrors(document: Record<string, unknown>) {
+  return (await serviceMarkers(document)).filter((marker) => marker.level === 'error');
 }
 
 function validService() {
@@ -90,5 +93,14 @@ describe('service document schema [SERVICES-R2, SERVICES-R3]', () => {
     expect(errors.some((error) => error.path[0] === 'process')).toBe(true);
     expect(errors.some((error) => error.path[0] === 'summary')).toBe(true);
     expect(errors.some((error) => error.path[0] === 'cta')).toBe(true);
+  });
+
+  it('warns for long valid summaries but rejects summaries outside the required range', async () => {
+    const markers = await serviceMarkers({ ...validService(), summary: 'a'.repeat(161) });
+    expect(markers.filter((marker) => marker.path[0] === 'summary').map((marker) => marker.level)).toEqual(['warning']);
+    for (const length of [69, 301]) {
+      const errors = await serviceErrors({ ...validService(), summary: 'a'.repeat(length) });
+      expect(errors.some((error) => error.path[0] === 'summary')).toBe(true);
+    }
   });
 });
