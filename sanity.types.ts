@@ -176,7 +176,7 @@ export type ProcessStepsSection = {
 export type ContactSection = {
   _type: "contactSection";
   anchor?: string;
-  surface?: "background" | "card";
+  surface?: "background" | "card" | "primary";
   heading?: string;
   intro?: string;
 };
@@ -709,7 +709,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         _key: string;
         _type: "contactSection";
         anchor: string | null;
-        surface: "background" | "card" | null;
+        surface: "background" | "card" | "primary" | null;
         heading: string | null;
         intro: string | null;
       }
@@ -856,7 +856,7 @@ export type PAGE_QUERY_RESULT = {
         _key: string;
         _type: "contactSection";
         anchor: string | null;
-        surface: "background" | "card" | null;
+        surface: "background" | "card" | "primary" | null;
         heading: string | null;
         intro: string | null;
       }

@@ -17,7 +17,7 @@ function FieldDescription({ id, children }: { id: string; children: string }) {
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
-  return message ? <p id={id} className="mt-1 text-sm font-medium text-destructive">{message}</p> : null;
+  return message ? <p id={id} className="mt-1 text-sm font-medium text-card-foreground">{message}</p> : null;
 }
 
 function FieldLabel({ htmlFor, children, required = false }: { htmlFor: string; children: string; required?: boolean }) {

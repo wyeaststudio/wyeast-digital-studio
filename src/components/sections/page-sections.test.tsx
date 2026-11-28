@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createDataAttribute } from 'next-sanity';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { pageBuilderFixtures } from '@/test-utils/page-builder';
+import { withStega } from '@/test-utils/stega';
 import { faqPageForSections } from '@/lib/seo/json-ld';
 import { PageSections } from './page-sections';
 import type { PageSection } from './types';
@@ -72,6 +73,22 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
     expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('preserves Contact field edit metadata and the primary surface foreground [CONTACT-R6, R7]', () => {
+    const contact = fixtures.contact.sections?.find((section) => section._type === 'contactSection');
+    if (!contact) throw new Error('Expected seeded Contact section');
+    const heading = withStega('Contact heading');
+    const intro = withStega('Contact introduction');
+    const { container } = renderPage([{ ...contact, heading, intro, surface: 'primary' }]);
+    const section = container.querySelector('section');
+    const headingElement = section?.querySelector('h2');
+    const introElement = headingElement?.nextElementSibling;
+
+    expect(headingElement?.textContent).toBe(heading);
+    expect(introElement?.textContent).toBe(intro);
+    expect(section).toHaveClass('bg-primary', 'text-primary-foreground');
+    expect(introElement).not.toHaveClass('text-muted-foreground');
   });
 
   it('skips unknown, incomplete and misplaced blocks, while supplying one fallback h1', () => {

@@ -5,7 +5,7 @@ export const contactSection = defineBlock({
   name: 'contactSection',
   title: 'Contact form section',
   defaultSurface: 'background',
-  surfaces: ['background', 'card'],
+  surfaces: ['background', 'card', 'primary'],
   fields: [
     defineField({
       name: 'heading',

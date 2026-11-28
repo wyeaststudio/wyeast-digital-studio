@@ -13,6 +13,8 @@ describe('Contact form [CONTACT-R2, R3, R4]', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('Enter your name.');
     expect(screen.getByLabelText('Name (required)')).toHaveFocus();
+    const errorId = screen.getByLabelText('Name (required)').getAttribute('aria-describedby')?.split(' ').find((id) => id.endsWith('-error'));
+    expect(document.getElementById(errorId!)).toHaveClass('text-card-foreground');
     expect(screen.queryByText(/sent successfully/i)).not.toBeInTheDocument();
   });
 

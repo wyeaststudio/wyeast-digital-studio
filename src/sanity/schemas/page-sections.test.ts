@@ -96,6 +96,13 @@ describe.each(['homePage', 'page'])('%s section field validation [PB-R9, PB-R11]
     expect(await sectionErrors(type, [{ ...contact, intro: 'a'.repeat(241) }])).not.toEqual([]);
   });
 
+  it('accepts Contact surfaces used by integrated pages and rejects invalid values [CONTACT-R2]', async () => {
+    for (const surface of ['background', 'card', 'primary']) {
+      expect(await sectionErrors(type, [{ ...contact, surface }])).toEqual([]);
+    }
+    expect(await sectionErrors(type, [{ ...contact, surface: 'invalid' }])).not.toEqual([]);
+  });
+
   it('rejects repeated heroes through the compiled document schema', async () => {
     const errors = await sectionErrors(type, [hero, { ...hero, _key: 'second-hero' }]);
     expect(errors.map((error) => error.message)).toContain('A hero can only appear once, as the first section.');
