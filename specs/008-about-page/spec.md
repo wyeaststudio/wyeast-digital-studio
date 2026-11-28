@@ -1,12 +1,14 @@
 # 008 — About page: Spec
 
-**Status:** Approved (2026-11-28) · **Owner:** Wy'east Digital Studio · **Design:** Existing Home and Services patterns
+**Status:** Approved (development/release clarification, 2026-11-28) · **Owner:** Wy'east Digital Studio · **Design:** Existing Home and Services patterns
 
 ## Summary
 
 Create an About page at `/about` that helps prospective clients understand who Wy'east Digital Studio is, what it does, and how it approaches its work. Build on the existing page builder and site shell, with an appropriate next step for visitors. The studio's story and factual claims require owner input; they must not be invented.
 
 The owner has confirmed that Figma is no longer used and approved the corresponding constitution amendment. Home and Services are the approved visual references for this feature.
+
+The site is in development until the owner is ready for release. About content and behavior can be verified locally or in an authorized test environment; deployment-specific checks occur after release-server setup and before launch. Design revisions, copy updates, optimization, and UX checks precede release-server setup.
 
 ## Existing site context
 
@@ -46,7 +48,7 @@ The owner has confirmed that Figma is no longer used and approved the correspond
 - Apply the constitution's accessibility, performance, security, and SEO requirements. Use existing design tokens and mobile-first layouts.
 - Use owner-confirmed details for provisional copy during implementation; final copy and imagery require owner approval before launch in 011.
 - Preserve the existing site shell, other pages, editor-managed content, and draft data.
-- Final UX review and launch approval remain in 011 under the current roadmap direction; this does not waive applicable automated gates.
+- Final UX review and content approval remain in 011 and precede release-server setup; this does not waive applicable automated gates. Verify the actual deployed publish webhook and discovery outputs after release-server setup and before launch.
 
 ## UX review checklist
 
@@ -73,6 +75,7 @@ The dedicated writing task will ask who is behind the studio, what visitors shou
 - Figma is no longer used; the owner approved the constitution amendment replacing its design and UX-review role.
 - Owner-confirmed details may be used in provisional copy during implementation; final copy approval remains in 011.
 - Use the existing `/#booking` placeholder as the interim About CTA.
+- Development work, including design, copy, optimization, and UX review, precedes release-server setup. The owner determines when the site is ready for release.
 
 ## Open questions
 

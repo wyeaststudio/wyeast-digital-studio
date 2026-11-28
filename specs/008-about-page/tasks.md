@@ -1,8 +1,8 @@
 # 008 — About page: Tasks
 
-**Status:** Approved (revised 2026-11-28) · **Plan:** [plan.md](./plan.md)
+**Status:** Approved (development/release clarification, 2026-11-28) · **Plan:** [plan.md](./plan.md)
 
-The owner approved the original spec, plan, and task list and the revised plan and tasks on 2026-11-28. Work on one task at a time; mark it complete only after its applicable Definition of Done passes. A live dataset write also requires explicit owner authorization.
+The owner approved the original spec, plan, and tasks, the discovery-refresh revision, and the development/release clarification on 2026-11-28. Work on one task at a time; mark it complete only after its applicable Definition of Done passes. A dataset write also requires explicit owner authorization.
 
 ## Phase A — Owner input and writing
 
@@ -48,13 +48,15 @@ Booking details are coming soon. Visit the Home page for the latest information.
 
   **Resolution and validation (2026-11-28):** Published-only, tagged discovery reads now propagate failures instead of caching an empty result; crawler routes render at request time, and the signed webhook also invalidates valid registered document paths. The isolated lifecycle test passed draft preview and public isolation, publication, noindex, re-indexing, unpublication, and preservation of the existing About discovery entry. Revision-guarded cleanup was verified with a raw-perspective query; no production content was changed. The owner authorized removal of three byte-identical duplicate generated `.next/types` files; typecheck now passes. Lint, typecheck, 391 Vitest tests, the build, 124 relevant Playwright tests (four existing browser-specific skips), and mobile and desktop Lighthouse gates passed. Axe passed in both themes; the demo's approved noindex Lighthouse warnings remain. Final manual UX and content approval remain in 011.
 
-## Phase C — Authorized content rollout
+## Phase C — Authorized development content
 
-- [ ] **T3 — Publish the About page safely** · _Covers:_ ABOUT-R1, ABOUT-R4, ABOUT-R5, ABOUT-R8 · _Prerequisites:_ T1–T2 and explicit owner authorization for the target dataset write · _Verify:_ inspect the intended ID and slug across published, draft, and release-version documents using the raw perspective. Stop and ask on any collision or unsafe update. For a missing page, use the existing `--missing` workflow; for an existing page, use only a separately authorized revision-guarded, field-scoped patch that preserves existing content and versions. Verify the page, metadata, discovery outputs, and publish refresh; do not overwrite or replace editor content. Run applicable Definition of Done checks against the resulting content.
+- [x] **T3 — Publish the development About content safely** · _Covers:_ ABOUT-R1, ABOUT-R4, ABOUT-R5, ABOUT-R8 · _Prerequisites:_ T1–T2 and explicit owner authorization for the target dataset write · _Verify:_ inspect the intended ID and slug across published, draft, and release-version documents using the raw perspective. Stop and ask on any collision or unsafe update. For a missing page, use the existing `--missing` workflow; for an existing page, use only a separately authorized revision-guarded, field-scoped patch that preserves existing content and versions. Verify the resulting page, metadata, and discovery outputs locally and verify publish refresh in an authorized isolated lifecycle test; do not overwrite or replace editor content. Run applicable Definition of Done checks against the resulting content. Release-server setup and deployed webhook verification are separate release steps in 011.
 
-## Phase D — Launch readiness
+  **Done (2026-11-28):** The owner authorized creating the missing About page in `production`. Raw-perspective checks found no conflicting ID, slug, draft, or release version; only the About fixture was created with `--missing`. A subsequent query confirmed the published document and its expected sections, with no matching draft or release version. An isolated local production build against that dataset passed lint, typecheck, 391 Vitest tests, 124 relevant Playwright tests (four existing browser-specific skips), axe in both themes, and mobile and desktop Lighthouse gates; the demo's approved noindex warnings remain. The local browser tests verified the page, metadata, and discovery entries. T2 separately verified the publication lifecycle in the isolated test dataset. The actual deployment and its webhook remain unverified and must be checked during release setup.
 
-- [ ] **T4 — Complete About UX and content review in 011** · _Covers:_ ABOUT-R1–R8 · _Prerequisites:_ T1–T3 and 011 launch readiness · _Verify:_ capture 375, 768, 1280, and 1920 px screenshots in both themes and compare them with Home, Services, and the spec checklist. Check keyboard, screen reader, visible focus, reduced motion, 400% zoom, 320 px reflow, authenticated Presentation/click-to-edit, and publish refresh. Re-run applicable automated checks against final content, record findings in `review/findings.md`, fix blockers, and obtain owner approval of final copy, any imagery, and UX before marking the feature Done.
+## Phase D — Development UX and content review
+
+- [ ] **T4 — Complete About UX and content review in 011** · _Covers:_ ABOUT-R1–R8 · _Prerequisites:_ T1–T3 and 011 development review · _Verify:_ before release-server setup, capture 375, 768, 1280, and 1920 px screenshots in both themes and compare them with Home, Services, and the spec checklist. Check keyboard, screen reader, visible focus, reduced motion, 400% zoom, 320 px reflow, authenticated Presentation/click-to-edit, and publish refresh in a suitable development environment. Re-run applicable automated checks against final content, record findings in `review/findings.md`, fix blockers, and obtain owner approval of final copy, any imagery, and UX before marking the feature Done. Verify the actual deployed webhook and discovery outputs separately during 011 release setup before launch.
 
 ## UX review
 

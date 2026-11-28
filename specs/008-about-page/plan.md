@@ -1,8 +1,8 @@
 # 008 — About page: Plan
 
-**Status:** Approved (revised 2026-11-28) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved (development/release clarification, 2026-11-28) · **Spec:** [spec.md](./spec.md)
 
-The owner approved this revision on 2026-11-28 after the isolated lifecycle test exposed a shared discovery-refresh blocker. The revised task list requires separate approval before implementation resumes.
+The owner approved the discovery-refresh revision and the subsequent development/release clarification on 2026-11-28. The revised task list requires separate approval before implementation resumes.
 
 ## Approach
 
@@ -58,6 +58,7 @@ The existing route emits FAQ structured data only when applicable. Do not add a 
 - If any existing document or version conflicts, stop and ask the owner; do not create a duplicate route or overwrite content. Never use full-document `--replace`.
 - Use the existing `--missing` seed workflow only when collision checks pass and the owner explicitly authorizes the target dataset write. For an existing About document, require a separately authorized revision-guarded, field-scoped patch, preserving unrelated fields, section keys, order, drafts, and release versions; stop if that cannot be done safely.
 - Verify the resulting published page and relevant discovery outputs without treating a failed or skipped write as success.
+- During development, verify the resulting dataset content through a local build and exercise publish refresh in an owner-authorized isolated lifecycle test. Do not require release servers to complete this development work. After the owner is ready for release and the release environment is configured, verify its actual webhook, page, and discovery outputs before launch; local lifecycle evidence does not substitute for that integration check.
 
 ## Dependencies and environment
 
@@ -73,7 +74,7 @@ All new tests reference the relevant `ABOUT-R` IDs.
 - **Accessibility:** run axe against `/about` in both light and dark themes; check keyboard and focus behavior. Authenticated Presentation and manual screen-reader, zoom, reflow, and reduced-motion checks are included in the 011 UX review.
 - **Lighthouse:** add `/about` with the full indexable-page assertions to both existing Lighthouse CI configs; run mobile and desktop audits, including LCP ≤ 2.5 s and CLS ≤ 0.1. INP is a field metric to verify when sufficient production data is available.
 - **Completion:** run `npm run lint`, `npm run typecheck`, relevant Vitest and Playwright tests, both Lighthouse configurations, and `npm run build` in accordance with constitution §9. Tests and live preview checks must report missing dataset access or content as blockers, not as passes.
-- **011:** compare screenshots at 375, 768, 1280, and 1920 px in both themes against Home, Services, and the spec checklist; record findings, resolve blockers, and obtain owner sign-off.
+- **011 development review:** compare screenshots at 375, 768, 1280, and 1920 px in both themes against Home, Services, and the spec checklist; record findings, resolve blockers, and obtain owner sign-off before release-server setup. After setup, verify deployed publish refresh and discovery before launch.
 
 ## Risks and alternatives
 
