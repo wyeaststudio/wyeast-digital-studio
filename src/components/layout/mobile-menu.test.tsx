@@ -44,7 +44,7 @@ describe('MobileMenu [SHELL-R13, R14, R15]', () => {
     const nav = within(dialog).getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'Accessibility' })).toHaveAttribute('aria-current', 'page');
     expect(within(nav).getByRole('link', { name: 'High Performance' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: 'Book Appointment' })).toHaveAttribute('href', '/contact');
+    expect(within(dialog).getByRole('link', { name: 'View contact form' })).toHaveAttribute('href', '/contact');
     expect(within(dialog).getByText('theme switch')).toBeInTheDocument();
   });
 

@@ -68,6 +68,7 @@ export const SECTIONS_PROJECTION = `
     cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }
   },
   _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },
+  _type == "contactSection" => { heading, intro },
   _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },
   _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ ${FAQ_PROJECTION} } },
   _type == "richTextSection" => { heading, body },

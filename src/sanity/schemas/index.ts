@@ -4,6 +4,7 @@ import { service } from './documents/service';
 import { testimonial } from './documents/testimonial';
 import { iconName } from './objects/icon-name';
 import { ctaBannerSection } from './objects/cta-banner-section';
+import { contactSection } from './objects/contact-section';
 import { featureGridSection } from './objects/feature-grid-section';
 import { heroSection } from './objects/hero-section';
 import { pageSections } from './objects/page-sections';
@@ -31,6 +32,7 @@ export const schemaTypes = [
   trustBarSection,
   featureGridSection,
   ctaBannerSection,
+  contactSection,
   processStepsSection,
   richTextBody,
   richTextSection,

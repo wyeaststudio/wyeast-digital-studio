@@ -1,20 +1,20 @@
 # 009 — Contact page: Plan
 
-**Status:** Approved (2026-11-28) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — revised field inventory (2026-11-28) · **Spec:** [spec.md](./spec.md)
 
 The owner approved this plan on 2026-11-28. The task list requires separate approval before implementation. The site remains in development; release-server setup and deployed integration checks belong to 011.
 
 ## Approach
 
-Create a mobile-first visual reference with the best available visual design agent, using existing site tokens and patterns, and obtain owner approval. During that design work, agree on the form fields, required/optional status, validation rules, and truthful unavailable copy. Record these decisions before implementing the form; if they change this spec or plan, stop and obtain the required approvals.
+Use existing site tokens and patterns to build the Contact page and reusable form. The owner has selected and approved the form fields, required/optional status, validation rules, and truthful unavailable copy below. The previous generated images have been superseded; do not infer form details from them.
 
-**Approved design and field decisions (2026-11-28):**
+**Owner-approved field decisions (revised 2026-11-28):**
 
-- Fields: Name, Email, Company, Website, Project type, Budget range, Message.
+- Fields: Name, Email, Company, Website, Project type (free text), Message. Do not include Budget range.
 - Required: Name, Email, Message.
 - Validation: Name 2–80 characters; valid email; Company 1–120 characters; absolute Website URL; Message 20–2000 characters.
 - Preview status: "Development preview — this form cannot send or store your inquiry."
-- References: the approved 009 light and dark mobile/desktop visual references use the existing warm stone, charcoal, deep-teal, and gold/dark-theme design tokens.
+- The previously generated light/dark images are superseded and are not visual implementation references. Use the existing site's approved design tokens and section patterns; keep the Contact layout mobile-first, with an introductory heading and copy above the form on mobile and alongside it on wider screens. Do not infer fields or copy from the superseded images.
 
 Add a reusable contact section to the existing page builder for `/contact` and the identified Home, Services overview, and About contact sections. Use the same form in the service-detail contact section without converting the structured service document into a page-builder page. Keep unrelated CTA banners unchanged. The hero, header, and footer remain navigation links, with accurate non-booking wording and working destinations.
 
@@ -59,7 +59,7 @@ Use the bundled Next.js [Server and Client Components guide](../../node_modules/
 
 ## Dependencies and configuration
 
-No new runtime package, delivery provider, environment variable, external origin, or CSP change is planned. Any such addition requires a revised plan and owner approval. The fields, copy, and design reference are decisions for the owner, not implicit approval of functionality.
+No new runtime package, delivery provider, environment variable, external origin, or CSP change is planned. Any such addition requires a revised plan and owner approval. The owner-approved fields and copy do not imply approval of form delivery. No replacement bespoke image reference is planned; use the existing approved site design system and the layout guidance above.
 
 ## Testing strategy
 
@@ -72,7 +72,7 @@ No new runtime package, delivery provider, environment variable, external origin
 
 ## Risks and open decisions
 
-- Fields and validation rules are intentionally undecided until the owner participates in design. Do not write form code based on assumed fields.
+- The prior generated visuals are superseded. Follow only the owner-approved field inventory, the written layout direction, and existing site design tokens/patterns.
 - A disabled or JavaScript-dependent preview must not accidentally submit via native browser behavior, including before hydration or with JavaScript disabled.
 - Multiple forms on Home need independent state and identifiers; no unrelated CTA may be converted merely because it shares a block type.
 - The temporary form is not a contact channel. A usable submission service and privacy notice require a separate approved scope before visitors can send data.

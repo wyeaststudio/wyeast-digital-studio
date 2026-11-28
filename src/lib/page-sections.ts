@@ -28,6 +28,8 @@ export function isRenderableSection(section: PageSection | null | undefined): se
       ));
     case 'ctaBannerSection':
       return hasText(section.heading) && hasText(section.cta?.label) && isValidHref(stegaClean(section.cta?.href));
+    case 'contactSection':
+      return hasText(section.heading);
     case 'processStepsSection':
       return hasText(section.heading) && Boolean(section.steps?.length && section.steps.every((step) =>
         step && hasText(step.title) && hasText(step.description) && hasText(step.icon),

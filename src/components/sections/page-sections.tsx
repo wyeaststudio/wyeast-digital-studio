@@ -2,6 +2,7 @@ import { createDataAttribute } from 'next-sanity';
 import { isRenderableSection, visibleFaqs } from '@/lib/page-sections';
 import { dataset, projectId } from '@/sanity/env';
 import { CtaBannerSection } from './cta-banner-section';
+import { ContactSection } from './contact-section';
 import { FaqSection } from './faq-section';
 import { FeatureGridSection } from './feature-grid-section';
 import { HeroSection } from './hero-section';
@@ -41,6 +42,7 @@ export function PageSections({ sections, title, documentId, documentType }: Page
           case 'trustBarSection': return <TrustBarSection key={section._key} section={section} {...props} />;
           case 'featureGridSection': return <FeatureGridSection key={section._key} section={section} {...props} />;
           case 'ctaBannerSection': return <CtaBannerSection key={section._key} section={section} {...props} />;
+          case 'contactSection': return <ContactSection key={section._key} section={section} {...props} />;
           case 'processStepsSection': return <ProcessStepsSection key={section._key} section={section} {...props} />;
           case 'richTextSection': return <RichTextSection key={section._key} section={section} {...props} />;
           case 'testimonialsSection': return <TestimonialsSection key={section._key} section={section} {...props} />;

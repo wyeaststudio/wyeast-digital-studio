@@ -47,4 +47,18 @@ describe('Presentation About mapping [ABOUT-R5]', () => {
       locations: [{ title: 'About', href: '/about' }],
     });
   });
+
+  it('resolves the Contact fixture through the shared page route [CONTACT-R1, R6]', () => {
+    const resolve = vi.mocked(presentationTool).mock.calls[0]?.[0]?.resolve;
+    const locations = resolve?.locations;
+    if (!locations || typeof locations === 'function') throw new Error('Location mappings are missing');
+    const page = locations.page;
+    if (!page || typeof page === 'function' || !('resolve' in page) || typeof page.resolve !== 'function') {
+      throw new Error('Page location resolver is missing');
+    }
+
+    expect(page.resolve({ title: 'Contact', slug: 'contact' })).toEqual({
+      locations: [{ title: 'Contact', href: '/contact' }],
+    });
+  });
 });

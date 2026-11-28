@@ -20,8 +20,16 @@ export async function pageBuilderFixtures() {
   });
   const homeResult = await evaluate(parse(HOME_PAGE_QUERY), { dataset });
   const demoResult = await evaluate(parse(PAGE_QUERY), { dataset, params: { slug: 'page-builder-demo' } });
+  const contactResult = await evaluate(parse(PAGE_QUERY), { dataset, params: { slug: 'contact' } });
+  const servicesResult = await evaluate(parse(PAGE_QUERY), { dataset, params: { slug: 'services' } });
+  const aboutResult = await evaluate(parse(PAGE_QUERY), { dataset, params: { slug: 'about' } });
   const home: HOME_PAGE_QUERY_RESULT = await homeResult.get();
   const demo: PAGE_QUERY_RESULT = await demoResult.get();
-  if (!home?.sections || !demo?.sections) throw new Error('Page builder seed fixtures are missing');
-  return { home, demo };
+  const contact: PAGE_QUERY_RESULT = await contactResult.get();
+  const services: PAGE_QUERY_RESULT = await servicesResult.get();
+  const about: PAGE_QUERY_RESULT = await aboutResult.get();
+  if (!home?.sections || !demo?.sections || !contact?.sections || !services?.sections || !about?.sections) {
+    throw new Error('Page builder seed fixtures are missing');
+  }
+  return { home, demo, contact, services, about };
 }

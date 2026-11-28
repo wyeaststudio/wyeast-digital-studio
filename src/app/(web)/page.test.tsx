@@ -59,6 +59,21 @@ describe('builder routes [PB-R2, R3, R4, R5, R6, R18]', () => {
     expect(metadata.robots).toMatchObject({ index: false });
   });
 
+  it('renders the Contact page with one h1, the reusable form, and Contact metadata [CONTACT-R1, R3, R5, R7]', async () => {
+    vi.mocked(getPage).mockResolvedValue(fixtures.contact);
+    const html = renderToStaticMarkup(await Page(props('contact')));
+    const metadata = await pageMetadata(props('contact'));
+
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toMatch(/<h1\b[^>]*>Contact<\/h1>/);
+    expect(html).toContain('Contact form');
+    expect(html).toContain('Development preview — this form cannot send or store your inquiry.');
+    expect(html).not.toContain('Budget range');
+    expect(metadata.title).toMatchObject({ absolute: 'Contact | Wy\'east Digital Studio' });
+    expect(metadata.description).toBe(fixtures.contact.seo?.description);
+    expect(metadata.alternates?.canonical).toMatch(/\/contact$/);
+  });
+
   it('hides and restores Home in both crawler outputs without removing other pages [PB-R5, PB-R6]', async () => {
     vi.mocked(getRoutableDocs).mockResolvedValue([{
       _type: 'page', slug: 'about', title: 'About', description: null, _updatedAt: '2026-11-18T00:00:00Z',

@@ -32,9 +32,9 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
       'Launch and hand over',
     ]);
     expect(overview.sections.find((section: { _key: string }) => section._key === 'services-next-step')).toMatchObject({
-      _type: 'ctaBannerSection',
+      _type: 'contactSection',
       heading: 'Take the next step',
-      cta: { label: 'Booking details coming soon', href: '/#booking' },
+      intro: 'Use this development preview to check your project details. Nothing is sent or saved.',
     });
     expect(pages.find((document) => document._type === 'page' && document.slug?.current === 'process')).toBeUndefined();
 
@@ -69,7 +69,7 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
     })));
   });
 
-  it('provides complete, explicitly provisional detail fixtures with the booking placeholder [SERVICES-R3, SERVICES-R4]', async () => {
+  it('provides complete, explicitly provisional detail fixtures with Contact destinations [SERVICES-R3, SERVICES-R4]', async () => {
     const results = await Promise.all(services.map(async (service) => {
       const result = await evaluate(parse(SERVICE_QUERY), {
         dataset: [...pages, ...services],
@@ -86,7 +86,7 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
         introduction: expect.any(Array),
         scope: expect.any(Array),
         process: expect.any(Array),
-        cta: { label: 'Booking details coming soon', href: '/#booking' },
+        cta: { label: 'Contact', href: '/contact' },
         seo: { description: expect.any(String) },
       });
       expect(service.introduction[0].children[0].text).toContain('provisional');

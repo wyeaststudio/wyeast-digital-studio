@@ -18,7 +18,7 @@ export const navigation = defineType({
       name: 'headerCta',
       title: 'Header call to action',
       type: 'labelledLink',
-      description: 'The highlighted button in the header, for example "Book Appointment".',
+      description: 'The highlighted link in the header, for example "View contact form".',
     }),
     defineField({
       name: 'footerLinks',

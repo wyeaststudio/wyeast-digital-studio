@@ -54,6 +54,13 @@ const prose = {
   }],
 };
 
+const contact = {
+  _key: 'contact',
+  _type: 'contactSection',
+  heading: 'A clear heading',
+  intro: 'Supporting content.',
+};
+
 async function sectionErrors(type: string, sections: unknown[]) {
   const markers = await validateDocument({
     document: {
@@ -78,6 +85,15 @@ describe.each(['homePage', 'page'])('%s section field validation [PB-R9, PB-R11]
       { ...prose, anchor: 'details' },
     ];
     expect(await sectionErrors(type, sections)).toEqual([]);
+  });
+
+  it('accepts a Contact section with a heading and rejects a missing heading [CONTACT-R1, R4]', async () => {
+    expect(await sectionErrors(type, [contact])).toEqual([]);
+    expect(await sectionErrors(type, [{ ...contact, heading: '' }])).not.toEqual([]);
+  });
+
+  it('rejects an overlong Contact introduction [CONTACT-R4]', async () => {
+    expect(await sectionErrors(type, [{ ...contact, intro: 'a'.repeat(241) }])).not.toEqual([]);
   });
 
   it('rejects repeated heroes through the compiled document schema', async () => {

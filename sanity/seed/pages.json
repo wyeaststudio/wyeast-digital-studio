@@ -13,7 +13,7 @@
         "heading": "Thoughtful websites. Built to help your business grow.",
         "body": "Bespoke websites for small businesses in Portland and the Pacific Northwest. Clear design, accessible experiences, and a fast foundation that helps people find you.",
         "showLockup": true,
-        "primaryCta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } },
+        "primaryCta": { "_type": "labelledLink", "label": "View contact form", "link": { "_type": "siteLink", "href": "/#booking" } },
         "image": { "_type": "image", "alt": "", "decorative": true }
       },
       {
@@ -73,11 +73,10 @@
       },
       {
         "_key": "cta",
-        "_type": "ctaBannerSection",
+        "_type": "contactSection",
         "surface": "primary",
         "heading": "Have a project in mind?",
-        "body": "Tell us what you want your website to do. Let's talk about your goals and the next step for your business.",
-        "cta": { "_type": "labelledLink", "label": "Booking details coming soon", "link": { "_type": "siteLink", "href": "/#booking" } }
+        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
       },
       {
         "_key": "process",
@@ -110,26 +109,11 @@
       },
       {
         "_key": "booking-placeholder",
-        "_type": "richTextSection",
+        "_type": "contactSection",
         "anchor": "booking",
         "surface": "background",
-        "heading": "Booking is coming soon",
-        "body": [
-          {
-            "_key": "booking-intro",
-            "_type": "block",
-            "style": "normal",
-            "markDefs": [],
-            "children": [
-              {
-                "_key": "booking-copy",
-                "_type": "span",
-                "marks": [],
-                "text": "We're preparing our scheduling details. Please check back soon for booking information."
-              }
-            ]
-          }
-        ]
+        "heading": "Let's talk about your website",
+        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
       }
     ]
   },
@@ -339,15 +323,10 @@
       },
       {
         "_key": "services-next-step",
-        "_type": "ctaBannerSection",
+        "_type": "contactSection",
         "surface": "primary",
         "heading": "Take the next step",
-        "body": "Booking details are coming soon. Visit the Home page for the latest information.",
-        "cta": {
-          "_type": "labelledLink",
-          "label": "Booking details coming soon",
-          "link": { "_type": "siteLink", "href": "/#booking" }
-        }
+        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
       }
     ]
   },
@@ -400,15 +379,30 @@
       },
       {
         "_key": "about-next-step",
-        "_type": "ctaBannerSection",
+        "_type": "contactSection",
         "surface": "primary",
         "heading": "Take the next step",
-        "body": "Booking details are coming soon. Visit the Home page for the latest information.",
-        "cta": {
-          "_type": "labelledLink",
-          "label": "Booking details coming soon",
-          "link": { "_type": "siteLink", "href": "/#booking" }
-        }
+        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
+      }
+    ]
+  },
+  {
+    "_id": "contact",
+    "_type": "page",
+    "title": "Contact",
+    "slug": { "_type": "slug", "current": "contact" },
+    "seo": {
+      "_type": "seo",
+      "title": "Contact",
+      "description": "A development-only contact page preview. The form can validate details, but it cannot send or store an inquiry."
+    },
+    "sections": [
+      {
+        "_key": "contact-form",
+        "_type": "contactSection",
+        "surface": "background",
+        "heading": "Let's talk about your website",
+        "intro": "Share a few details about your project."
       }
     ]
   },

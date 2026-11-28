@@ -151,7 +151,7 @@ test('CMS links avoid speculative route requests and still navigate on click [PB
     if (url.searchParams.has('_rsc') && url.pathname !== '/') speculative.push(url.pathname);
   });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('main > section').first().getByRole('link', { name: 'Booking details coming soon', exact: true }).hover();
+  await page.locator('main > section').first().getByRole('link', { name: 'View contact form', exact: true }).hover();
   await page.waitForLoadState('networkidle');
   expect(speculative).toEqual([]);
 

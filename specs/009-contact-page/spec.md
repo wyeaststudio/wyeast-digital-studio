@@ -1,6 +1,6 @@
 # 009 — Contact page: Spec
 
-**Status:** Approved (2026-11-28) · **Owner:** Wy'east Digital Studio · **Design:** Existing site design system and owner-approved 009 reference
+**Status:** Approved — revised field inventory (2026-11-28) · **Owner:** Wy'east Digital Studio · **Design:** Existing site design system; original generated 009 reference images superseded
 
 ## Summary
 
@@ -39,11 +39,13 @@ The site remains in development until the owner is ready for release. Final desi
 
 - Use the existing page-builder `page` document for `/contact`; the plan must specify any justified reusable form-section schema and its editor-managed content.
 - Preserve existing editor-managed content, drafts, release versions, section ordering and keys when updating affected pages. Dataset writes require explicit owner authorization and conflict-safe procedures.
-- The form's fields, validation, and copy remain to be decided with the owner during development; do not assume fields, contact details, response times, or service promises.
+- The form's fields, validation, and copy are listed below from the owner's development decisions; do not add fields, contact details, response times, or service promises.
+
+**Owner-approved development-only form (2026-11-28):** Name (required, 2–80 characters), Email (required, valid email), Company (optional, 1–120 characters), Website (optional, absolute URL), Project type (optional free-text), and Message (required, 20–2000 characters). Do not include a Budget range field. Preview status: "Development preview — this form cannot send or store your inquiry."
 
 ## Design and verification
 
-- Create a mobile-first 009 visual reference using the best available visual design agent and the existing site design system; obtain owner approval before implementing the design.
+- Use the existing site design system, tokens, and mobile-first layout guidance in the approved plan. The previously generated light/dark images are superseded and must not be used as field or content references.
 - Test each affected form location and multiple-instance behavior, validation, unavailable messaging, no transmission, navigation, metadata, discovery, preview, and content preservation. Tag tests with requirement IDs.
 - Run the constitution's applicable lint, typecheck, unit, Playwright, axe, Lighthouse, and build gates locally or in an authorized test environment. Record failures or unavailable prerequisites rather than treating them as passes.
 - In 011, compare screenshots at 375, 768, 1280, and 1920 px in both themes, perform manual accessibility checks, record findings, resolve blockers, and obtain owner UX and final-copy approval before release-server setup.
@@ -58,6 +60,6 @@ The site remains in development until the owner is ready for release. Final desi
 
 ## Open questions and prerequisites
 
-- [x] During the design task, agree on the exact form fields, which are required, validation rules, and truthful preview/unavailable copy before form implementation. **Resolved (2026-11-28):** Name, Email, Company, Website, Project type, Budget range, and Message. Required: Name, Email, and Message. Name 2–80 characters; Email uses valid-email validation; Company 1–120 characters; Website requires an absolute URL; Message 20–2000 characters. Status copy: "Development preview — this form cannot send or store your inquiry." Light and dark visual references are approved.
+- [x] During the design task, agree on the exact form fields, which are required, validation rules, and truthful preview/unavailable copy before form implementation. **Revised by owner (2026-11-28):** Name, Email, Company, Website, Project type (free text), and Message. Required: Name, Email, and Message. Name 2–80 characters; Email uses valid-email validation; Company 1–120 characters; Website requires an absolute URL; Message 20–2000 characters. No Budget range field. Status copy: "Development preview — this form cannot send or store your inquiry." The previously generated light/dark images are superseded and are not an approved visual reference for implementation.
 - [x] Reconcile the approved 005 Home booking requirements and dependent plan/tasks with the owner's 009 direction, and remove 006's expectation that 010 will provide an audit-request page. Obtain the relevant owner approvals before implementation. **Resolved (2026-11-28):** T1 completed; 005 and 006 spec, plan, and tasks were approved in order.
 - [ ] A separately specified and approved real inquiry workflow, including privacy and security, is required before visitors can send inquiries. Its timing and delivery mechanism are not decided by 009.

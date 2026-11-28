@@ -20,5 +20,5 @@ Features are built in this order. Each one goes through the spec → plan → ta
 | 006 | **Services**: overview and service detail pages | 004 | Provisional Phase D content implemented and seeded; latest non-UX checks pass. Final copy approval and UX testing remain deferred to 011 |
 | 007 | **Process section on Services overview** | 004, 006 | Implementation complete; final UX review deferred to 011 |
 | 008 | **About page** | 004 | Development content published to the `production` dataset and locally validated; Phase C complete. Final copy and UX review remain in 011; deployed publish refresh is a separate release-environment check |
-| 009 | **Contact**: Contact page and reusable, development-only contact form in contact sections | 002, 003, 004 | Spec, plan, and tasks approved; implementation not started |
+| 009 | **Contact**: Contact page and reusable, development-only contact form in contact sections | 002, 003, 004 | Phase B in progress; T3–T5 complete, authorized T6 content applied with verification pending, UX review in 011 |
 | 011 | **Release readiness**: design revisions, final copy and imagery, optimization, Lighthouse and axe audits, deferred UX reviews, CSP review, analytics and consent; after the owner is ready for release, Vercel production setup and deployed integration checks | all | Not started |
