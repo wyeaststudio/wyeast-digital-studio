@@ -12,6 +12,10 @@ import { GET as llmsTxt } from '../llms.txt/route';
 vi.mock('@/sanity/loaders/pages', () => ({ getHomePage: vi.fn(), getPage: vi.fn(), getPageSlugs: vi.fn() }));
 vi.mock('@/sanity/loaders/seo', () => ({ getSiteSeo: vi.fn(), getRoutableDocs: vi.fn() }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); } }));
+vi.mock('next/server', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next/server')>(),
+  connection: vi.fn().mockResolvedValue(undefined),
+}));
 
 let fixtures: Awaited<ReturnType<typeof pageBuilderFixtures>>;
 const props = (slug = 'page-builder-demo') => ({ params: Promise.resolve({ slug }) });
@@ -63,9 +67,11 @@ describe('builder routes [PB-R2, R3, R4, R5, R6, R18]', () => {
       vi.mocked(getHomePage).mockResolvedValue({ ...fixtures.home, seo: { _type: 'seo', noindex } });
       const urls = (await sitemap()).map((entry) => entry.url);
       expect(getHomePage).toHaveBeenLastCalledWith({ publishedOnly: true });
+      expect(getSiteSeo).toHaveBeenLastCalledWith({ publishedOnly: true });
       const response = await llmsTxt();
       const text = await response.text();
       expect(getHomePage).toHaveBeenLastCalledWith({ publishedOnly: true });
+      expect(getSiteSeo).toHaveBeenLastCalledWith({ publishedOnly: true });
       expect(urls.includes(absoluteUrl('/'))).toBe(!noindex);
       expect(text.includes(`- [Home](${absoluteUrl('/')})`)).toBe(!noindex);
       expect(urls).toContain(absoluteUrl('/about'));

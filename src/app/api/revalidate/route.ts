@@ -1,6 +1,8 @@
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 import { parseBody } from 'next-sanity/webhook';
+import { pathFor } from '@/lib/seo/routes';
+import { isValidPageSlug } from '@/sanity/validation';
 
 type WebhookPayload = { _type?: string; slug?: string | null };
 
@@ -21,6 +23,8 @@ export async function POST(request: NextRequest) {
 
   const tags = body.slug ? [body._type, `${body._type}:${body.slug}`] : [body._type];
   for (const tag of tags) revalidateTag(tag, 'max');
+  const path = body.slug && isValidPageSlug(body.slug) ? pathFor(body._type, body.slug) : null;
+  if (path) revalidatePath(path);
 
   return NextResponse.json({ revalidated: true, tags });
 }

@@ -2,6 +2,12 @@
 
 This site is built with **spec-driven development**: every feature is specified, planned, and broken into tasks before any code is written. AI agents and humans follow the same process.
 
+## Development and release
+
+The site remains in development until the owner says it is ready for release. Feature implementation, design revisions, copy updates, optimization, and UX checks are development work; they can be performed and verified locally or in an authorized test environment without release servers. The name `production` on a Sanity dataset does not by itself mean the site has launched or that writes are authorized.
+
+Complete the deferred design, content, optimization, and UX work and obtain the required owner approvals before setting up release servers. Once the owner is ready for release and the release environment exists, verify deployment-specific behavior, including the actual publish webhook and discovery outputs, before launch. Local tests do not establish that the deployed integration works.
+
 ## Structure
 
 ```
@@ -30,7 +36,7 @@ Each phase ends with an **explicit owner sign-off** before the next one starts.
 | 2. Plan | `plan.md`: technical design that satisfies the spec within the constitution | Owner approves plan |
 | 3. Tasks | `tasks.md`: small, ordered, testable tasks that trace to requirement IDs | Owner approves tasks |
 | 4. Implement | Code + tests, one task at a time, checked off in `tasks.md` | All automated checks pass |
-| 5. UX review | AI review agent compares screenshots to the spec and Figma; findings go in `review/` | Owner signs off and the feature is marked **Done** |
+| 5. UX review | AI review agent compares screenshots to the spec and owner-approved feature references; findings go in `review/` | Owner signs off and the feature is marked **Done** |
 
 Rules:
 
