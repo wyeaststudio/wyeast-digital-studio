@@ -1,14 +1,14 @@
 # 005 — Home page: Plan
 
-**Status:** Approved (2026-11-19) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — 009 reconciliation (2026-11-28) · **Spec:** [spec.md](./spec.md)
 
 ## Approach
 
-Use the existing `homePage` singleton, page-builder sections, route, SEO pipeline, and FAQ references delivered by 004. Do not add a separate Home template, duplicate section renderer, custom calendar, or booking implementation. A copy-only interim section can precede 009: use the existing `richTextSection` with the unique `booking` anchor and no form, scheduler, or availability. When 009 is complete, replace the placeholder with its approved section and configuration rather than reproducing Figma's illustrative calendar.
+Use the existing `homePage` singleton, page-builder sections, route, SEO pipeline, and FAQ references delivered by 004. Do not add a separate Home template, duplicate section renderer, custom calendar, or live submission implementation. A copy-only interim section can precede 009: use the existing `richTextSection` with the unique `booking` anchor and no form, scheduler, delivery, or availability. When 009 is complete, replace the placeholder with its approved reusable Contact section and configuration.
 
 The existing Home seed contains exaggerated performance/accessibility claims, jargon, and `/contact` CTAs. Replace those with the realistic **working-draft** copy below. The owner approved this draft for interim use; do not present it as final business claims. Keep the existing gradient hero until pre-launch readiness; do not use the watermarked Figma preview or an unlicensed image. Final copy, photo license, attribution, crop, and alt/decorative treatment are pre-launch gates and do not block 005 implementation.
 
-Preserve 004's server-rendered, TypeGen-derived section props and server-only Sanity image handling. Reuse 009's booking implementation and its accessibility, privacy, loading, unavailable, fallback, lazy-loading, and CSP behavior. If 009's integration contract requires a new page-builder block or query projection, implement only the agreed contract and regenerate TypeGen; do not guess at the shape before 009 is ready.
+Preserve 004's server-rendered, TypeGen-derived section props and server-only Sanity image handling. Reuse 009's development-only Contact implementation and its accessibility, validation, unavailable, and independent-state behavior. If 009's integration contract requires a new page-builder block or query projection, implement only the agreed contract and regenerate TypeGen; do not guess at the shape before 009 is ready.
 
 ## Provisional copy for development and review
 
@@ -24,12 +24,12 @@ All wording below is approved as interim placeholder content, not as a confirmed
 | Capabilities intro | Give your customers a clear path from finding your business to getting in touch. We bring design, accessibility, performance, and discoverability together. |
 | CTA banner | Have a project in mind? Tell us what you want your website to do. Let's talk about your goals and the next step for your business. |
 | Process | Discover and plan; Design and build; Test and refine; Launch and hand over. Descriptions focus on agreeing scope, clear content, accessibility checks, and handover without promising timelines or ongoing services. |
-| Interim booking placeholder | Heading: Booking is coming soon. Body: We're preparing our scheduling details. Please check back soon for booking information. This is informational copy only, not a way to contact or schedule. |
-| 009 booking introduction | Let's talk about your website. Share what you have in mind and choose a time for a discovery call. Use only after 009 supplies the real booking section and its approved behavior. |
+| Interim Contact placeholder | Heading: Contact is coming soon. Body: We're preparing our contact details. Please check back soon for a way to get in touch. This is informational copy only, not a way to submit an inquiry or schedule. |
+| 009 Contact introduction | Let's talk about your website. Share what you have in mind. Use only after 009 supplies the approved development-only Contact section. |
 | Home title | Accessible Web Design in Portland \| Wy'east Digital Studio |
 | Home description | Bespoke websites for small businesses in Portland and the Pacific Northwest. Built with accessible design, fast performance, and clear paths to get in touch. |
 
-Use six capability cards for accessible websites, fast-loading websites, clear answers for search tools, content AI search can understand, search-friendly foundations, and websites for local businesses. Explain each in plain language. Links are optional: include only destinations that exist and are approved; do not ship links to future 006/010 routes.
+Use six capability cards for accessible websites, fast-loading websites, clear answers for search tools, content AI search can understand, search-friendly foundations, and websites for local businesses. Explain each in plain language. Links are optional: include only destinations that exist and are approved; do not ship links to future routes.
 
 The six shared FAQ documents retain their topics but use cautious interim answers: project timing depends on scope and content readiness; proposals explain agreed scope and cost; the site uses Next.js, React, TypeScript, and Sanity; accessibility is addressed through design and testing without guaranteeing universal compliance; search foundations help tools understand content but cannot guarantee rankings or citations; handover and any support are discussed before launch. Confirm every operational claim with the owner before production launch. Keep the displayed FAQ and `FAQPage` data aligned.
 
@@ -49,7 +49,7 @@ The six shared FAQ documents retain their topics but use cautious interim answer
 ## Sanity content and schema
 
 - **Home singleton:** update its existing ordered `sections` and `seo.description`/optional social image only as approved. Do not create another Home document.
-- **Sections:** retain the hero, trust bar, feature grid, CTA banner, process, and FAQ blocks in order. Until 009 is ready, append an existing `richTextSection` after FAQ with `anchor: "booking"` and copy stating scheduling is coming soon. This reuses the existing schema, renderer, and section styles. Replace that block with 009's booking section after its contract is delivered; do not add a temporary schema type.
+- **Sections:** retain the hero, trust bar, feature grid, CTA banner, process, and FAQ blocks in order. Until 009 is ready, append an existing `richTextSection` after FAQ with `anchor: "booking"` and truthful interim Contact copy. This reuses the existing schema, renderer, and section styles. Replace that block with 009's reusable Contact section after its contract is delivered; do not add a temporary schema type.
 - **FAQ documents:** update only the six referenced FAQ records in `sanity/seed/seo.json` and the corresponding intended CMS records. The demo also references two of them; verify the shared-content effect and do not duplicate the answers.
 - **Site settings:** `homeTitle` is the Home title source in the existing metadata flow. Set only that field to the approved interim title. Do not rewrite `defaultDescription`, `businessDescription`, contact details, social links, or the full singleton as a side effect.
 - **Hero image:** retain the gradient fixture until an owner-supplied/licensed asset is approved before launch. Record its source, permission, attribution obligations, hotspot/crop, and alt text or decorative designation. Never store purchase credentials.
@@ -87,7 +87,7 @@ None planned. 009 owns any booking configuration and third-party origin requirem
 
 Tests reference the requirement IDs they verify.
 
-- **Interim implementation checks:** parse both seed files; verify the seven section types/order, one unique `booking` anchor, six referenced FAQ IDs, six capability cards, four process steps, and the two `/#booking` targets. Run lint, typecheck, and Vitest. These checks do not substitute for browser or UX acceptance.
+- **Interim implementation checks:** parse both seed files; verify the seven section types/order, one unique interim contact anchor, six referenced FAQ IDs, six capability cards, four process steps, and the approved interim CTA targets. Run lint, typecheck, and Vitest. These checks do not substitute for browser or UX acceptance.
 - **Browser and functional regression:** defer Playwright checks for section rendering/order, CTA navigation, FAQ/FAQPage parity, metadata, Visual Editing/publish refresh, and safe CMS updates until 011 (`HOME-R1`, `R4`–`R9`, `R11`). The actual 009 booking states are tested only after its integration is available (`HOME-R7`).
 - **Pre-launch accessibility and UX:** defer axe in both themes, keyboard/VoiceOver/reduced-motion/zoom/reflow checks, Figma screenshot review, and owner UX sign-off until 011, with the approved copy and licensed photo (`HOME-R3`, `R10`).
 - **Pre-launch performance:** defer final-image contrast, mobile/desktop Lighthouse, LCP ≤ 2.5 s (target 2.0 s), and CLS ≤ 0.1 verification until 011 (`HOME-R3`, `R7`, `R10`).

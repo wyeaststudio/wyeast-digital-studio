@@ -8,6 +8,14 @@ The owner approved this plan on 2026-11-28. The task list requires separate appr
 
 Create a mobile-first visual reference with the best available visual design agent, using existing site tokens and patterns, and obtain owner approval. During that design work, agree on the form fields, required/optional status, validation rules, and truthful unavailable copy. Record these decisions before implementing the form; if they change this spec or plan, stop and obtain the required approvals.
 
+**Approved design and field decisions (2026-11-28):**
+
+- Fields: Name, Email, Company, Website, Project type, Budget range, Message.
+- Required: Name, Email, Message.
+- Validation: Name 2–80 characters; valid email; Company 1–120 characters; absolute Website URL; Message 20–2000 characters.
+- Preview status: "Development preview — this form cannot send or store your inquiry."
+- References: the approved 009 light and dark mobile/desktop visual references use the existing warm stone, charcoal, deep-teal, and gold/dark-theme design tokens.
+
 Add a reusable contact section to the existing page builder for `/contact` and the identified Home, Services overview, and About contact sections. Use the same form in the service-detail contact section without converting the structured service document into a page-builder page. Keep unrelated CTA banners unchanged. The hero, header, and footer remain navigation links, with accurate non-booking wording and working destinations.
 
 The form is a development-only preview: validation runs in the browser, but there is no submission endpoint, delivery, persistence, tracking of entered values, or simulated success. The rendered page clearly explains that inquiries cannot be sent. Design the no-JavaScript and pre-hydration behavior so entered values cannot be sent by a native browser submission; test both explicitly. No scheduling embed is included.

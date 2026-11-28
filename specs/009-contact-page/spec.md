@@ -58,6 +58,6 @@ The site remains in development until the owner is ready for release. Final desi
 
 ## Open questions and prerequisites
 
-- [ ] During the design task, agree on the exact form fields, which are required, validation rules, and truthful preview/unavailable copy before form implementation.
-- [ ] Reconcile the approved 005 Home booking requirements and dependent plan/tasks with the owner's 009 direction, and remove 006's expectation that 010 will provide an audit-request page. Obtain the relevant owner approvals before implementation.
+- [x] During the design task, agree on the exact form fields, which are required, validation rules, and truthful preview/unavailable copy before form implementation. **Resolved (2026-11-28):** Name, Email, Company, Website, Project type, Budget range, and Message. Required: Name, Email, and Message. Name 2–80 characters; Email uses valid-email validation; Company 1–120 characters; Website requires an absolute URL; Message 20–2000 characters. Status copy: "Development preview — this form cannot send or store your inquiry." Light and dark visual references are approved.
+- [x] Reconcile the approved 005 Home booking requirements and dependent plan/tasks with the owner's 009 direction, and remove 006's expectation that 010 will provide an audit-request page. Obtain the relevant owner approvals before implementation. **Resolved (2026-11-28):** T1 completed; 005 and 006 spec, plan, and tasks were approved in order.
 - [ ] A separately specified and approved real inquiry workflow, including privacy and security, is required before visitors can send inquiries. Its timing and delivery mechanism are not decided by 009.
