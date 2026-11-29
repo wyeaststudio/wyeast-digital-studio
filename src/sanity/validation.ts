@@ -84,7 +84,7 @@ export function pageSectionsRule(value: unknown): true | string {
 
   for (const [index, section] of sections.entries()) {
     if (typeof section !== 'object' || section === null) continue;
-    if ('_type' in section && section._type === 'heroSection' && index !== 0) {
+    if ('_type' in section && (section._type === 'heroSection' || section._type === 'gradientHeroSection') && index !== 0) {
       return 'A hero can only appear once, as the first section.';
     }
     if (!('anchor' in section) || typeof section.anchor !== 'string' || section.anchor.length === 0) continue;

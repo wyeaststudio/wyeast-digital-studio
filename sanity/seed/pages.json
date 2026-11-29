@@ -231,8 +231,7 @@
     "sections": [
       {
         "_key": "services-intro",
-        "_type": "richTextSection",
-        "surface": "background",
+        "_type": "gradientHeroSection",
         "body": [
           {
             "_key": "services-intro-copy",
@@ -253,7 +252,7 @@
       {
         "_key": "services-list",
         "_type": "featureGridSection",
-        "surface": "card",
+        "surface": "background",
         "eyebrow": "Services",
         "heading": "Ways we can help",
         "intro": "Choose an area to explore, or consider how they can work together for your website.",
@@ -311,7 +310,8 @@
       {
         "_key": "process",
         "_type": "processStepsSection",
-        "surface": "background",
+        "surface": "primary",
+        "showPattern": true,
         "heading": "From first conversation to launch.",
         "intro": "A clear process keeps the work focused and helps you know what comes next.",
         "steps": [
@@ -324,7 +324,7 @@
       {
         "_key": "services-next-step",
         "_type": "contactSection",
-        "surface": "primary",
+        "surface": "background",
         "heading": "Take the next step",
         "intro": "Use this development preview to check your project details. Nothing is sent or saved."
       }

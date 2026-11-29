@@ -1,6 +1,6 @@
 # 006 — Services: Spec
 
-**Status:** Approved — 009 reconciliation (2026-11-28) · **Owner:** Wy'east Digital Studio · **Design:** Use existing page-builder patterns and design tokens; no dedicated service-page Figma frames
+**Status:** Approved — vector hero pattern revision; optimized hero pattern revision previously approved · **Owner:** Wy'east Digital Studio · **Design:** Existing page-builder patterns and design tokens; supplied hero pattern.
 
 ## Summary
 
@@ -26,6 +26,8 @@ Create a Services overview and a consistent set of service detail pages so small
 | SERVICES-R8 | WHEN an editor previews or publishes a Services page or service document, THE SYSTEM SHALL preserve Visual Editing and refresh the affected routes, metadata, structured data, sitemap, and `llms.txt` through existing cache invalidation. | - Presentation opens the overview and detail pages at their public routes and supports click-to-edit for their content.<br>- A publish/unpublish updates the relevant outputs without a redeploy.<br>- Draft-only editing data is absent from public responses. |
 | SERVICES-R9 | THE SYSTEM SHALL render all indexable Services content server-side and meet the constitution's accessibility, responsive-layout, performance, and SEO requirements. | - Each page has one `h1`, a logical outline, semantic landmarks, keyboard access, visible focus, and working reduced-motion behavior.<br>- Playwright/axe pass for affected routes in light and dark themes.<br>- Lighthouse meets the indexable-page budgets and Core Web Vitals thresholds in the constitution. |
 | SERVICES-R10 | THE SYSTEM SHALL keep the 006 Accessibility service detail distinct from any future live accessibility audit-request workflow. | - 006 provides only the Accessibility service detail page and approved Contact navigation.<br>- 006 does not implement form delivery, data collection, spam protection, or privacy behavior. |
+
+| SERVICES-R11 | THE SYSTEM SHALL present the Services overview heading on a primary-token gradient with the supplied decorative pattern. | - The gradient uses the site's design tokens, and the pattern uses an optimized vector SVG derivative of `public/background-pattern.svg`; the supplied SVG remains unchanged.<br>- Visually connect the existing introductory copy to the heading without excessive empty space, preserving its editability.<br>- The title remains the page's sole `h1`, is readable in light and dark themes, and the decoration is hidden from assistive technology.<br>- The hero works at mobile and desktop widths without horizontal overflow or obscuring content.<br>- Other pages' headers, Services copy and page-builder section order remain unchanged. |
 
 ## Candidate service inventory
 

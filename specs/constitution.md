@@ -1,6 +1,6 @@
 # Constitution — Wy'east Digital Studio website
 
-**Status:** Approved · **Version:** 4.2.0
+**Status:** Approved · **Version:** 4.4.0
 
 These principles override any individual spec, plan, or task. If a spec conflicts with the constitution, the constitution wins. Change it only through an amendment that the owner approves (see the end of this file).
 
@@ -16,6 +16,7 @@ The site is the studio's primary **lead-generation** tool. It shows small busine
 
 - Voice: **bespoke, crafted, Pacific Northwest, approachable, professional.** Write in plain language, avoid jargon, and keep a warm but confident tone.
 - Visual design follows the existing site design system and owner-approved feature references for layout, spacing, and type. The `Wy'east` design tokens are the source of truth for color and radius.
+- **Limited Figma exception (owner-approved, 2026-11-29):** The existing Home FAQ Figma design may be consulted solely as a visual reference for the Services overview hero's vector pattern. All other design-token, mobile-first, theme, and owner-approval requirements remain unchanged.
 - Use only design tokens (`bg-background`, `text-primary`, `rounded-lg`, …). Raw hex, OKLCH, or arbitrary values in components are prohibited unless the plan justifies them.
 - Light and dark themes are both first-class and must be verified in both modes. The default follows the OS preference (`prefers-color-scheme`), and a user toggle overrides it.
 - **Mobile-first.** Base styles target the smallest viewport (375 px), and larger layouts are added with `sm:`/`md:`/`lg:`/`xl:` min-width breakpoints. Desktop-first `max-*` overrides need a justification in the plan. Specs and design reviews start at mobile.
@@ -99,6 +100,8 @@ A task is done only when **all** of these pass:
 
 **Owner-approved implementation exception for 009 (2026-11-28):** T3–T5 may be checked complete after the front-end implementation and available local checks pass. Playwright, axe in both themes, mobile/desktop Lighthouse, and connected-content public/draft lifecycle checks are deferred to 011, when the test connection is available. These checks remain required before feature 009 is Done or released.
 
+**Owner-approved implementation exception for the gradient hero (2026-11-29):** 004 T16 and 006 T13 may be checked complete after their available local checks pass, including isolated browser and axe checks in both themes. Full-page mobile/desktop Lighthouse and connected-content verification of the new hero are deferred to 006 T14 and remain required before release. This exception does not authorize dataset writes.
+
 A **feature** is done when all its tasks are done and it has passed the **UX review**:
 
 - An AI review agent captures screenshots at 375, 768, 1280, and 1920 px in light and dark mode, then compares them to the spec's UX checklist and the owner-approved feature references.
@@ -126,6 +129,8 @@ Propose amendments by editing this file in a PR or task with the reason stated. 
 
 ### Amendment log
 
+- **4.4.0 (2026-11-29):** Allows 004 T16 and 006 T13 to complete after local checks, deferring full-page Lighthouse and connected-content verification of the gradient hero to 006 T14. Approved by the owner; dataset writes remain separately authorized.
+- **4.3.0 (2026-11-29):** Allows the existing Home FAQ Figma design as a visual reference solely for the Services overview hero's vector pattern; all other design and approval requirements remain unchanged. Approved by the owner.
 - **4.2.0 (2026-11-28):** Extends the 009 implementation exception to T4 and T5. Available local checks remain required; browser, axe, Lighthouse, and connected-content checks are deferred to 011 and remain feature-completion gates.
 - **4.1.0 (2026-11-28):** Adds an owner-approved, T3-only exception for deferring Playwright, axe, and Lighthouse until 011 test connections are available. These checks remain required before feature 009 is Done or released.
 - **4.0.0 (2026-11-28):** §§2 and 9 replace Figma as the design and UX-review reference with the existing site design system, design tokens, and owner-approved feature references. Screenshot review, the UX checklist, and owner sign-off remain required. Approved by the owner; Figma is no longer used.

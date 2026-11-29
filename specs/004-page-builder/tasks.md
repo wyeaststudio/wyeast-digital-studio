@@ -1,8 +1,15 @@
 # 004 — Page builder: Tasks
 
-**Status:** Approved (2026-11-18) · **Plan:** [plan.md](./plan.md)
+**Status:** Approved — inline vector pattern revision; vector hero pattern revision previously approved · **Plan:** [plan.md](./plan.md)
 
 Run the tasks in order. Each is small and independently verifiable, and each lists the requirements it covers and how to verify it. While working, run only the task's own check. Run the full Definition of Done (constitution §9) once, in T15. Tasks marked _(lightweight model)_ are routine generation that can go to a cheaper model (constitution §10).
+
+## Gradient hero revision
+
+- [x] **T17 — Use the supplied hero pattern** · _Covers:_ PB-R25, SERVICES-R9, SERVICES-R11 · _Prerequisites:_ approved revised 004 and 006 specifications, plans and tasks · _Verify:_ render a simplified vector SVG derivative of the supplied SVG inline as the decorative background of the shared gradient hero and preserve the original; preserve token gradient, content, editing and accessibility. Verify the actual Services route, both themes, responsive layout, SVG rendering and opacity, contrast, axe, mobile/desktop Lighthouse, lint, typecheck, unit tests and build. No Sanity writes.
+  - **Task log (2026-11-29):** Preserved the supplied SVG and generated a 56 KB inline vector derivative. Lint, typecheck, build, 425 Vitest tests and 64 Playwright checks pass, including axe in both themes across four browser projects. Mobile and desktop Services Lighthouse pass all four 100-category gates, LCP and CLS budgets. No Sanity writes.
+- [x] **T16 — Add a reusable gradient hero** · _Covers:_ PB-R7–R9, PB-R12, PB-R25 · _Prerequisites:_ approved revised spec, plan and tasks · _Verify:_ implement the new typed block, schema, query, validation, renderer and Visual Editing mappings as planned; test single/mixed hero ordering, editable Portable Text, one `h1`, fallback and existing hero behavior. Verify light/dark gradient and pattern contrast, responsive layout, isolated axe and Playwright, lint, typecheck, unit tests and build. Under the owner-approved constitution §9 exception, defer full-page Lighthouse and connected-content verification of the new hero to 006 T14. Do not write to Sanity datasets; Services content adoption is a separately approved 006 task.
+  - **Task log (2026-11-29):** Added the reusable block, editor mapping, schema, TypeGen and mixed-hero validation. Lint, typecheck, build, 424 Vitest tests and 32 isolated Playwright/axe checks across four browsers and both themes pass; gradient/pattern contrast is sampled across both themes. Existing Lighthouse routes pass mobile and desktop but do not include the new hero; its full-page Lighthouse and connected-content verification remain in 006 T14 under the approved exception. No dataset writes.
 
 ## Phase A — Content
 

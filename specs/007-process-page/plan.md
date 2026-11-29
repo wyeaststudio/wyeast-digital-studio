@@ -1,12 +1,22 @@
 # 007 — Process section on Services overview: Plan
 
-**Status:** Approved · **Spec:** [spec.md](./spec.md) · Revised 2026-11-28.
+**Status:** Approved — Services process surface and pattern revision · **Spec:** [spec.md](./spec.md) · Revised 2026-11-29.
+
+## Services process surface and pattern revision (PROCESS-R7, PB-R10, PB-R17)
+
+Add an optional, default-off pattern setting to `processStepsSection`, expose it in the shared section projection and regenerate Sanity TypeGen types. Render the existing optimized hero vector as an aria-hidden, non-interactive decorative layer only when the editor enables the setting on a primary-surface process section. Other process sections, including Home and the demo, retain their existing appearance. Preserve all existing surface choices and editor controls.
+
+Set the Services process fixture to `primary` with the pattern enabled; retain its content, order, cards and semantic list. Keep the card foregrounds and make connectors use the section surface's matching foreground. Verify primary heading and connector contrast over both extremes of the pattern in light and dark themes; use an existing token-based tint if needed for the constitution's contrast requirements. Preserve section and text editing metadata.
+
+For the existing Services document, require separate explicit authorization before any dataset write. Inspect raw published, draft and release versions; stop for ambiguity or conflicting unpublished changes. Patch only the matching published process section's surface and pattern setting with a fresh revision guard; compare the full document afterward to verify preservation. Do not write to Home or other documents.
+
+Test opt-in, default-off and other-surface behavior, the Services fixture and actual route, editor-selected surfaces, contrast, responsive layout and axe in both themes. Run the applicable constitution §9 gates, including mobile and desktop Lighthouse. Resolve the missing original hero source SVG and finish the open 006 T15 task before implementing this task.
 
 ## Approach
 
 Reuse the existing `processStepsSection` already shown on Home in the existing `/services` page-builder document. Add the same heading, introduction, four stages, icons, and descriptions to the Services overview after `services-list` and before `services-next-step`. Preserve Home's existing process section and the rest of the Services page.
 
-Do not create a `/process` page, navigation link, page-specific SEO, Figma design, new content type, route, or schema field. The `labelledLink` schema/query/rendering change from the superseded Process-page plan is not needed and should be removed as part of this revision.
+Do not create a `/process` page, navigation link, page-specific SEO, Figma design, new content type, or route. The surface and pattern revision above adds only its specified optional schema field. The `labelledLink` schema/query/rendering change from the superseded Process-page plan is not needed and should be removed as part of this revision.
 
 Before any live Sanity mutation, inspect the published and draft `services` document and its revision. The existing document was created for 006, so `--missing` will not apply. If the owner separately authorizes a live update, use a revision-guarded, field-scoped patch that inserts only the section and preserves all editor-managed content. Stop and ask if the section already exists, the content conflicts, or a safe patch cannot be made.
 
@@ -41,7 +51,7 @@ Before any live Sanity mutation, inspect the published and draft `services` docu
 
 Keep the Services CTA and all other Services sections unchanged.
 
-## Safe content rollout
+## Original section-insertion rollout
 
 - The Services document already exists in the configured dataset. Read its published and draft state, revision, sections, and target insertion point before writing.
 - After explicit owner authorization, apply a revision-guarded patch that inserts only the new section immediately before `services-next-step`. Preserve all existing fields, section keys, order, and draft content; do not use full-document `--replace` or `--missing` for this existing document.

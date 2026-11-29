@@ -20,6 +20,8 @@ export function isRenderableSection(section: PageSection | null | undefined): se
     case 'heroSection':
       return hasText(section.heading) && Boolean(section.image?.asset?._ref) &&
         (section.image?.decorative === true || hasText(section.image?.alt));
+    case 'gradientHeroSection':
+      return true;
     case 'trustBarSection':
       return Boolean(section.items?.length && section.items.every((item) => item && hasText(item.text) && hasText(item.icon)));
     case 'featureGridSection':

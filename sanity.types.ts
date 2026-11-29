@@ -164,6 +164,7 @@ export type ProcessStepsSection = {
   surface?: "background" | "card" | "primary";
   heading?: string;
   intro?: string;
+  showPattern?: boolean;
   steps?: Array<{
     icon?: IconName;
     title?: string;
@@ -220,6 +221,12 @@ export type TrustBarSection = {
   }>;
 };
 
+export type GradientHeroSection = {
+  _type: "gradientHeroSection";
+  anchor?: string;
+  body?: RichTextBody;
+};
+
 export type HeroSection = {
   _type: "heroSection";
   anchor?: string;
@@ -244,6 +251,9 @@ export type PageSections = Array<
   | ({
       _key: string;
     } & HeroSection)
+  | ({
+      _key: string;
+    } & GradientHeroSection)
   | ({
       _key: string;
     } & TrustBarSection)
@@ -550,6 +560,7 @@ export type AllSanitySchemaTypes =
   | CtaBannerSection
   | FeatureGridSection
   | TrustBarSection
+  | GradientHeroSection
   | HeroSection
   | PageSections
   | IconName
@@ -699,7 +710,7 @@ export type HOME_FAQS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage" && _id == "homePage"][0]{ _id, _type, seo, sections[]{   _key, _type, anchor, surface,  _type == "heroSection" => {    eyebrow, heading, body, showLockup,    primaryCta{ label, "href": link.href },    secondaryCta{ label, "href": link.href },    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  _type == "trustBarSection" => { items[]{ _key, icon, text } },  _type == "featureGridSection" => {    eyebrow, heading, intro,    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }  },  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },  _type == "contactSection" => { heading, intro },  _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },  _type == "richTextSection" => { heading, body },  _type == "testimonialsSection" => {    heading,    "items": items[@->permission == true]->{      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }    }  } } }
+// Query: *[_type == "homePage" && _id == "homePage"][0]{ _id, _type, seo, sections[]{   _key, _type, anchor, surface,  _type == "heroSection" => {    eyebrow, heading, body, showLockup,    primaryCta{ label, "href": link.href },    secondaryCta{ label, "href": link.href },    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  _type == "gradientHeroSection" => { body },  _type == "trustBarSection" => { items[]{ _key, icon, text } },  _type == "featureGridSection" => {    eyebrow, heading, intro,    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }  },  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },  _type == "contactSection" => { heading, intro },  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },  _type == "richTextSection" => { heading, body },  _type == "testimonialsSection" => {    heading,    "items": items[@->permission == true]->{      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }    }  } } }
 export type HOME_PAGE_QUERY_RESULT = {
   _id: "homePage";
   _type: "homePage";
@@ -761,6 +772,13 @@ export type HOME_PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "gradientHeroSection";
+        anchor: string | null;
+        surface: null;
+        body: RichTextBody | null;
+      }
+    | {
+        _key: string;
         _type: "heroSection";
         anchor: string | null;
         surface: null;
@@ -793,6 +811,7 @@ export type HOME_PAGE_QUERY_RESULT = {
         surface: "background" | "card" | "primary" | null;
         heading: string | null;
         intro: string | null;
+        showPattern: boolean | null;
         steps: Array<{
           _key: string;
           icon: IconName | null;
@@ -844,7 +863,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{    _id, _type, title, "slug": slug.current, seo, sections[]{   _key, _type, anchor, surface,  _type == "heroSection" => {    eyebrow, heading, body, showLockup,    primaryCta{ label, "href": link.href },    secondaryCta{ label, "href": link.href },    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  _type == "trustBarSection" => { items[]{ _key, icon, text } },  _type == "featureGridSection" => {    eyebrow, heading, intro,    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }  },  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },  _type == "contactSection" => { heading, intro },  _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },  _type == "richTextSection" => { heading, body },  _type == "testimonialsSection" => {    heading,    "items": items[@->permission == true]->{      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }    }  } }  }
+// Query: *[_type == "page" && slug.current == $slug][0]{    _id, _type, title, "slug": slug.current, seo, sections[]{   _key, _type, anchor, surface,  _type == "heroSection" => {    eyebrow, heading, body, showLockup,    primaryCta{ label, "href": link.href },    secondaryCta{ label, "href": link.href },    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  _type == "gradientHeroSection" => { body },  _type == "trustBarSection" => { items[]{ _key, icon, text } },  _type == "featureGridSection" => {    eyebrow, heading, intro,    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }  },  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },  _type == "contactSection" => { heading, intro },  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },  _type == "richTextSection" => { heading, body },  _type == "testimonialsSection" => {    heading,    "items": items[@->permission == true]->{      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }    }  } }  }
 export type PAGE_QUERY_RESULT = {
   _id: string;
   _type: "page";
@@ -908,6 +927,13 @@ export type PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "gradientHeroSection";
+        anchor: string | null;
+        surface: null;
+        body: RichTextBody | null;
+      }
+    | {
+        _key: string;
         _type: "heroSection";
         anchor: string | null;
         surface: null;
@@ -940,6 +966,7 @@ export type PAGE_QUERY_RESULT = {
         surface: "background" | "card" | "primary" | null;
         heading: string | null;
         intro: string | null;
+        showPattern: boolean | null;
         steps: Array<{
           _key: string;
           icon: IconName | null;
@@ -1032,8 +1059,8 @@ declare module "@sanity/client" {
     '*[_type in $types && defined(slug.current) && seo.noindex != true]{\n  _type,\n  "slug": slug.current,\n  _updatedAt,\n  "title": coalesce(seo.title, title),\n  "description": seo.description\n}': ROUTABLE_DOCS_QUERY_RESULT;
     '*[_type == $type && slug.current == $slug && seo.noindex != true][0]{\n  "title": coalesce(seo.title, title)\n}': OG_DOC_QUERY_RESULT;
     '*[_type == "faq" && defined(question)] | order(_createdAt asc, _id asc)[0...12]{ _id, question, answer }': HOME_FAQS_QUERY_RESULT;
-    '*[_type == "homePage" && _id == "homePage"][0]{ _id, _type, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n } }': HOME_PAGE_QUERY_RESULT;
-    '*[_type == "page" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n }\n  }': PAGE_QUERY_RESULT;
+    '*[_type == "homePage" && _id == "homePage"][0]{ _id, _type, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "gradientHeroSection" => { body },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n } }': HOME_PAGE_QUERY_RESULT;
+    '*[_type == "page" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "gradientHeroSection" => { body },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n }\n  }': PAGE_QUERY_RESULT;
     '*[_type == "page" && defined(slug.current)].slug.current': PAGE_SLUGS_QUERY_RESULT;
     '*[_type == "service" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, summary,\n    introduction, scope, process,\n    "faqs": faqs[]->{ _id, question, answer },\n    cta{ label, "href": link.href },\n    seo\n  }': SERVICE_QUERY_RESULT;
     '*[_type == "service" && defined(slug.current)].slug.current': SERVICE_SLUGS_QUERY_RESULT;

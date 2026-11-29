@@ -1,9 +1,22 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { GradientHeroPattern } from '@/components/sections/gradient-hero-pattern';
 import { OG_PALETTE } from '@/lib/seo/og';
 
 const css = readFileSync(join(__dirname, 'globals.css'), 'utf8');
+
+describe('gradient hero pattern [PB-R25]', () => {
+  it('uses a smaller vector derivative without embedded images', () => {
+    const original = readFileSync(join(process.cwd(), 'public/background-pattern.svg'), 'utf8');
+    const optimized = renderToStaticMarkup(createElement(GradientHeroPattern));
+    expect(optimized).toMatch(/<path[\s>]/);
+    expect(optimized).not.toMatch(/<image[\s>]|data:image\//i);
+    expect(Buffer.byteLength(optimized)).toBeLessThan(Buffer.byteLength(original));
+  });
+});
 
 function block(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
@@ -51,6 +64,20 @@ function contrast(a: string, b: string): number {
   return contrastRgb(oklchToLinearRgb(a), oklchToLinearRgb(b));
 }
 
+function interpolateOklab(a: string, b: string, amount: number): Rgb {
+  const toLab = (value: string) => {
+    const match = value.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)/);
+    if (!match) throw new Error(`Not an oklch() color: ${value}`);
+    const [l, c, h] = match.slice(1).map(Number);
+    return [l, c * Math.cos(h * Math.PI / 180), c * Math.sin(h * Math.PI / 180)];
+  };
+  const start = toLab(a);
+  const end = toLab(b);
+  const [l, x, y] = start.map((value, index) => value + (end[index] - value) * amount);
+  const h = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  return oklchToLinearRgb(`oklch(${l} ${Math.hypot(x, y)} ${h})`);
+}
+
 // Sidebar tokens are excluded: the site has no sidebar (owner decision, T3).
 const TEXT_PAIRS: [fg: string, bg: string][] = [
   ['foreground', 'background'],
@@ -94,6 +121,25 @@ describe.each([
   ] as const)('hero text stays at least 7:1 over a %s photo at the weakest scrim stop [PB-R13]', (_name, photo) => {
     const surface = blend(oklchToLinearRgb(tokens.background), [...photo], 0.9);
     expect(contrastRgb(oklchToLinearRgb(tokens.foreground), surface)).toBeGreaterThanOrEqual(7);
+  });
+
+  it('gradient hero text stays at least 7:1 across the pattern and gradient [PB-R25]', () => {
+    const foreground = oklchToLinearRgb(tokens['primary-foreground']);
+    for (let step = 0; step <= 100; step++) {
+      const gradient = interpolateOklab(tokens.primary, tokens['primary-hover'], step / 100);
+      const tinted = blend(oklchToLinearRgb(tokens.foreground), gradient, 0.5);
+      for (const pattern of [[0, 0, 0], [1, 1, 1]] as Rgb[]) {
+        expect(contrastRgb(foreground, blend(pattern, tinted, 0.06))).toBeGreaterThanOrEqual(7);
+      }
+    }
+  });
+
+  it('primary process text stays at least 7:1 across the pattern [PROCESS-R7, PB-R10]', () => {
+    const foreground = oklchToLinearRgb(tokens['primary-foreground']);
+    const background = blend(oklchToLinearRgb(tokens.foreground), oklchToLinearRgb(tokens.primary), 0.5);
+    for (const pattern of [[0, 0, 0], [1, 1, 1]] as Rgb[]) {
+      expect(contrastRgb(foreground, blend(pattern, background, 0.06))).toBeGreaterThanOrEqual(7);
+    }
   });
 });
 

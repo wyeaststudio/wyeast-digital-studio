@@ -1,6 +1,6 @@
 # 007 — Process section on Services overview: Spec
 
-**Status:** Approved · **Owner:** Wy'east Digital Studio · **Revised:** 2026-11-28
+**Status:** Approved — Services process surface and pattern revision · **Owner:** Wy'east Digital Studio · **Revised:** 2026-11-29
 
 ## Summary
 
@@ -23,12 +23,13 @@ This revision supersedes the previously approved standalone Process-page scope. 
 | PROCESS-R4 | WHEN an editor previews or publishes the Services page, THE SYSTEM SHALL use its existing Visual Editing and cache invalidation paths. | - The new section is editable as part of the existing Services page.<br>- Published changes refresh through existing cache tags without a redeploy, and draft-only data remains absent from public responses. |
 | PROCESS-R5 | THE SYSTEM SHALL render the Services overview, including its process section, responsively and accessibly. | - The section uses the existing ordered-list semantics, logical heading order, keyboard-accessible content, visible focus, and both light and dark themes.<br>- Browser, axe, Lighthouse, and manual checks remain in the 011 UX gate. |
 | PROCESS-R6 | THE SYSTEM SHALL retain clearly identified provisional process copy until owner approval for launch. | - The process copy matches Home, remains provisional, and avoids unsupported business claims.<br>- Updating the Services document preserves existing editor content and drafts. |
+| PROCESS-R7 | THE SYSTEM SHALL present the Services overview process section on the primary surface with the existing hero's decorative vector pattern. | - The section uses `bg-primary` and the optimized vector pattern used by the Services hero; editors can opt process sections into the pattern.<br>- Its heading, introduction, step cards and connectors remain legible in light and dark themes; the decoration is hidden from assistive technology.<br>- Home's process section, existing editor controls, section content and ordering remain unchanged.<br>- Responsive layout, axe and Lighthouse meet the constitution's requirements. |
 
 ## Content model
 
 - Keep the existing `page` document with slug `services` and its ordered `pageSections` array.
-- Reuse the existing `processStepsSection` block and copy its current Home fixture content into the Services page fixture.
-- Do not add a new schema field, document type, route, query, metadata model, or navigation entry.
+- Reuse the existing `processStepsSection` block and the current Home process content in the Services page fixture.
+- Add an optional editor-controlled process-section pattern setting; leave it off for existing sections unless explicitly enabled. Do not add a document type, route, metadata model, or navigation entry.
 
 ## Non-functional requirements
 
