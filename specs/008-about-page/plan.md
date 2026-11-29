@@ -1,12 +1,12 @@
 # 008 — About page: Plan
 
-**Status:** Approved (development/release clarification, 2026-11-28) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved (About hero revision, 2026-11-29) · **Spec:** [spec.md](./spec.md)
 
-The owner approved the discovery-refresh revision and the subsequent development/release clarification on 2026-11-28. The revised task list requires separate approval before implementation resumes.
+The owner approved the discovery-refresh revision and the subsequent development/release clarification on 2026-11-28. On 2026-11-29, the owner approved revising the About hero to use the same gradient and pattern overlay as the Services overview. This revision reuses the existing page-builder block.
 
 ## Approach
 
-Use the existing `page` document and `/{slug}` page-builder route for `/about`. Follow the existing Home and Services design system, tokens, and responsive patterns rather than creating a separate page template or design in Figma. Use the existing page header, rich-text sections for the owner-informed story and approach, and a CTA banner to the existing `/#booking` placeholder. The exact copy, section headings, and number of rich-text sections will be determined with the owner in a dedicated writing task.
+Use the existing `page` document and `/{slug}` page-builder route for `/about`. Follow the existing Home and Services design system, tokens, and responsive patterns rather than creating a separate page template or design in Figma. Use the existing `gradientHeroSection` for the first section so the About title and introduction share the Services overview's gradient and decorative pattern. Preserve the existing “Meet Kelly” heading as an authored `h3` Portable Text block, which the hero's `headingLevel={2}` renders as an `h2`, followed by its current introductory copy. Keep the remaining rich-text sections and CTA to the existing `/#booking` placeholder unchanged.
 
 The writing task must gather and confirm the studio's identity, story, audience, approach, and publishable facts before drafting copy. Owner-confirmed information may be used provisionally; final copy and any imagery require approval in 011. Do not invent personal or business details. If the owner wants imagery or a layout that the existing blocks cannot support, stop and obtain approval of the necessary spec and plan changes before implementing them.
 
@@ -26,9 +26,9 @@ No new schema, page template, or component is expected. The shared discovery loa
 
 ## Content and presentation
 
-- Add one `page` fixture with a stable ID, unique `about` slug, page-specific SEO, and an ordered section array to `sanity/seed/pages.json`.
-- Use the existing `PageHeader` for the single `h1`, one or more `richTextSection` blocks for the story and approach, and a `ctaBannerSection` linking to `/#booking` while 009 is unavailable. Use existing section surfaces and spacing.
-- The hero block requires an image asset, so do not add an empty image-backed hero or assume a photograph is available.
+- Keep the `page` fixture with its stable ID, unique `about` slug, page-specific SEO, and ordered section array in `sanity/seed/pages.json`.
+- Use the existing `gradientHeroSection` for the first section and preserve the current `meet-kelly` key and introductory copy. Move “Meet Kelly” into the hero Portable Text body as an authored `h3` block so the existing renderer outputs an h2. Keep the following `richTextSection` blocks and Contact section in their current order.
+- The gradient hero is decorative and requires no image asset; do not add an image or change the shared hero renderer for this page.
 - Keep claims and interim copy traceable to owner input. Do not seed invented biographies, testimonials, credentials, or commitments. Request owner approval for final copy and any licensed imagery in 011.
 - When 009 provides its approved contact or booking experience, update the CTA destination and wording under that feature's integration work; do not implement booking in 008.
 
@@ -56,6 +56,7 @@ The existing route emits FAQ structured data only when applicable. Do not add a 
 
 - Before importing, inspect the target dataset's published, draft, and release-version documents using the raw perspective for both the intended document ID and the `about` slug. `--missing` checks IDs, not slugs or drafts.
 - If any existing document or version conflicts, stop and ask the owner; do not create a duplicate route or overwrite content. Never use full-document `--replace`.
+- Updating the existing published About document to use the gradient hero requires separate explicit owner authorization. After authorization, use a revision-guarded, field-scoped patch that changes only the first section's type and body, preserving the section key, all subsequent sections, SEO, drafts, and release versions; stop if the heading or copy cannot be preserved exactly.
 - Use the existing `--missing` seed workflow only when collision checks pass and the owner explicitly authorizes the target dataset write. For an existing About document, require a separately authorized revision-guarded, field-scoped patch, preserving unrelated fields, section keys, order, drafts, and release versions; stop if that cannot be done safely.
 - Verify the resulting published page and relevant discovery outputs without treating a failed or skipped write as success.
 - During development, verify the resulting dataset content through a local build and exercise publish refresh in an owner-authorized isolated lifecycle test. Do not require release servers to complete this development work. After the owner is ready for release and the release environment is configured, verify its actual webhook, page, and discovery outputs before launch; local lifecycle evidence does not substitute for that integration check.
@@ -69,7 +70,7 @@ No new package, environment variable, external origin, or CSP change is planned.
 All new tests reference the relevant `ABOUT-R` IDs.
 
 - **Vitest:** test fixture structure, its unique slug and intended section order, supported content and CTA, and preservation of existing fixtures. Test discovery and preview mapping as needed to cover About-specific behavior without duplicating existing generic tests.
-- **Playwright:** on a dataset containing the About fixture, verify the route, header/footer links, section content and order, one `h1`, heading hierarchy, working interim CTA, metadata, canonical URL, indexability, sitemap and `llms.txt` inclusion, and noindex/unpublished exclusion. Exercise state changes in an isolated test dataset or controlled fixtures, not by unpublishing live editor content. Check public responses do not expose draft-only editing data.
+- **Playwright:** on a dataset containing the About fixture, verify the route, header/footer links, gradient hero and decorative pattern, section content and order, one `h1`, heading hierarchy, working interim CTA, metadata, canonical URL, indexability, sitemap and `llms.txt` inclusion, and noindex/unpublished exclusion. Exercise state changes in an isolated test dataset or controlled fixtures, not by unpublishing live editor content. Check public responses do not expose draft-only editing data.
 - **Publication lifecycle:** use the isolated Playwright-backed `scripts/test-about-publication.ts` test to reproduce and verify the actual state changes and signed webhook refresh. Cover both a newly published route and preservation of existing discovery entries, and add focused regression tests for the root cause once identified. The script requires the separately authorized temporary-document cleanup described above.
 - **Accessibility:** run axe against `/about` in both light and dark themes; check keyboard and focus behavior. Authenticated Presentation and manual screen-reader, zoom, reflow, and reduced-motion checks are included in the 011 UX review.
 - **Lighthouse:** add `/about` with the full indexable-page assertions to both existing Lighthouse CI configs; run mobile and desktop audits, including LCP ≤ 2.5 s and CLS ≤ 0.1. INP is a field metric to verify when sufficient production data is available.

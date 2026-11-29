@@ -6,14 +6,24 @@ import { pageBuilderFixtures } from '../src/test-utils/page-builder';
 import { expectNoA11yViolations } from './helpers/axe';
 
 let hero: string;
+let aboutHero: string;
 test.beforeAll(async () => {
-  const { services } = await pageBuilderFixtures();
+  const { services, about } = await pageBuilderFixtures();
   const section = services.sections?.[0];
   if (section?._type !== 'gradientHeroSection' || !services.title) throw new Error('Expected Services gradient hero fixture');
   hero = renderToStaticMarkup(createElement(GradientHeroSection, {
     section,
     title: services.title,
     headingId: 'services-intro-heading',
+    titleDataAttribute: 'title',
+    bodyDataAttribute: 'body',
+  }));
+  const aboutSection = about.sections?.[0];
+  if (aboutSection?._type !== 'gradientHeroSection' || !about.title) throw new Error('Expected About gradient hero fixture');
+  aboutHero = renderToStaticMarkup(createElement(GradientHeroSection, {
+    section: aboutSection,
+    title: about.title,
+    headingId: 'about-intro-heading',
     titleDataAttribute: 'title',
     bodyDataAttribute: 'body',
   }));
@@ -45,6 +55,33 @@ test('vector has transparent background and a colored pattern [PB-R25]', async (
   expect(pixels.transparent).toBeGreaterThan(0);
   expect(pixels.colored).toBeGreaterThan(0);
 });
+
+for (const theme of ['light', 'dark'] as const) {
+  for (const width of [375, 768, 1280, 1920]) {
+    test(`About gradient hero is readable and accessible at ${width}px in ${theme} [ABOUT-R1, ABOUT-R6, ABOUT-R7]`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await page.goto('/page-builder-demo');
+      const { styles, fontClasses } = await page.evaluate(() => ({
+        styles: [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) => link.outerHTML).join(''),
+        fontClasses: document.documentElement.className.replace(/\bdark\b/g, ''),
+      }));
+      await page.setContent(`<!doctype html><html lang="en" class="${fontClasses} ${theme === 'dark' ? 'dark' : ''}"><head>${styles}</head><body><main>${aboutHero}</main></body></html>`);
+      await page.evaluate(() => document.fonts.ready);
+
+      const region = page.getByRole('region', { name: 'About' });
+      await expect(region.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+      await expect(region.getByRole('heading', { level: 2, name: 'Meet Kelly' })).toBeVisible();
+      await expect(region.getByText(/Wy'east Digital Studio is a solo boutique/)).toBeVisible();
+      await expect(region).toHaveCSS('background-image', /linear-gradient/);
+      const pattern = region.locator('svg[aria-hidden="true"]');
+      await expect(pattern.locator('path')).toHaveCount(1);
+      await expect(pattern).toHaveCSS('opacity', '0.06');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expectNoA11yViolations(page, { include: 'main' });
+    });
+  }
+}
 
 for (const theme of ['light', 'dark'] as const) {
   for (const width of [320, 375, 768, 1280, 1920]) {

@@ -343,10 +343,11 @@
     "sections": [
       {
         "_key": "meet-kelly",
-        "_type": "richTextSection",
-        "surface": "background",
-        "heading": "Meet Kelly",
+        "_type": "gradientHeroSection",
         "body": [
+          { "_key": "meet-kelly-heading", "_type": "block", "style": "h3", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Meet Kelly" }
+          ] },
           { "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [
             { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east Digital Studio is a solo boutique web design and development studio founded by Kelly Gibbens. As founder, designer, and developer, Kelly creates custom, modern websites with accessibility and performance in mind." }
           ] }

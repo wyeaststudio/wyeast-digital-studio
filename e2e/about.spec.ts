@@ -7,6 +7,10 @@ test('About page presents the story, navigation, and shared Contact form [ABOUT-
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('About');
+  const hero = main.getByRole('region', { name: 'About' });
+  await expect(hero).toHaveCSS('background-image', /linear-gradient/);
+  await expect(hero.locator('svg[aria-hidden="true"] path')).toHaveCount(1);
+  await expect(hero.locator('[data-sanity*="path=sections:meet-kelly.body;"]')).not.toBeEmpty();
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
     'Meet Kelly', "Why Wy'east", 'A thoughtful foundation', 'Take the next step',
   ]);

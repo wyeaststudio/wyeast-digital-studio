@@ -5,7 +5,7 @@ import shell from '../../../sanity/seed/shell.json';
 import { PAGE_QUERY, ROUTABLE_DOCS_QUERY } from '../queries';
 
 describe('About fixture [ABOUT-R1, ABOUT-R2, ABOUT-R3, ABOUT-R4]', () => {
-  it('uses the existing page builder and shared contact section', async () => {
+  it('uses the existing page builder, gradient hero, and shared contact section', async () => {
     const aboutPages = pages.filter((doc) => doc._type === 'page' && doc.slug?.current === 'about');
     expect(aboutPages).toHaveLength(1);
     const result = await evaluate(parse(PAGE_QUERY), { dataset: pages, params: { slug: 'about' } });
@@ -15,7 +15,14 @@ describe('About fixture [ABOUT-R1, ABOUT-R2, ABOUT-R3, ABOUT-R4]', () => {
       title: 'About',
       slug: 'about',
       sections: [
-        { _key: 'meet-kelly', _type: 'richTextSection', heading: 'Meet Kelly' },
+        {
+          _key: 'meet-kelly',
+          _type: 'gradientHeroSection',
+          body: [
+            { style: 'h3', children: [expect.objectContaining({ text: 'Meet Kelly' })] },
+            { style: 'normal', children: [expect.objectContaining({ text: expect.stringContaining('Wy\'east Digital Studio is a solo boutique') })] },
+          ],
+        },
         { _key: 'why-wyeast', _type: 'richTextSection', heading: 'Why Wy\'east' },
         { _key: 'approach', _type: 'richTextSection', heading: 'A thoughtful foundation' },
         {

@@ -151,6 +151,19 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(container.querySelector('header')).not.toBeInTheDocument();
   });
 
+  it('renders the About introduction in the shared gradient hero [ABOUT-R1, ABOUT-R6, ABOUT-R7]', () => {
+    const { container } = render(
+      <PageSections sections={fixtures.about.sections} title="About" documentId="about" documentType="page" />,
+    );
+    const region = screen.getByRole('region', { name: 'About' });
+    expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Meet Kelly' })).toBeInTheDocument();
+    expect(region).toHaveClass('bg-linear-to-br', 'from-primary', 'to-primary-hover');
+    expect(region).toHaveTextContent('Wy\'east Digital Studio is a solo boutique web design and development studio');
+    expect(region.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
+    expect(container.querySelector('header')).not.toBeInTheDocument();
+  });
+
   it('maps a Home gradient hero title to site settings and skips misplaced heroes [PB-R7, PB-R9, PB-R25]', () => {
     const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const gradientHero: PageSection = { _type: 'gradientHeroSection', _key: 'gradient', anchor: null, surface: null, body: null };
