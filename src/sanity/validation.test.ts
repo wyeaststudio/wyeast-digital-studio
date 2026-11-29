@@ -131,6 +131,10 @@ describe('pageSectionsRule [PB-R9, PB-R11]', () => {
   it.each([
     [{ _type: 'faqSection' }, { _type: 'heroSection' }],
     [{ _type: 'heroSection' }, { _type: 'heroSection' }],
+    [{ _type: 'faqSection' }, { _type: 'gradientHeroSection' }],
+    [{ _type: 'heroSection' }, { _type: 'gradientHeroSection' }],
+    [{ _type: 'gradientHeroSection' }, { _type: 'heroSection' }],
+    [{ _type: 'gradientHeroSection' }, { _type: 'gradientHeroSection' }],
   ])('rejects a hero outside the first position or a second hero (%j)', (...sections) => {
     expect(pageSectionsRule(sections)).toEqual(expect.stringContaining('hero'));
   });

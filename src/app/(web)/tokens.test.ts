@@ -1,9 +1,24 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { GradientHeroPattern } from '@/components/sections/gradient-hero-pattern';
 import { OG_PALETTE } from '@/lib/seo/og';
 
 const css = readFileSync(join(__dirname, 'globals.css'), 'utf8');
+
+describe('gradient hero pattern [PB-R25]', () => {
+  it('uses a smaller vector derivative without embedded images', () => {
+    const original = readFileSync(join(process.cwd(), 'public/background-pattern.svg'), 'utf8');
+    const optimized = renderToStaticMarkup(createElement(GradientHeroPattern));
+    expect(optimized).toMatch(/<path[\s>]/);
+    expect(optimized).toContain('fill="currentColor"');
+    expect(optimized).not.toMatch(/<rect[\s>]/);
+    expect(optimized).not.toMatch(/<image[\s>]|data:image\//i);
+    expect(Buffer.byteLength(optimized)).toBeLessThan(Buffer.byteLength(original));
+  });
+});
 
 function block(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
@@ -40,6 +55,15 @@ function blend(top: Rgb, bottom: Rgb, alpha: number): Rgb {
   return top.map((t, i) => decode(alpha * encode(t) + (1 - alpha) * encode(bottom[i]))) as Rgb;
 }
 
+function softLight(top: Rgb, bottom: Rgb): Rgb {
+  return bottom.map((channel, i) => {
+    const b = encode(channel);
+    const t = encode(top[i]);
+    const d = b <= 0.25 ? ((16 * b - 12) * b + 4) * b : Math.sqrt(b);
+    return decode(t <= 0.5 ? b - (1 - 2 * t) * b * (1 - b) : b + (2 * t - 1) * (d - b));
+  }) as Rgb;
+}
+
 const luminance = ([r, g, b]: Rgb) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 function contrastRgb(x: Rgb, y: Rgb): number {
@@ -49,6 +73,20 @@ function contrastRgb(x: Rgb, y: Rgb): number {
 
 function contrast(a: string, b: string): number {
   return contrastRgb(oklchToLinearRgb(a), oklchToLinearRgb(b));
+}
+
+function interpolateOklab(a: string, b: string, amount: number): Rgb {
+  const toLab = (value: string) => {
+    const match = value.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)/);
+    if (!match) throw new Error(`Not an oklch() color: ${value}`);
+    const [l, c, h] = match.slice(1).map(Number);
+    return [l, c * Math.cos(h * Math.PI / 180), c * Math.sin(h * Math.PI / 180)];
+  };
+  const start = toLab(a);
+  const end = toLab(b);
+  const [l, x, y] = start.map((value, index) => value + (end[index] - value) * amount);
+  const h = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  return oklchToLinearRgb(`oklch(${l} ${Math.hypot(x, y)} ${h})`);
 }
 
 // Sidebar tokens are excluded: the site has no sidebar (owner decision, T3).
@@ -94,6 +132,26 @@ describe.each([
   ] as const)('hero text stays at least 7:1 over a %s photo at the weakest scrim stop [PB-R13]', (_name, photo) => {
     const surface = blend(oklchToLinearRgb(tokens.background), [...photo], 0.9);
     expect(contrastRgb(oklchToLinearRgb(tokens.foreground), surface)).toBeGreaterThanOrEqual(7);
+  });
+
+  it('gradient hero text stays at least 7:1 across the pattern and gradient [PB-R25]', () => {
+    const foreground = oklchToLinearRgb(tokens['primary-foreground']);
+    const pattern = oklchToLinearRgb(tokens.foreground);
+    for (let step = 0; step <= 100; step++) {
+      const gradient = interpolateOklab(tokens.primary, tokens['primary-hover'], step / 100);
+      for (let coverage = 0; coverage <= 6; coverage++) {
+        expect(contrastRgb(foreground, blend(softLight(pattern, gradient), gradient, coverage / 100))).toBeGreaterThanOrEqual(7);
+      }
+    }
+  });
+
+  it('primary process text stays at least 7:1 across the pattern [PROCESS-R7, PB-R10]', () => {
+    const foreground = oklchToLinearRgb(tokens['primary-foreground']);
+    const background = oklchToLinearRgb(tokens.primary);
+    const pattern = softLight(oklchToLinearRgb(tokens.foreground), background);
+    for (let coverage = 0; coverage <= 6; coverage++) {
+      expect(contrastRgb(foreground, blend(pattern, background, coverage / 100))).toBeGreaterThanOrEqual(7);
+    }
   });
 });
 

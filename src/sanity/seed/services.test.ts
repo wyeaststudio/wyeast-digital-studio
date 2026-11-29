@@ -24,7 +24,8 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
 
     expect(sectionKeys.indexOf('process')).toBe(sectionKeys.indexOf('services-list') + 1);
     expect(sectionKeys.indexOf('process')).toBeLessThan(sectionKeys.indexOf('services-next-step'));
-    expect(servicesProcess).toEqual(homeProcess);
+    expect(servicesProcess).toEqual({ ...homeProcess, surface: 'primary', showPattern: true });
+    expect(homeProcess).toMatchObject({ surface: 'background', showPattern: null });
     expect(servicesProcess.steps.map((step: { title: string }) => step.title)).toEqual([
       'Discover and plan',
       'Design and build',

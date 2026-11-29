@@ -6,6 +6,7 @@ import { iconName } from './objects/icon-name';
 import { ctaBannerSection } from './objects/cta-banner-section';
 import { contactSection } from './objects/contact-section';
 import { featureGridSection } from './objects/feature-grid-section';
+import { gradientHeroSection } from './objects/gradient-hero-section';
 import { heroSection } from './objects/hero-section';
 import { pageSections } from './objects/page-sections';
 import { processStepsSection } from './objects/process-steps-section';
@@ -29,6 +30,7 @@ export const schemaTypes = [
   iconName,
   pageSections,
   heroSection,
+  gradientHeroSection,
   trustBarSection,
   featureGridSection,
   ctaBannerSection,

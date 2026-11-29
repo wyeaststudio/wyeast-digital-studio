@@ -1,6 +1,6 @@
 # 004 — Page builder: Spec
 
-**Status:** Approved (2026-11-18) · **Owner:** Wy'east Digital Studio · **Figma:** [Home, desktop light](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-13), [Home, mobile light](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-10), [Home, desktop dark](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-12), [Home, mobile dark](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-11)
+**Status:** Approved — vector hero pattern revision; optimized hero pattern revision previously approved · **Owner:** Wy'east Digital Studio · **Figma:** [Home, desktop light](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-13), [Home, mobile light](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-10), [Home, desktop dark](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-12), [Home, mobile dark](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=10-11)
 
 ## Summary
 
@@ -36,7 +36,7 @@ The block library comes from the Figma Home page, which is the only page with a 
 | ID | Requirement | Acceptance criteria |
 | --- | --- | --- |
 | PB-R8 | THE SYSTEM SHALL render a page's sections in order, each as a `section` landmark labelled by its heading when it has one. IF a section has an unknown type or is missing required content, THEN THE SYSTEM SHALL skip it rather than fail the page. | - Vitest: the renderer skips unknown and incomplete sections and keeps order |
-| PB-R9 | Each page SHALL have exactly one `h1`: the hero heading, or, IF the page has no hero, the page title in a simple page header. Block headings SHALL be `h2`, and card or item titles SHALL be `h3`. A hero SHALL only be allowed as the first section, at most once. | - Vitest: heading levels per block<br>- Vitest: the Studio validation rejects a hero that isn't first or appears twice<br>- Playwright: each test page has one `h1` and no skipped heading levels |
+| PB-R9 | Each page SHALL have exactly one `h1`: the image hero heading, the page title in a gradient hero, or, IF the page has no hero, the page title in a simple page header. Block headings SHALL be `h2`, and card or item titles SHALL be `h3`. Either hero type SHALL only be allowed as the first section, at most once in total. | - Vitest: heading levels per block<br>- Vitest: the Studio validation rejects a hero that isn't first or more than one hero of either type<br>- Playwright: each test page has one `h1` and no skipped heading levels |
 | PB-R10 | WHERE an editor chooses a section **surface** (background, card, or primary), THE SYSTEM SHALL render the block on that surface with its matching foreground colours. Each block has a default surface that matches Figma. Text SHALL meet 7:1 and focus indicators 3:1 on every surface in both themes. | - Vitest: the token contrast tests cover each surface pair<br>- Playwright: axe passes on the demo page (all blocks on varied surfaces) in light and dark |
 | PB-R11 | WHERE an editor sets an optional **anchor** on a section, THE SYSTEM SHALL render it as the section `id` so links like `/#booking` work. Anchors SHALL be unique on a page and URL-safe. | - Vitest: anchor validation<br>- Playwright: a link to the demo page's anchor scrolls to the section |
 | PB-R12 | Blocks SHALL be server-rendered presentational components with no client JavaScript of their own, and SHALL use only design tokens. Icons SHALL come from a fixed, curated list that editors pick by name; they are decorative and hidden from assistive technology. | - Build: no new client chunks from section components<br>- Vitest: an unknown icon name renders nothing |
@@ -62,6 +62,7 @@ The block library comes from the Figma Home page, which is the only page with a 
 | PB-R22 | THE SYSTEM SHALL seed the Home page singleton with the Figma Home sections (hero, trust bar, feature grid, call-to-action banner, process steps, and the 003 FAQ) using the Figma copy, and a placeholder hero image that the owner replaces with a licensed photo. The booking section is part of 009. | - Playwright: `/` shows the seeded sections and one `h1`<br>- Manual: the seed applies with `npx sanity documents create … --missing` |
 | PB-R23 | THE SYSTEM SHALL seed a **demo page** (`seo.noindex` on) that uses every block on varied surfaces, including a placeholder testimonial that is clearly marked as an example. It is used by the end-to-end and Lighthouse tests and is excluded from the sitemap and `llms.txt`. | - Playwright and Lighthouse run against the demo page<br>- `/sitemap.xml` does not list it |
 | PB-R24 | THE SYSTEM SHALL amend the constitution §4 content model from "fixed templates for core pages and a page builder for landing pages" to "the page builder for every page", bumping the constitution to version 2.0.0 (owner decision Q-A). | - `constitution.md` shows the amended §4 and version 2.0.0, approved by the owner |
+| PB-R25 | THE SYSTEM SHALL offer a reusable gradient hero block for page-builder pages. | - The block renders the page title as its `h1` and optional editable Portable Text introduction on a primary-token gradient with a decorative optimized vector SVG derivative of `public/background-pattern.svg`; it requires no editor-provided image. The supplied SVG remains unchanged.<br>- The title and introduction remain editable through Presentation; intro markup retains a logical heading hierarchy.<br>- It meets the constitution's accessibility, responsive, theme and performance requirements and does not change existing image heroes or fallback page headers.<br>- It may be used for the Services overview under SERVICES-R11; applying it to existing Sanity content requires separate authorization and preserves unrelated fields, section order and keys. |
 
 ## Content model (Sanity)
 
@@ -72,6 +73,7 @@ The plan defines the schema. Editors need:
 - **Testimonial** (document): quote; name; role; company; photo (with alt text); "Permission to publish" confirmation.
 - **Section blocks** (each with an optional anchor and a surface choice):
   - **Hero:** eyebrow; heading; body; primary and secondary call to action (label and link); show brand lockup; background image (hotspot, alt text or decorative).
+  - **Gradient hero:** page title as heading; optional Portable Text introduction; primary-token gradient and an optimized derivative of the supplied decorative pattern.
   - **Trust bar:** two to four items (icon, text).
   - **Feature grid:** eyebrow; heading; intro; two to nine cards (icon, badge, title, description, optional link with label).
   - **Call-to-action banner:** heading; body; call to action (label and link).
@@ -84,7 +86,7 @@ The plan defines the schema. Editors need:
 ## Non-functional requirements
 
 - The constitution applies in full. Lighthouse 100 in all four categories (mobile and desktop) on `/`; the noindex demo follows the narrowly scoped constitution §6 exception approved by the owner on 2026-11-18: 100 in the other three categories, every other applicable automated SEO audit passing, and only the expected crawlability/SEO-category warnings. No audit is disabled. Axe reports zero violations in both themes.
-- **No client JavaScript** from blocks. The only image is the hero's, served through `next/image` from the Sanity CDN with explicit sizes; other icons are inline SVG.
+- **No client JavaScript** from blocks. The image hero's editor-provided image is served through `next/image` from the Sanity CDN with explicit sizes; the gradient hero uses an optimized derivative of the supplied decorative pattern, and icons are inline SVG.
 - Studio validation keeps pages on-brand: field length limits (headings, badges, trust items), item counts per block, alt text on every image, and the hero position rule.
 - Placeholder copy (hero image, testimonial, and any text not taken from Figma) is marked as a placeholder and listed for replacement in 011.
 

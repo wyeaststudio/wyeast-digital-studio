@@ -63,6 +63,21 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     }
   });
 
+  it('renders the Services grid on the background surface while keeping its cards on card [SERVICES-R1, PB-R10]', () => {
+    renderPage(fixtures.services.sections);
+    const region = screen.getByRole('region', { name: 'Ways we can help' });
+    expect(region).toHaveClass('bg-background', 'text-foreground');
+    expect(region.querySelectorAll('article').length).toBeGreaterThan(0);
+    region.querySelectorAll('article').forEach((card) => expect(card).toHaveClass('bg-card', 'text-card-foreground'));
+  });
+
+  it('renders the Services form section on the background surface and its form on a card [CONTACT-R2, PB-R10]', () => {
+    renderPage(fixtures.services.sections);
+    const region = screen.getByRole('region', { name: 'Take the next step' });
+    expect(region).toHaveClass('bg-background', 'text-foreground');
+    expect(screen.getByRole('form', { name: 'Contact form' }).parentElement).toHaveClass('bg-card', 'text-card-foreground');
+  });
+
   it('renders the Contact page section with Visual Editing data and an accessible form [CONTACT-R1, R4, R6, R7]', () => {
     const { container } = renderPage(fixtures.contact.sections);
     const section = container.querySelector('section');
@@ -119,6 +134,36 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
+  it('renders the gradient hero with editable title and introduction [PB-R7, PB-R9, PB-R25]', () => {
+    const intro = fixtures.services.sections?.find((section) => section._type === 'gradientHeroSection');
+    if (!intro) throw new Error('Expected Services introduction');
+    const { container } = render(
+      <PageSections sections={[{ ...intro, anchor: 'intro' }]} title="Services" documentId="services" documentType="page" />,
+    );
+    const region = screen.getByRole('region', { name: 'Services' });
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(region).toHaveAttribute('id', 'intro');
+    expect(region).toHaveAttribute('data-sanity', expect.stringContaining('path=sections:services-intro;'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('data-sanity', expect.stringContaining('path=title;'));
+    expect(region.querySelector('[data-sanity*="path=sections:services-intro.body;"]')).toBeInTheDocument();
+    expect(region).toHaveTextContent('Thoughtful websites bring clear design');
+    expect(region.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('header')).not.toBeInTheDocument();
+  });
+
+  it('maps a Home gradient hero title to site settings and skips misplaced heroes [PB-R7, PB-R9, PB-R25]', () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const gradientHero: PageSection = { _type: 'gradientHeroSection', _key: 'gradient', anchor: null, surface: null, body: null };
+    const { unmount } = render(
+      <PageSections sections={[gradientHero]} title="Home title" documentId="homePage" documentType="homePage" />,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('data-sanity', expect.stringContaining('path=homeTitle;'));
+    unmount();
+    renderPage([fixtures.demo.sections![1], gradientHero]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Demo page');
+    expect(log).toHaveBeenCalledOnce();
+  });
+
   it.each([
     { heading: null, styles: ['h3', 'h4', 'h3'] as const, expected: [1, 2, 3, 2] },
     { heading: null, styles: ['h4', 'h4', 'h3', 'h4'] as const, expected: [1, 2, 2, 2, 3] },
@@ -152,6 +197,7 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     const incomplete = fixtures.demo.sections!.map((section): PageSection => {
       switch (section._type) {
         case 'heroSection': return { ...section, image: null };
+        case 'gradientHeroSection': return { ...section, _key: '' };
         case 'trustBarSection': return { ...section, items: null };
         case 'featureGridSection': return { ...section, cards: null };
         case 'ctaBannerSection': return { ...section, cta: null };

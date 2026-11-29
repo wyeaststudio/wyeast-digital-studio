@@ -62,6 +62,7 @@ export const SECTIONS_PROJECTION = `
     secondaryCta{ label, "href": link.href },
     image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }
   },
+  _type == "gradientHeroSection" => { body },
   _type == "trustBarSection" => { items[]{ _key, icon, text } },
   _type == "featureGridSection" => {
     eyebrow, heading, intro,
@@ -69,7 +70,7 @@ export const SECTIONS_PROJECTION = `
   },
   _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },
   _type == "contactSection" => { heading, intro },
-  _type == "processStepsSection" => { heading, intro, steps[]{ _key, icon, title, description } },
+  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },
   _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ ${FAQ_PROJECTION} } },
   _type == "richTextSection" => { heading, body },
   _type == "testimonialsSection" => {

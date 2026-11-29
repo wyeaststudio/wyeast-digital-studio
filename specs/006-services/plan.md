@@ -1,6 +1,28 @@
 # 006 — Services: Plan
 
-**Status:** Approved — 009 reconciliation (2026-11-28) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — Services form surface revision; Services grid surface revision previously approved · **Spec:** [spec.md](./spec.md)
+
+## Services form surface revision (SERVICES-R1, SERVICES-R9; CONTACT-R2, CONTACT-R7; PB-R10)
+
+Set only the Services overview's existing `services-next-step` contact section to the `background` surface. Preserve the form's existing `card` surface, content, validation, editor controls and other pages' sections. Update the local fixture. For existing Sanity content, inspect raw published, draft and release versions; require separate explicit authorization before a dataset write. Patch only the matching published section's `surface` field with a fresh revision guard, preserving all other content; stop if the target is ambiguous or has conflicting unpublished changes. Verify the actual Services route, both themes, accessibility and applicable constitution §9 checks.
+
+## Services grid surface revision (SERVICES-R1, SERVICES-R9; PB-R10)
+
+Set the Services overview's existing `services-list` feature grid to the `background` surface, leaving its cards on their existing `card` surface and preserving editor control over other sections. Update the local fixture. For existing Sanity content, inspect the raw published, draft and release versions; require separate explicit authorization before a dataset write. Patch only the matching published section's `surface` field with a revision guard, preserving all other content; stop if the target is ambiguous or has conflicting unpublished changes. Verify both themes, the actual route, accessibility and applicable constitution §9 checks.
+
+## Supplied hero pattern revision (SERVICES-R11)
+
+Use the revised shared gradient hero from 004 with an inline, simplified vector SVG derivative of `public/background-pattern.svg` as its decorative layer and an owner-approved foreground-token tint beneath it for contrast. The original SVG remains unchanged. Preserve the existing Services title, introduction, section order and editing metadata; this presentational change requires no Sanity writes. Verify the actual Services route in light and dark themes at mobile and desktop sizes, including rendering, contrast, axe and mobile/desktop Lighthouse against the unchanged constitution budgets. If the derivative prevents those gates from passing, stop for owner guidance.
+
+## Overview hero revision (SERVICES-R11)
+
+Adopt the reusable `gradientHeroSection` from the approved 004 revision as the first Services overview section. It renders the existing page title and editable Portable Text introduction together on a primary-token gradient with the supplied decorative pattern. Keep other pages, service details, Services copy and section order unchanged.
+
+Update the local Services fixture by converting its first rich-text section to the gradient hero while retaining its key, anchor and Portable Text. For existing Sanity content, inspect the raw published, draft and release-version documents first; require separate explicit authorization for each dataset write. Use a revision-guarded, field-scoped patch, preserving all unrelated fields, section keys, order, drafts and release versions. If the existing section contains a heading or other content the gradient hero cannot represent without loss, stop and ask the owner rather than discard it.
+
+Test rendering, edit mappings and unaffected pages; verify the gradient and decoration's contrast in both themes and responsive layout, including no overflow. Run the applicable constitution §9 checks. Final Services copy, manual UX review and owner sign-off remain 011 gates.
+
+Under the owner-approved constitution §9 exception, T13 may complete after available local checks, with full-page Lighthouse and connected-content verification of the new hero required in T14 before release.
 
 ## Approach
 

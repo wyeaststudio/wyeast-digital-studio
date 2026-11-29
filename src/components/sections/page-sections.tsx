@@ -5,6 +5,7 @@ import { CtaBannerSection } from './cta-banner-section';
 import { ContactSection } from './contact-section';
 import { FaqSection } from './faq-section';
 import { FeatureGridSection } from './feature-grid-section';
+import { GradientHeroSection } from './gradient-hero-section';
 import { HeroSection } from './hero-section';
 import { PageHeader } from './page-header';
 import { ProcessStepsSection } from './process-steps-section';
@@ -22,14 +23,18 @@ type PageSectionsProps = {
 
 export function PageSections({ sections, title, documentId, documentType }: PageSectionsProps) {
   const first = sections?.[0];
-  const hasHero = first?._type === 'heroSection' && isRenderableSection(first);
+  const hasHero = (first?._type === 'heroSection' || first?._type === 'gradientHeroSection') && isRenderableSection(first);
   const dataAttribute = createDataAttribute({ id: documentId, type: documentType, projectId, dataset, baseUrl: '/studio' });
+  const titleDataAttribute = documentType === 'page'
+    ? dataAttribute('title')
+    : createDataAttribute({ id: 'siteSettings', type: 'siteSettings', projectId, dataset, baseUrl: '/studio' })('homeTitle');
 
   return (
     <>
       {!hasHero && <PageHeader title={title} />}
       {sections?.map((section, index) => {
-        if (!isRenderableSection(section) || (section._type === 'heroSection' && index !== 0)) {
+        if (!isRenderableSection(section) ||
+          ((section._type === 'heroSection' || section._type === 'gradientHeroSection') && index !== 0)) {
           console.warn('Skipping incomplete, misplaced, or unknown page section', { documentId, key: section?._key });
           return null;
         }
@@ -39,6 +44,10 @@ export function PageSections({ sections, title, documentId, documentType }: Page
         };
         switch (section._type) {
           case 'heroSection': return <HeroSection key={section._key} section={section} {...props} />;
+          case 'gradientHeroSection': return <GradientHeroSection
+            key={section._key} section={section} {...props} title={title} titleDataAttribute={titleDataAttribute}
+            bodyDataAttribute={dataAttribute(['sections', { _key: section._key }, 'body'])}
+          />;
           case 'trustBarSection': return <TrustBarSection key={section._key} section={section} {...props} />;
           case 'featureGridSection': return <FeatureGridSection key={section._key} section={section} {...props} />;
           case 'ctaBannerSection': return <CtaBannerSection key={section._key} section={section} {...props} />;

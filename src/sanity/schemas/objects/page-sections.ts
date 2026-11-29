@@ -7,6 +7,7 @@ export const pageSections = defineType({
   type: 'array',
   of: [
     'heroSection',
+    'gradientHeroSection',
     'trustBarSection',
     'featureGridSection',
     'ctaBannerSection',

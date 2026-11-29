@@ -1,6 +1,12 @@
 # 007 — Process section on Services overview: Tasks
 
-**Status:** Approved · **Plan:** [plan.md](./plan.md) · Revised 2026-11-28.
+**Status:** Approved — Services process surface and pattern revision · **Plan:** [plan.md](./plan.md) · Revised 2026-11-29.
+
+## Services process surface and pattern revision
+
+- [x] **T7 — Add the opt-in primary process pattern on Services** · _Covers:_ PROCESS-R7, PB-R10, PB-R17 · _Prerequisites:_ approved revised tasks; completed 006 T15; separate authorization for the published Sanity update · _Verify:_ add the default-off editor setting and typed projection; use the existing decorative vector only for opted-in primary process sections; update the Services fixture and preserve Home, other sections, cards and editor controls. Inspect published, draft and release versions before a revision-guarded, field-scoped patch, stopping for conflicts; compare the resulting document for preservation. Verify both themes, responsive layout, contrast, actual route and axe; run lint, typecheck, unit tests, Playwright, mobile/desktop Lighthouse and build.
+  - **Task log (2026-11-29):** Added the opt-in setting and Services fixture, retaining the Home process content and appearance. With separate owner authorization, inspected raw Services versions and patched only the published process surface and pattern fields with a revision guard; a full comparison confirmed preservation. Added a token-based tint for 7:1 text contrast across the pattern in both themes. TypeGen, lint, typecheck, build, 429 Vitest tests, 96 targeted Playwright checks including axe in both themes, and mobile/desktop Lighthouse budgets pass. The local Services cache was revalidated.
+  - **Correction (2026-11-29):** The owner identified a background seam caused by the tint layer not covering the full section. Replaced child-margin spacing with flex gap so the tint and pattern cover the entire section, and added a browser regression check. Lint, typecheck, build, 430 Vitest tests, 80 production Playwright checks including axe in both themes, and mobile/desktop Lighthouse budgets pass. No dataset writes were needed.
 
 The owner approved the revised spec, plan, and tasks on 2026-11-28. Work on one task at a time and mark it complete only after its Definition of Done passes. Browser, axe, Lighthouse, visual/manual UX review, final copy approval, and feature sign-off remain deferred to 011.
 

@@ -54,6 +54,8 @@ const prose = {
   }],
 };
 
+const gradientHero = { _key: 'gradient-hero', _type: 'gradientHeroSection', body: prose.body };
+
 const contact = {
   _key: 'contact',
   _type: 'contactSection',
@@ -106,6 +108,14 @@ describe.each(['homePage', 'page'])('%s section field validation [PB-R9, PB-R11]
   it('rejects repeated heroes through the compiled document schema', async () => {
     const errors = await sectionErrors(type, [hero, { ...hero, _key: 'second-hero' }]);
     expect(errors.map((error) => error.message)).toContain('A hero can only appear once, as the first section.');
+  });
+
+  it('accepts a gradient hero first and rejects mixed hero types [PB-R25]', async () => {
+    expect(await sectionErrors(type, [gradientHero, prose])).toEqual([]);
+    for (const sections of [[gradientHero, hero], [hero, gradientHero], [prose, gradientHero]]) {
+      expect((await sectionErrors(type, sections)).map((error) => error.message))
+        .toContain('A hero can only appear once, as the first section.');
+    }
   });
 
   it('rejects a hero after another section', async () => {

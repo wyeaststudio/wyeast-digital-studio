@@ -10,6 +10,13 @@ export const processStepsSection = defineBlock({
     defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (rule) => rule.required().max(80) }),
     defineField({ name: 'intro', title: 'Intro', type: 'text', rows: 3, validation: (rule) => rule.max(240) }),
     defineField({
+      name: 'showPattern',
+      title: 'Show decorative pattern',
+      description: 'Shows the pattern on the primary surface only.',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'steps',
       title: 'Steps',
       type: 'array',

@@ -1,4 +1,6 @@
 import { ArrowRight } from 'lucide-react';
+import { stegaClean } from 'next-sanity';
+import { GradientHeroPattern } from './gradient-hero-pattern';
 import { Icon } from './icons';
 import { Section } from './section';
 import { SectionHeading } from './section-heading';
@@ -6,8 +8,13 @@ import type { BlockProps } from './types';
 
 export function ProcessStepsSection({ section, headingId, ...props }: BlockProps<'processStepsSection'>) {
   if (!section.heading) return null;
+  const surface = stegaClean(section.surface) ?? 'background';
+  const showPattern = surface === 'primary' && section.showPattern === true;
+  const connectorColor = surface === 'primary' ? 'text-primary-foreground'
+    : surface === 'card' ? 'text-card-foreground' : 'text-foreground';
   return (
-    <Section {...props} headingId={headingId} anchor={section.anchor} surface={section.surface} innerClassName="space-y-12 lg:space-y-16">
+    <Section {...props} headingId={headingId} anchor={section.anchor} surface={section.surface} className={showPattern ? 'relative isolate overflow-hidden' : undefined} innerClassName="flex flex-col gap-12 lg:gap-16">
+      {showPattern && <GradientHeroPattern />}
       <SectionHeading heading={section.heading} headingId={headingId} intro={section.intro} />
       <ol className="flex flex-col gap-8 lg:flex-row lg:gap-10">
         {section.steps?.map((step, index, steps) => (
@@ -18,7 +25,7 @@ export function ProcessStepsSection({ section, headingId, ...props }: BlockProps
             </div>
             <h3 className="mb-2 wrap-break-word text-xl font-bold">{step.title}</h3>
             <p className="wrap-break-word text-sm leading-5 text-muted-foreground">{step.description}</p>
-            {index < steps.length - 1 && <ArrowRight aria-hidden="true" className="absolute top-1/2 -right-8 hidden size-6 text-foreground lg:block" />}
+            {index < steps.length - 1 && <ArrowRight aria-hidden="true" className={`absolute top-1/2 -right-8 hidden size-6 ${connectorColor} lg:block`} />}
           </li>
         ))}
       </ol>

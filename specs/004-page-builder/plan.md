@@ -1,6 +1,39 @@
 # 004 — Page builder: Plan
 
-**Status:** Approved (2026-11-18) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — FAQ-inspired pattern contrast revision; dark-theme tint revision previously approved · **Spec:** [spec.md](./spec.md)
+
+## FAQ-inspired pattern contrast revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+The Home FAQ reference uses a primary surface with a subtle 6% soft-light pattern and no full-section foreground tint. Remove the tint from the Services gradient hero and opt-in primary process section; keep their existing primary-token gradient or surface and the transparent supplied-pattern derivative. Color the pattern with the theme's foreground token and apply 6% soft-light blending so it subtly darkens the light-mode surface and lightens the dark-mode surface. This supersedes the earlier fixed artwork color and tint decisions. Preserve content, source SVG, editor controls and section surfaces.
+
+Measure the actual pattern and uncovered surface against the primary foreground across the entire hero gradient and process surface in both themes, including antialiased pattern edges, and require at least 7:1 text contrast. Compare the rendered pattern treatment to the Home FAQ visual reference and verify responsive layer coverage, full-page axe, mobile/desktop Lighthouse and the applicable constitution §9 checks. If the treatment does not meet the contrast or performance gates, stop for owner guidance. No Sanity writes or new dependencies.
+
+## Dark-theme tint revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+Keep the transparent pattern and the light-theme tint unchanged. Reduce the foreground-token tint on the gradient hero and opt-in primary process section from 50% to 30% in dark mode, making the primary surface more visible while retaining text contrast. Preserve the existing section content, pattern, source SVG, editor controls and surfaces.
+
+Verify contrast across the entire hero gradient and process surface, including conservative black and white pattern extremes at 6% opacity, in both themes. Verify responsive rendering, full-page axe, mobile and desktop Lighthouse, and the applicable constitution §9 checks. If 30% does not maintain the required contrast, stop for owner guidance. No Sanity writes or new dependencies.
+
+## Transparent vector pattern revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+Remove the background rectangle from the shared inline vector, keeping the existing pattern path and its approved artwork color. The SVG is transparent outside the path; the separate token-based contrast tint and section surfaces remain unchanged. This affects the Services hero and the opt-in Services process section, both of which use the shared vector. Preserve the supplied source SVG, existing content, editor controls and accessibility.
+
+Verify transparent SVG regions and the colored path, both themes, responsive layer coverage, contrast, axe and mobile/desktop Lighthouse on the Services route, alongside the applicable constitution §9 checks. No Sanity writes or new dependencies are needed. This revision supersedes the two-color rectangle-and-path rendering described below.
+
+## Supplied hero pattern revision (PB-R25)
+
+Render a simplified vector derivative of the supplied `public/background-pattern.svg` inline in the server-rendered hero, centered and cover-sized on a decorative, `aria-hidden` layer. Preserve the original unchanged. Generate the two-color path by rasterizing the SVG with Sharp, flattening on `#ebecd8`, converting to grayscale, and tracing with Potrace 2.1.8 (`threshold: 210`, `blackOnWhite: true`, `turdSize: 4`, `optTolerance: 2`, foreground `#aab99c`, background `#ebecd8`); optimize the result with SVGO 4.1.0 (`--multipass --precision=0`) and place its rectangle and path in the generated SVG component. The temporary tracing and optimization tools add no project dependency. The approximately 56 KB candidate has a mean browser-rendered channel difference below 0.38/255 at hero opacity in both themes. Keep the two colors of the supplied artwork in the generated SVG component: these fixed artwork colors are a deliberate exception to the component color-token rule, not theme or UI colors, and the token gradient remains visible through the decorative layer. The owner approved this inline approach after the external SVG missed the mobile Lighthouse gates.
+
+Keep the heading and editable introduction above the pattern. Use 6% opacity for the pattern layer and a foreground-token tint beneath it to keep text contrast at least 7:1, including conservative light and dark pattern extremes (owner-approved contrast adjustment). Verify the inline derivative is vector SVG, its displayed opacity does not exceed 6%, and the layer covers the hero at mobile and desktop widths, in both themes. Update the contrast test for the maximum 6% opacity, conservatively testing black and white over the complete gradient in each theme. Run the applicable constitution §9 checks, including Services mobile and desktop Lighthouse; do not lower any performance or accessibility budget. No CMS writes or new runtime dependencies are needed.
+
+## Gradient hero revision (PB-R9, PB-R25)
+
+- Add a reusable server-rendered `gradientHeroSection` page-builder block with the existing optional anchor and an optional `richTextBody` introduction. The page title supplies the `h1`; there is no editor-provided image, CTA or configurable surface. The block uses the primary and primary-foreground tokens, a token-derived gradient and the supplied static decorative pattern.
+- Register the block in the Sanity schema and section array, extend the shared projection and regenerate TypeGen. Extend the existing hero-position validation so either hero type is allowed only as the first section and at most one hero is present. Apply the same rules to Page and Home. Preserve the behavior of all existing blocks.
+- Update the presentational renderer and renderability guard to handle the new block, suppressing the fallback page header only for a valid first hero. Use the existing Portable Text rendering and contextual headings, retain section-level Visual Editing metadata, and provide field-level edit mapping for the page title and introduction. Keep unknown, incomplete and misplaced sections safely skipped as before.
+- Test the new block, one-`h1` fallback, mixed hero validation, Portable Text, editing metadata, existing image hero and unaffected fallback headers. Verify token contrast across the full gradient and pattern in light and dark modes, and responsive rendering, accessibility and performance per the constitution.
+- Services adoption is a separate 006 task. Update the local fixture only after its approved task; existing dataset documents require separately authorized, revision-guarded changes after raw-perspective inspection. Preserve the intro's Portable Text, section key, anchor and position; stop rather than discard an existing section heading or other content that cannot be represented safely. Do not write to a dataset as part of this block task.
+- Under the owner-approved constitution §9 exception, T16 may complete after available local checks, with full-page Lighthouse and connected-content verification of the new hero deferred to 006 T14.
 
 ## Approach
 
