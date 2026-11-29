@@ -19,6 +19,33 @@ test.beforeAll(async () => {
   }));
 });
 
+test('vector has transparent background and a colored pattern [PB-R25]', async ({ page }) => {
+  await page.goto('/services');
+  const svg = page.getByRole('region', { name: 'Services' }).locator('svg[aria-hidden="true"]');
+  const pixels = await svg.evaluate(async (element) => {
+    const source = new XMLSerializer().serializeToString(element);
+    const image = new Image();
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1435;
+    canvas.height = 548;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas 2D context is unavailable');
+    context.drawImage(image, 0, 0);
+    const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let transparent = 0;
+    let colored = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] === 0) transparent++;
+      if (data[i] === 255) colored++;
+    }
+    return { transparent, colored };
+  });
+  expect(pixels.transparent).toBeGreaterThan(0);
+  expect(pixels.colored).toBeGreaterThan(0);
+});
+
 for (const theme of ['light', 'dark'] as const) {
   for (const width of [320, 375, 768, 1280, 1920]) {
     test(`gradient hero reflows and is accessible at ${width}px in ${theme} [PB-R9, PB-R25]`, async ({ page }) => {
@@ -38,6 +65,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(section).toHaveCSS('background-image', /linear-gradient/);
       const pattern = section.locator('svg[aria-hidden="true"]');
       await expect(pattern.locator('path')).toHaveCount(1);
+      await expect(pattern.locator('rect')).toHaveCount(0);
       await expect(pattern).toHaveCSS('opacity', '0.06');
       await expect.poll(() => section.evaluate((element) => {
         const bounds = element.getBoundingClientRect();
@@ -65,8 +93,13 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(heroSection).toHaveCSS('background-image', /linear-gradient/);
       const patternLayer = heroSection.locator('svg[aria-hidden="true"]');
       await expect(patternLayer.locator('path')).toHaveCount(1);
+      await expect(patternLayer.locator('rect')).toHaveCount(0);
       await expect(patternLayer).toHaveCSS('opacity', '0.06');
+      await expect(patternLayer).toHaveCSS('mix-blend-mode', 'soft-light');
       await expect(patternLayer).toHaveAttribute('viewBox', '0 0 1435 548');
+      await expect(heroSection.locator('div[aria-hidden="true"].absolute')).toHaveCount(0);
+      expect(await patternLayer.evaluate((element) =>
+        getComputedStyle(element.querySelector('path')!).fill === getComputedStyle(element).color)).toBe(true);
       await expect(heroSection.locator('[data-sanity*="path=sections:services-intro.body;"]')).not.toBeEmpty();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     });

@@ -16,14 +16,17 @@ for (const theme of ['light', 'dark'] as const) {
       const pattern = section.locator('svg[viewBox="0 0 1435 548"]');
       await expect(pattern).toHaveAttribute('aria-hidden', 'true');
       await expect(pattern).toHaveCSS('opacity', '0.06');
+      await expect(pattern).toHaveCSS('mix-blend-mode', 'soft-light');
       await expect(pattern.locator('path')).toHaveCount(1);
+      await expect(pattern.locator('rect')).toHaveCount(0);
+      await expect(section.locator('div[aria-hidden="true"].absolute')).toHaveCount(0);
+      expect(await pattern.evaluate((element) =>
+        getComputedStyle(element.querySelector('path')!).fill === getComputedStyle(element).color)).toBe(true);
       await expect.poll(() => section.evaluate((element) => {
         const bounds = element.getBoundingClientRect();
         const patternBounds = element.querySelector('svg[viewBox="0 0 1435 548"]')?.getBoundingClientRect();
-        const tintBounds = element.querySelector('div[aria-hidden="true"].absolute')?.getBoundingClientRect();
-        return [patternBounds, tintBounds].every((layer) => Boolean(layer &&
-          layer.x === bounds.x && layer.y === bounds.y &&
-          layer.width === bounds.width && layer.height === bounds.height));
+        return Boolean(patternBounds && patternBounds.x === bounds.x && patternBounds.y === bounds.y &&
+          patternBounds.width === bounds.width && patternBounds.height === bounds.height);
       })).toBe(true);
 
       const cards = section.getByRole('listitem');

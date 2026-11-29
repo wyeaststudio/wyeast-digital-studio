@@ -13,6 +13,8 @@ describe('gradient hero pattern [PB-R25]', () => {
     const original = readFileSync(join(process.cwd(), 'public/background-pattern.svg'), 'utf8');
     const optimized = renderToStaticMarkup(createElement(GradientHeroPattern));
     expect(optimized).toMatch(/<path[\s>]/);
+    expect(optimized).toContain('fill="currentColor"');
+    expect(optimized).not.toMatch(/<rect[\s>]/);
     expect(optimized).not.toMatch(/<image[\s>]|data:image\//i);
     expect(Buffer.byteLength(optimized)).toBeLessThan(Buffer.byteLength(original));
   });
@@ -51,6 +53,15 @@ const decode = (x: number) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) 
 /** Alpha-composites `top` over `bottom` in gamma-encoded sRGB, as browsers do. */
 function blend(top: Rgb, bottom: Rgb, alpha: number): Rgb {
   return top.map((t, i) => decode(alpha * encode(t) + (1 - alpha) * encode(bottom[i]))) as Rgb;
+}
+
+function softLight(top: Rgb, bottom: Rgb): Rgb {
+  return bottom.map((channel, i) => {
+    const b = encode(channel);
+    const t = encode(top[i]);
+    const d = b <= 0.25 ? ((16 * b - 12) * b + 4) * b : Math.sqrt(b);
+    return decode(t <= 0.5 ? b - (1 - 2 * t) * b * (1 - b) : b + (2 * t - 1) * (d - b));
+  }) as Rgb;
 }
 
 const luminance = ([r, g, b]: Rgb) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -125,20 +136,21 @@ describe.each([
 
   it('gradient hero text stays at least 7:1 across the pattern and gradient [PB-R25]', () => {
     const foreground = oklchToLinearRgb(tokens['primary-foreground']);
+    const pattern = oklchToLinearRgb(tokens.foreground);
     for (let step = 0; step <= 100; step++) {
       const gradient = interpolateOklab(tokens.primary, tokens['primary-hover'], step / 100);
-      const tinted = blend(oklchToLinearRgb(tokens.foreground), gradient, 0.5);
-      for (const pattern of [[0, 0, 0], [1, 1, 1]] as Rgb[]) {
-        expect(contrastRgb(foreground, blend(pattern, tinted, 0.06))).toBeGreaterThanOrEqual(7);
+      for (let coverage = 0; coverage <= 6; coverage++) {
+        expect(contrastRgb(foreground, blend(softLight(pattern, gradient), gradient, coverage / 100))).toBeGreaterThanOrEqual(7);
       }
     }
   });
 
   it('primary process text stays at least 7:1 across the pattern [PROCESS-R7, PB-R10]', () => {
     const foreground = oklchToLinearRgb(tokens['primary-foreground']);
-    const background = blend(oklchToLinearRgb(tokens.foreground), oklchToLinearRgb(tokens.primary), 0.5);
-    for (const pattern of [[0, 0, 0], [1, 1, 1]] as Rgb[]) {
-      expect(contrastRgb(foreground, blend(pattern, background, 0.06))).toBeGreaterThanOrEqual(7);
+    const background = oklchToLinearRgb(tokens.primary);
+    const pattern = softLight(oklchToLinearRgb(tokens.foreground), background);
+    for (let coverage = 0; coverage <= 6; coverage++) {
+      expect(contrastRgb(foreground, blend(pattern, background, coverage / 100))).toBeGreaterThanOrEqual(7);
     }
   });
 });

@@ -1,6 +1,24 @@
 # 004 — Page builder: Plan
 
-**Status:** Approved — vector hero pattern revision; optimized hero pattern revision previously approved · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — FAQ-inspired pattern contrast revision; dark-theme tint revision previously approved · **Spec:** [spec.md](./spec.md)
+
+## FAQ-inspired pattern contrast revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+The Home FAQ reference uses a primary surface with a subtle 6% soft-light pattern and no full-section foreground tint. Remove the tint from the Services gradient hero and opt-in primary process section; keep their existing primary-token gradient or surface and the transparent supplied-pattern derivative. Color the pattern with the theme's foreground token and apply 6% soft-light blending so it subtly darkens the light-mode surface and lightens the dark-mode surface. This supersedes the earlier fixed artwork color and tint decisions. Preserve content, source SVG, editor controls and section surfaces.
+
+Measure the actual pattern and uncovered surface against the primary foreground across the entire hero gradient and process surface in both themes, including antialiased pattern edges, and require at least 7:1 text contrast. Compare the rendered pattern treatment to the Home FAQ visual reference and verify responsive layer coverage, full-page axe, mobile/desktop Lighthouse and the applicable constitution §9 checks. If the treatment does not meet the contrast or performance gates, stop for owner guidance. No Sanity writes or new dependencies.
+
+## Dark-theme tint revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+Keep the transparent pattern and the light-theme tint unchanged. Reduce the foreground-token tint on the gradient hero and opt-in primary process section from 50% to 30% in dark mode, making the primary surface more visible while retaining text contrast. Preserve the existing section content, pattern, source SVG, editor controls and surfaces.
+
+Verify contrast across the entire hero gradient and process surface, including conservative black and white pattern extremes at 6% opacity, in both themes. Verify responsive rendering, full-page axe, mobile and desktop Lighthouse, and the applicable constitution §9 checks. If 30% does not maintain the required contrast, stop for owner guidance. No Sanity writes or new dependencies.
+
+## Transparent vector pattern revision (PB-R25, SERVICES-R11, PROCESS-R7)
+
+Remove the background rectangle from the shared inline vector, keeping the existing pattern path and its approved artwork color. The SVG is transparent outside the path; the separate token-based contrast tint and section surfaces remain unchanged. This affects the Services hero and the opt-in Services process section, both of which use the shared vector. Preserve the supplied source SVG, existing content, editor controls and accessibility.
+
+Verify transparent SVG regions and the colored path, both themes, responsive layer coverage, contrast, axe and mobile/desktop Lighthouse on the Services route, alongside the applicable constitution §9 checks. No Sanity writes or new dependencies are needed. This revision supersedes the two-color rectangle-and-path rendering described below.
 
 ## Supplied hero pattern revision (PB-R25)
 

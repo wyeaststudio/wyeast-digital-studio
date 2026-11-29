@@ -14,10 +14,7 @@ export function ProcessStepsSection({ section, headingId, ...props }: BlockProps
     : surface === 'card' ? 'text-card-foreground' : 'text-foreground';
   return (
     <Section {...props} headingId={headingId} anchor={section.anchor} surface={section.surface} className={showPattern ? 'relative isolate overflow-hidden' : undefined} innerClassName="flex flex-col gap-12 lg:gap-16">
-      {showPattern && <>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-foreground/50" />
-        <GradientHeroPattern />
-      </>}
+      {showPattern && <GradientHeroPattern />}
       <SectionHeading heading={section.heading} headingId={headingId} intro={section.intro} />
       <ol className="flex flex-col gap-8 lg:flex-row lg:gap-10">
         {section.steps?.map((step, index, steps) => (
