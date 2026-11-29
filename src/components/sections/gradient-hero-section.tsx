@@ -20,7 +20,7 @@ export function GradientHeroSection({
       aria-label={stegaClean(title)}
       surface="primary"
       className="relative isolate overflow-hidden bg-linear-to-br from-primary to-primary-hover py-20 lg:py-28"
-      innerClassName="flex flex-col gap-6"
+      innerClassName="flex flex-col gap-6 wrap-break-word"
     >
       <GradientHeroPattern />
       <h1 id={headingId} data-sanity={titleDataAttribute} className="font-heading text-4xl lg:text-6xl">{title}</h1>
