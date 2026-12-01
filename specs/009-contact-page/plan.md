@@ -2,6 +2,10 @@
 
 **Status:** Approved — About Contact removal (2026-11-29) · **Spec:** [spec.md](./spec.md)
 
+## Home CTA revision (approved 2026-12-01)
+
+Use the Figma-informed 005 plan's patterned CTA banner rather than a form for Home's first contact-oriented section. Retain the final Home form and all other approved form locations. Adjust Home-specific tests and any references expecting two Home forms, while preserving general multiple-instance safeguards. The change to published Home content requires separate dataset-write authorization as described in the proposed 005 tasks.
+
 The owner approved this plan on 2026-11-28. The task list requires separate approval before implementation. The site remains in development; release-server setup and deployed integration checks belong to 011.
 
 ## Approach

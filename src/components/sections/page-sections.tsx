@@ -44,7 +44,7 @@ export function PageSections({ sections, title, documentId, documentType }: Page
           'data-sanity': dataAttribute(['sections', { _key: section._key }]),
         };
         switch (section._type) {
-          case 'heroSection': return <HeroSection key={section._key} section={section} {...props} />;
+          case 'heroSection': return <HeroSection key={section._key} section={section} homeTreatment={documentType === 'homePage'} {...props} />;
           case 'gradientHeroSection': return <GradientHeroSection
             key={section._key} section={section} {...props} title={title} titleDataAttribute={titleDataAttribute}
             bodyDataAttribute={dataAttribute(['sections', { _key: section._key }, 'body'])}

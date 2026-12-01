@@ -79,10 +79,13 @@ describe('Contact page fixture [CONTACT-R1, R5, R6]', () => {
     const services = sectionsFor('services');
     const about = sectionsFor('about');
 
-    expect(home.filter((section) => section._type === 'contactSection').map((section) => section._key)).toEqual([
-      'cta',
-      'booking-placeholder',
-    ]);
+    expect(home.filter((section) => section._type === 'contactSection').map((section) => section._key)).toEqual(['booking-placeholder']);
+    expect(home.find((section) => section._key === 'cta')).toMatchObject({
+      _type: 'ctaBannerSection',
+      surface: 'primary',
+      showPattern: true,
+      cta: { label: 'View contact form', link: { href: '/contact' } },
+    });
     expect(services.find((section) => section._key === 'services-next-step')?._type).toBe('contactSection');
     expect(about.some((section) => section._type === 'contactSection')).toBe(false);
 

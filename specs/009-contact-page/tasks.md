@@ -2,6 +2,10 @@
 
 **Status:** Approved — About Contact removal (2026-11-29) · **Plan:** [plan.md](./plan.md)
 
+## Home CTA task revision (approved 2026-12-01)
+
+The 005 T9 and T10 own the Home banner correction and its separately authorized content update. Deferred 009 verification should expect one Home form and a `/contact` banner link rather than two Home forms. Preserve the completed task logs below as historical records and retain multiple-instance tests for reusable forms.
+
 The owner approved the spec, plan, and tasks on 2026-11-28. Work on one task at a time; check it off only after its applicable Definition of Done passes. Dataset writes require explicit owner authorization.
 
 The revised 008 tasks remove the About Contact section while preserving forms at the remaining CONTACT-R2 locations. The completed 009 task logs below describe the historical integration; deferred verification applies to the current approved locations.

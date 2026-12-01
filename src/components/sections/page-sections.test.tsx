@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createDataAttribute } from 'next-sanity';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -35,22 +35,36 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(html).not.toContain('<script');
   });
 
-  it('renders both Home contact forms and FAQ order matching JSON-LD [HOME-R1, HOME-R4, HOME-R6, CONTACT-R2, R3]', () => {
+  it('renders the Home CTA banner, one contact form and FAQ order matching JSON-LD [HOME-R1, HOME-R4, HOME-R6, CONTACT-R2, R3]', () => {
     const { container } = renderPage(fixtures.home.sections);
     expect(container.querySelectorAll('section')).toHaveLength(7);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Thoughtful websites. Built to help your business grow.');
     expect(screen.getByRole('heading', { name: 'Have a project in mind?' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: "Let's talk about your website" })).toBeInTheDocument();
-    const forms = screen.getAllByRole('form', { name: 'Contact form' });
-    expect(forms).toHaveLength(2);
-    expect(forms[0]?.querySelector('input')?.id).not.toBe(forms[1]?.querySelector('input')?.id);
-    expect(screen.getAllByText('Development preview — this form cannot send or store your inquiry.')).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'View contact form' })).toHaveAttribute('href', '/#booking');
+    expect(screen.getAllByRole('form', { name: 'Contact form' })).toHaveLength(1);
+    expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
+    const banner = screen.getByRole('region', { name: 'Have a project in mind?' });
+    expect(within(banner).getByRole('link', { name: 'View contact form' })).toHaveAttribute('href', '/contact');
+    expect(banner.querySelector('svg[viewBox="0 0 1435 548"]')).toBeInTheDocument();
+    expect(container.querySelector('section:first-child a[href="/#booking"]')).toBeInTheDocument();
     expect(container.querySelector('#booking')).toBeInTheDocument();
     expect(screen.queryByText(/booking details|scheduling details|booking is coming soon/i)).not.toBeInTheDocument();
     expect([...container.querySelectorAll('summary')].map((node) => node.textContent)).toEqual(
       faqPageForSections(fixtures.home.sections)?.mainEntity.map((question) => question.name),
     );
+  });
+
+  it('uses the Home photo treatment without changing other image heroes [HOME-R3, HOME-R10]', () => {
+    const hero = fixtures.demo.sections?.[0];
+    if (!hero || hero._type !== 'heroSection') throw new Error('Expected seeded image hero');
+    const home = render(<PageSections sections={[hero]} title="Home" documentId="homePage" documentType="homePage" />);
+    expect(home.container.querySelector('picture + div')).not.toBeInTheDocument();
+    expect(home.container.querySelector('section')).toHaveClass('text-semantic-foreground');
+    expect(home.container.querySelector('h1')).toHaveClass('[-webkit-text-stroke:2px_var(--semantic-background)]', '[paint-order:stroke_fill]');
+    home.unmount();
+    const page = renderPage([hero]);
+    expect(page.container.querySelector('picture + div')).toHaveClass('bg-linear-to-r', 'from-background/95', 'via-background/95', 'to-background/90');
+    expect(page.container.querySelector('h1')).not.toHaveClass('[-webkit-text-stroke:2px_var(--semantic-background)]');
   });
 
   it('keeps the shared Services form but omits it from About [CONTACT-R2, R3, ABOUT-R11]', () => {

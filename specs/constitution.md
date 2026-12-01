@@ -1,6 +1,6 @@
 # Constitution — Wy'east Digital Studio website
 
-**Status:** Approved · **Version:** 4.5.0
+**Status:** Approved · **Version:** 4.6.0
 
 These principles override any individual spec, plan, or task. If a spec conflicts with the constitution, the constitution wins. Change it only through an amendment that the owner approves (see the end of this file).
 
@@ -17,6 +17,7 @@ The site is the studio's primary **lead-generation** tool. It shows small busine
 - Voice: **bespoke, crafted, Pacific Northwest, approachable, professional.** Write in plain language, avoid jargon, and keep a warm but confident tone.
 - Visual design follows the existing site design system and owner-approved feature references for layout, spacing, and type. The `Wy'east` design tokens are the source of truth for color and radius.
 - **Limited Figma exception (owner-approved, 2026-11-29):** The existing Home FAQ Figma design may be consulted solely as a visual reference for the Services overview hero and process section's vector-pattern contrast. All other design-token, mobile-first, theme, and owner-approval requirements remain unchanged.
+- **Limited Figma exception (owner-approved, 2026-12-01):** The existing Home Figma designs, including the "Have a project in mind?" panel, may be consulted solely as visual references for correcting that Home CTA banner. All other design-token, mobile-first, theme, accessibility, and owner-approval requirements remain unchanged.
 - Use only design tokens (`bg-background`, `text-primary`, `rounded-lg`, …). Raw hex, OKLCH, or arbitrary values in components are prohibited unless the plan justifies them.
 - Light and dark themes are both first-class and must be verified in both modes. The default follows the OS preference (`prefers-color-scheme`), and a user toggle overrides it.
 - **Mobile-first.** Base styles target the smallest viewport (375 px), and larger layouts are added with `sm:`/`md:`/`lg:`/`xl:` min-width breakpoints. Desktop-first `max-*` overrides need a justification in the plan. Specs and design reviews start at mobile.
@@ -129,6 +130,7 @@ Propose amendments by editing this file in a PR or task with the reason stated. 
 
 ### Amendment log
 
+- **4.6.0 (2026-12-01):** Allows the existing Home Figma designs as visual references solely for correcting the Home CTA banner. Approved by the owner.
 - **4.5.0 (2026-11-29):** Extends the existing Home FAQ visual-reference exception to the Services overview's patterned hero and process section so their pattern contrast can be compared with the reference. Approved by the owner.
 - **4.4.0 (2026-11-29):** Allows 004 T16 and 006 T13 to complete after local checks, deferring full-page Lighthouse and connected-content verification of the gradient hero to 006 T14. Approved by the owner; dataset writes remain separately authorized.
 - **4.3.0 (2026-11-29):** Allows the existing Home FAQ Figma design as a visual reference solely for the Services overview hero's vector pattern; all other design and approval requirements remain unchanged. Approved by the owner.
