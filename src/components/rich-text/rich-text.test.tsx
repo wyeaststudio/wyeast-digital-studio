@@ -30,6 +30,18 @@ describe('RichText [SEO-R21]', () => {
     expect(screen.getByText('Heading 3').tagName).toBe('P');
   });
 
+  it('renders authored headings at the requested starting level', () => {
+    const body: RichTextBody = (['h3', 'h4'] as const).map((style, index) => ({
+      _type: 'block', _key: String(index), style, markDefs: [],
+      children: [{ _type: 'span', _key: 'text', text: `Heading ${index + 1}`, marks: [] }],
+    }));
+
+    render(<RichText value={body} variant="prose" headingLevel={4} />);
+
+    expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent('Heading 1');
+    expect(screen.getByRole('heading', { level: 5 })).toHaveTextContent('Heading 2');
+  });
+
   it('renders paragraphs with strong and em marks', () => {
     const { container } = render(
       <RichText

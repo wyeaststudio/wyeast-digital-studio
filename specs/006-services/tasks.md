@@ -1,8 +1,15 @@
 # 006 — Services: Tasks
 
-**Status:** Approved — Services form surface revision; Services grid surface revision previously approved · **Plan:** [plan.md](./plan.md)
+**Status:** Approved — service detail layout revision; previous revisions approved · **Plan:** [plan.md](./plan.md)
 
 Implementation proceeds one task at a time. Do not mark a task complete until its Definition of Done passes.
+
+## Service detail layout revision
+
+- [x] **T17 — Restructure and verify service details** · _Covers:_ SERVICES-R3, SERVICES-R8, SERVICES-R9, SERVICES-R12–R15 · _Prerequisites:_ approved revised spec, plan and tasks; separate explicit authorization for each dataset write · _Verify:_ add editor-managed benefits and service-specific provisional FAQ fixtures; preserve existing content and use the shared gradient and FAQ patterns in the approved order. Regenerate schema and query types. Inspect published, draft and release versions and existing FAQ references; stop for ambiguous or conflicting content. Apply only authorized, field-scoped, revision-guarded changes that preserve editor content. Verify all six fixtures and actual routes, preview behavior, incomplete drafts, section order, keyboard-accessible FAQs and the existing contact form. Run applicable constitution §9 checks, including light/dark axe and mobile/desktop Lighthouse. Final copy approval and UX sign-off remain 011 gates.
+  - **Task sequencing revision (owner-approved):** Combine implementation and guarded content updates so full-page validation can cover the new content before the task is completed. Dataset writes still require separate explicit authorization.
+  - **Task log (2026-12-01):** With separate owner authorization, created 12 provisional FAQ documents and revision-guarded additions of benefits and FAQ references to the six published services in project `qvmh6mvs`, dataset `production`. Raw inspection found no conflicting drafts, release versions or FAQ IDs; post-write comparisons verified unrelated content was preserved. Lint, typecheck, build, 440 Vitest tests, 70 Chromium layout/route/SEO checks (including axe in both themes), and six draft-mode checks pass. Mobile and desktop Lighthouse pass all four 100-category gates, LCP and CLS budgets on the answer-engine optimization detail template. Local caches required signed invalidation after the content update. Authenticated Presentation click-to-edit, final copy and UX review remain 011 gates.
+  - **CI follow-up (2026-12-01):** Firefox crashed when full-page axe ran after layout interactions in the same page session. Separate fresh-page axe tests retain full published-page coverage for all six services in both themes and viewport sizes. All 288 focused layout and accessibility checks pass locally across the four browser projects.
 
 ## Overview hero revision
 
