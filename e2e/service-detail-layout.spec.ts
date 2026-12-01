@@ -47,7 +47,6 @@ for (const fixture of services) {
         await expect(question.locator('..')).toHaveAttribute('open', '');
         await expect(sections.nth(4).getByRole('form', { name: 'Contact form' })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-        await expectNoA11yViolations(page, { include: 'main' });
       });
     }
   }
@@ -67,6 +66,14 @@ for (const fixture of services) {
         expect(await sections.nth(3).locator('details').count()).toBeGreaterThan(0);
         await expect(sections.nth(4).getByRole('form', { name: 'Contact form' })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      });
+
+      // Firefox can crash when axe follows layout interactions in the same page session.
+      test(`published ${fixture.slug.current} accessibility at ${width}px in ${theme} [SERVICES-R9]`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ colorScheme: theme });
+        await page.goto(`/services/${fixture.slug.current}`);
+        await page.evaluate(() => document.fonts.ready);
         await expectNoA11yViolations(page);
       });
     }
