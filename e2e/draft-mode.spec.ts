@@ -48,6 +48,27 @@ test.describe('Draft mode [FOUND-R12, FOUND-R13]', () => {
     expect(html).toContain('"@type":"FAQPage"');
   });
 
+  test('draft mode renders the Home CTA banner with section editing metadata [HOME-R1, HOME-R9]', async ({ page, context, baseURL }) => {
+    if (!baseURL) throw new Error('Playwright baseURL is required');
+    await context.addCookies([{ name: '__prerender_bypass', value: previewModeId(), url: baseURL }]);
+    await page.goto('/');
+    const banner = page.locator('section[data-sanity*="path=sections:cta;"]');
+    await expect(banner.locator('a[href="/contact"]')).toHaveCount(1);
+    await expect(banner.locator('svg[viewBox="0 0 1435 548"]')).toHaveCount(1);
+    await expect(page.getByRole('form', { name: 'Contact form' })).toHaveCount(1);
+  });
+
+  test('draft mode renders the Home hero photo with section editing metadata [HOME-R3, HOME-R9]', async ({ page, context, baseURL }) => {
+    if (!baseURL) throw new Error('Playwright baseURL is required');
+    await context.addCookies([{ name: '__prerender_bypass', value: previewModeId(), url: baseURL }]);
+    await page.goto('/');
+    const hero = page.locator('section[data-sanity*="path=sections:hero;"]');
+    const image = hero.locator('picture img');
+    await expect(image).toHaveAttribute('alt', 'Trillium Lake Mt Hood Oregon at Sunset');
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    expect(await image.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('8f92158d079770ee8730a3a4e50d009aaa606f7a');
+  });
+
   test('draft mode renders service benefits and FAQs with Visual Editing [SERVICES-R8, SERVICES-R13, SERVICES-R14]', async ({ request }) => {
     const response = await request.get('/services/accessibility', {
       headers: { cookie: `__prerender_bypass=${previewModeId()}` },

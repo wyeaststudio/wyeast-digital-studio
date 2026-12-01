@@ -2,6 +2,46 @@
 
 **Status:** Approved — 009 reconciliation (2026-11-28) | **Owner:** Wy'east Digital Studio
 
+## Subtle black Home hero overlay (approved 2026-12-01)
+
+**Owner revision (2026-12-01):** Set the Home-only black overlay to 35% opacity in both themes, superseding 30%. Preserve all other treatment and verification requirements below.
+
+The owner reports that the outlined text still needs better readability and requests a subtle black overlay that keeps Mount Hood clear. Add a neutral black overlay at 30% opacity to the Home image hero only, identical in both themes. Retain the existing white text and dark text outline, photograph, responsive crops, layout, and optimized image loading. Do not restore the former 85–95% theme-colored overlay or change other pages.
+
+This revision supersedes the earlier prohibition on a Home overlay. Verify readable text and controls, the existing contrast requirements, and clearly visible mountain detail at 375, 768, 1280, and 1920 px in both themes. Verify public and draft rendering and applicable Definition of Done gates. If 30% is insufficient, obtain owner direction before increasing opacity or changing typography. Final crop, treatment, and release sign-off remain in T6–T8. Implementation requires an approved plan and task revision.
+
+## Home hero text-outline revision (approved 2026-12-01)
+
+To keep the photo unfiltered while protecting white text over bright parts of the image, add a dark outline around the Home image hero's heading, body, and optional eyebrow in both themes. Use an outline at least one CSS pixel wide outside the white letter fill, consistent with [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18). The foreground-to-outline contrast must reach at least 4.5:1, with 7:1 targeted for body text. The photograph remains free of any color overlay. Other image heroes remain unchanged.
+
+Check rendering and readability in supported browsers, on mobile and desktop, in both themes; verify controls independently. If the outlined treatment cannot meet the applicable contrast and accessibility gates, stop for owner direction. Final visual treatment and crop remain subject to T6–T8. Implementation requires an approved plan and task revision.
+
+## Unfiltered Home hero revision (approved 2026-12-01)
+
+The owner directs that the Home photograph have no color overlay and that white hero text be placed directly over the unfiltered image in both themes. This supersedes the earlier 85% overlay direction. The existing crop and layout must be checked across responsive sizes. The owner has approved the text-outline specification above after initial placement checks did not resolve contrast; do not silently introduce an overlay or mark the task complete if the applicable gates fail. Final crop, image treatment, copy, and release sign-off remain in T6–T8.
+
+Preliminary local pixel checks of the present centered crop and text placement show white-on-photo contrast below 4.5:1 for portions of the heading or body at 375, 1280, and 1920 px. The unfiltered treatment therefore needs further contrast-preserving design work before implementation.
+Initial tests moving the text and changing lockup size did not find a single tested placement that passed at all four widths; changing image content or viewport dimensions can also change the text's background.
+Implementation requires an approved plan and task revision.
+
+## Home hero treatment revision (approved 2026-12-01; superseded by owner direction)
+
+The existing 90–95% overlay makes the licensed Home photograph difficult to see. For the Home image hero only, use a uniform 85% theme-background overlay as a provisional treatment, making the photograph more visible while keeping the existing text, layout, responsive crops, image optimization, and high-priority loading. Other pages' image heroes must remain unchanged.
+
+Verify the photo's presentation at mobile and desktop sizes in light and dark themes. Measure heading, body, and applicable control contrast against the rendered image, with at least 4.5:1 for normal text and a 7:1 body-text target; include a worst-case check against the lightest and darkest possible image pixels so the treatment remains safe if an editor changes the image. Preserve the existing applicable accessibility and performance gates. Final crop and image-treatment approval remain in T6–T8. Implementation requires an approved plan and task revision.
+
+## Hero-only revision (approved 2026-12-01)
+
+Allow the owner-supplied, licensed Shutterstock photograph to replace the Home hero's gradient during development, independently of final Home copy approval and completion of 009. Use the existing Sanity-managed image hero and Next.js image optimization, with the owner's descriptive alt text. A provisional crop may be reviewed and refined during development; the owner must approve the final mobile/desktop crop and image treatment before launch. The existing final-copy, accessibility, performance, UX, and release gates remain in force. Any Sanity dataset write requires separate explicit authorization.
+
+## Home CTA revision (approved 2026-12-01)
+
+Replace the first Home contact form, headed "Have a project in mind?", with a CTA banner containing a button linking to `/contact`. Keep the final development-only contact form after the FAQ. Home therefore has one contact form, while its seven-section order and unique `booking` anchor remain intact. The banner must use a clear link label and must not imply that the preview form can send an inquiry.
+
+**Owner clarification (2026-12-01):** The banner follows the primary theme color: green in light mode and gold in dark mode.
+
+This clarifies HOME-R1 and HOME-R4 and supersedes any conflicting 009 requirement for a form in the first Home CTA. Existing final-copy and UX approval gates remain unchanged. The constitution's limited Home CTA exception permits the requested Figma reference.
+
 ## Summary
 
 Turn the seeded Home page into the studio's introduction and lead-generation page using realistic interim copy, the existing gradient, and a copy-only contact placeholder while implementation proceeds. Before launch, replace them with owner-approved copy, an owner-supplied licensed hero photo, and the approved development-only reusable Contact section from 009. Small-business visitors in Portland and the Pacific Northwest should understand what the studio offers, why accessibility and performance matter, and how to start a conversation.

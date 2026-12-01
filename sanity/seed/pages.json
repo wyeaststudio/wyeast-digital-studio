@@ -73,10 +73,12 @@
       },
       {
         "_key": "cta",
-        "_type": "contactSection",
+        "_type": "ctaBannerSection",
         "surface": "primary",
         "heading": "Have a project in mind?",
-        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
+        "body": "Tell us what you want your website to do. Let's talk about your goals and the next step for your business.",
+        "showPattern": true,
+        "cta": { "_type": "labelledLink", "label": "View contact form", "link": { "_type": "siteLink", "href": "/contact" } }
       },
       {
         "_key": "process",

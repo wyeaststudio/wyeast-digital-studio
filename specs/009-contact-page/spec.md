@@ -2,6 +2,12 @@
 
 **Status:** Approved — About Contact removal (2026-11-29) · **Owner:** Wy'east Digital Studio · **Design:** Existing site design system; original generated 009 reference images superseded
 
+## Home CTA revision (approved 2026-12-01)
+
+Revise CONTACT-R2 so the Home contact form is required only in the final section after the FAQ, not in the earlier "Have a project in mind?" CTA. That earlier section is a banner linking to `/contact`, as proposed in the 005 spec. The Contact page, Services overview, and service-detail form requirements remain unchanged; About still has no Contact section. Multiple instances must still have independent state and accessible, unique identifiers wherever they occur.
+
+This revision supersedes the multiple-Home-form expectation elsewhere in this spec. All preview, validation, privacy, accessibility, and content-preservation requirements continue to apply.
+
 ## Summary
 
 Design and develop a Contact page at `/contact` and a reusable contact form presented in the site's contact sections. This is development work, not a released inquiry service: the form supports design and client-side validation only and does not send, store, or deliver submissions. There is no Google booking embed or scheduling functionality. The owner will determine the traditional form's fields during development before their implementation.

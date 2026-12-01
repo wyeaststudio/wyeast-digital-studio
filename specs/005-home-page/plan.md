@@ -2,6 +2,42 @@
 
 **Status:** Approved — 009 reconciliation (2026-11-28) · **Spec:** [spec.md](./spec.md)
 
+## Subtle black Home hero overlay plan (approved 2026-12-01)
+
+**35% revision — Approved (2026-12-01):** Add a dedicated `home-hero-overlay` design token, black at 35% opacity in both themes, and use it only for the Home image hero. Leave the shared 30% `overlay` token unchanged. Update the existing renderer and actual-color browser assertions; retain the image, crop, typography, and non-Home behavior. Repeat applicable task verification and Definition of Done gates. No CMS write or dependency change is needed.
+
+Reuse the existing `overlay` design token, which is black at 30% opacity in both themes, for a Home-only overlay between the responsive picture and hero content. Preserve the existing white foreground, dark text outline, image optimization, layout, and crops. Keep the existing theme-colored gradient on other image heroes. No schema, dependency, or Sanity dataset changes are needed.
+
+Update the focused renderer and connected Home tests to assert the overlay's actual black color and 30% alpha, continued white text and outline contrast, responsive image loading, and unchanged non-Home behavior. Review screenshots at 375, 768, 1280, and 1920 px in both themes for readability and mountain clarity; verify public/draft rendering, control contrast, and applicable Definition of Done gates. Stop for owner direction if the proposed opacity does not provide suitable readability. Implementation requires an approved task.
+
+## Unfiltered Home hero plan (approved 2026-12-01)
+
+Keep the Home-only presentational treatment selection in `PageSections`, but replace its temporary overlay with no overlay. Retain the existing overlay for all non-Home image heroes. Use the existing white `semantic-foreground` token for Home hero content and the dark `semantic-background` token for text outlines in each theme. Apply a 2 px text stroke painted behind the fill to the heading, body, and optional eyebrow, yielding an outside outline of at least 1 CSS pixel; the width is necessary for the approved contrast treatment. Do not apply a stroke to CTA buttons. Keep the existing layout, crop, Sanity content, image URL builder, responsive sources, preloads, LQIP, and loading priority.
+
+Use focused tests to confirm Home selection, absence of the Home overlay, unchanged other heroes, and responsive image loading. Check actual CSS stroke width, paint order, foreground/outline contrast, supported-browser rendering, and control contrast in light and dark themes. Visually inspect the unfiltered image at mobile and desktop sizes and test public and draft rendering. Run applicable lint, type, unit, browser, axe, build, and Lighthouse gates. If browser support or contrast fails, stop for owner direction. No further dataset write is planned. Implementation requires an approved task revision.
+
+## Home hero treatment revision (approved 2026-12-01; superseded by owner direction)
+
+The approved specification calls for a provisional uniform 85% `background`-token overlay on the Home image hero. Have `PageSections` explicitly select that treatment for `homePage` image heroes and pass it to `HeroSection` as a typed, optional presentational prop; the default retains the existing gradient for all other image heroes. Do not change the Sanity schema, dataset, image, crop, text, or gradient-hero component. Preserve the existing responsive Sanity URLs, hotspot/crop handling, LQIP, preload, eager loading, and high fetch priority.
+
+Add focused requirement-tagged tests for Home-only selection and unchanged default behavior. Check the real public and draft Home photo and its mobile/desktop source selection. At mobile and desktop sizes in both themes, visually review the image and measure text/control contrast, including a worst-case black/white image-pixel calculation using the actual theme colors and overlay. Confirm at least 4.5:1 for normal text and the 7:1 body-text target; do not rely on axe alone for text over images. Run the applicable Definition of Done gates, including light/dark axe and mobile/desktop Lighthouse. Final crop, treatment, copy, and release review remain in T6–T8. Implementation requires an approved task revision.
+
+## Hero-only revision (approved 2026-12-01)
+
+Use the supplied, licensed `shutterstock_2376762369.jpg` for the Home singleton's existing `heroSection` image. Preserve the existing `next/image` `getImageProps` responsive source sets, priority loading, Sanity image resizing, hotspot handling, and LQIP. The Home hero treatment revision above supersedes the original instruction to retain its existing scrim. Use the owner-provided descriptive alt text, "Trillium Lake Mt Hood Oregon at Sunset". Start with a provisional centered crop and review mobile and desktop presentation in both themes; final crop and image treatment require owner approval.
+
+Inspect the configured dataset's Home document, drafts, release versions, current hero image, and any matching image asset before writing. Obtain separate explicit authorization for the target dataset and asset upload, then use a revision-guarded update limited to the Home hero's image, preserving other fields, section keys, drafts, and versions. Do not copy the licensed file into the repository or alter shared FAQ, navigation, demo, or other pages. Final copy approval and final fixture/release reproducibility remain in T6–T8.
+
+Verify the image URL, descriptive alt, responsive loading, layout and contrast in both themes, and Home's applicable test and performance gates. Record any unavailable checks without marking the task complete.
+
+## Home CTA revision (approved 2026-12-01)
+
+The [Figma CTA banner](https://www.figma.com/design/uLqdLLfDDSL83X11ea41Wt/Wy-east-Digital-Studio?node-id=61-348) is a rounded green panel with text and a button side by side on desktop and a subtle background pattern. The owner directed use of the existing hero pattern rather than the Figma image, and confirmed the primary surface should be green in light mode and gold in dark mode. Reuse `ctaBannerSection`, with a primary surface and the existing `GradientHeroPattern` inside the panel. Keep its responsive stacked mobile layout and side-by-side desktop layout, token-based colors, accessible foreground contrast, and 44 px link target. Do not copy the Figma's booking language or unsupported claims.
+
+Add an opt-in `showPattern` boolean to the reusable CTA block, projected and TypeGen-generated like the existing process section. Render the pattern only when enabled on the primary surface, preserving existing banners by default. Keep the existing key and order; use the approved interim CTA body, label the `/contact` link "View contact form", and retain the final `contactSection` and `booking` anchor. Update directly affected fixture, component, and browser tests to assert one banner, one final form, and the banner destination; retain independent multiple-form tests.
+
+The existing published Home document is editor-managed: changing fixtures alone does not update it. Any dataset mutation requires separate explicit owner authorization and a revision-guarded, field-scoped update that preserves other content, drafts, versions, section keys, and order. The form remains a development-only preview. Verify the panel in light and dark themes and at mobile and desktop widths; required accessibility and performance gates remain applicable.
+
 ## Approach
 
 Use the existing `homePage` singleton, page-builder sections, route, SEO pipeline, and FAQ references delivered by 004. Do not add a separate Home template, duplicate section renderer, custom calendar, or live submission implementation. A copy-only interim section can precede 009: use the existing `richTextSection` with the unique `booking` anchor and no form, scheduler, delivery, or availability. When 009 is complete, replace the placeholder with its approved reusable Contact section and configuration.

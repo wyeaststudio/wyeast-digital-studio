@@ -5,7 +5,7 @@ import type { BlockData } from './types';
 
 const section: BlockData<'ctaBannerSection'> = {
   _type: 'ctaBannerSection', _key: 'cta', anchor: 'booking', surface: 'primary',
-  heading: 'Have a project in mind?', body: 'Let us build it together.',
+  heading: 'Have a project in mind?', body: 'Let us build it together.', showPattern: null,
   cta: { label: 'Schedule consultation', href: '/contact' },
 };
 
@@ -23,5 +23,14 @@ describe('CtaBannerSection [PB-R16]', () => {
       ...section, cta: { label: 'Unsafe', href: 'javascript:alert(1)' },
     }} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('renders the pattern only on opted-in primary banners [HOME-R1, HOME-R4]', () => {
+    const { container, rerender } = render(<CtaBannerSection headingId="cta" section={{ ...section, showPattern: true }} />);
+    expect(container.querySelector('svg[viewBox="0 0 1435 548"]')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<CtaBannerSection headingId="cta" section={{ ...section, showPattern: false }} />);
+    expect(container.querySelector('svg[viewBox="0 0 1435 548"]')).not.toBeInTheDocument();
+    rerender(<CtaBannerSection headingId="cta" section={{ ...section, surface: 'card', showPattern: true }} />);
+    expect(container.querySelector('svg[viewBox="0 0 1435 548"]')).not.toBeInTheDocument();
   });
 });
