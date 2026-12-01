@@ -19,6 +19,7 @@ const service = {
   slug: 'accessibility',
   summary: 'Practical accessibility guidance for clearer, more usable websites.',
   introduction: richText('A plain-language introduction.'),
+  benefits: richText('A more usable site for your customers.'),
   scope: richText('Scope and deliverables stay clear.'),
   process: richText('The process follows a practical sequence.'),
   faqs: [{
@@ -30,23 +31,32 @@ const service = {
   seo: null,
 } as NonNullable<SERVICE_QUERY_RESULT>;
 
-describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9, CONTACT-R2, R3]', () => {
+describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9, SERVICES-R12–R15, CONTACT-R2, R3]', () => {
   it('renders the uniform structure once and uses the shared development-only form', () => {
-    render(<ServiceDetail service={service} />);
+    const { container } = render(<ServiceDetail service={service} />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: 'Accessibility' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Scope and deliverables' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Process' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Scope and deliverables' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Process' })).toBeInTheDocument();
     expect(screen.getByText('What does accessibility support include?')).toBeInTheDocument();
+    expect([...container.querySelectorAll('article > section')].map((section) => section.getAttribute('aria-labelledby'))).toEqual([
+      'service-title', 'service-about', 'service-benefits', 'service-faqs', 'service-cta',
+    ]);
+    expect(screen.getByText('A plain-language introduction.')).toBeInTheDocument();
+    expect(screen.getByText('Scope and deliverables stay clear.')).toBeInTheDocument();
+    expect(screen.getByText('The process follows a practical sequence.')).toBeInTheDocument();
+    expect(screen.getByText('A more usable site for your customers.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Explore accessibility for your project' })).toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
     expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /booking|discuss/i })).not.toBeInTheDocument();
   });
 
-  it('keeps the form when a draft has no CTA data and omits optional FAQ markup', () => {
-    const { container } = render(<ServiceDetail service={{ ...service, cta: null, faqs: null }} />);
+  it('keeps the form and existing content when a draft lacks benefits or FAQs', () => {
+    const { container } = render(<ServiceDetail service={{ ...service, cta: null, benefits: null, faqs: null }} />);
     expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
+    expect(screen.getByText('Scope and deliverables stay clear.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Benefits of/ })).not.toBeInTheDocument();
     expect(container.querySelector('details')).not.toBeInTheDocument();
   });
 

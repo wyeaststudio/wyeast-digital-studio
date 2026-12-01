@@ -372,6 +372,7 @@ export type Service = {
   slug?: Slug;
   summary?: string;
   introduction?: RichTextBody;
+  benefits?: RichTextBody;
   scope?: RichTextBody;
   process?: RichTextBody;
   faqs?: Array<
@@ -1069,7 +1070,7 @@ export type PAGE_SLUGS_QUERY_RESULT = Array<string | null>;
 
 // Source: src/sanity/queries.ts
 // Variable: SERVICE_QUERY
-// Query: *[_type == "service" && slug.current == $slug][0]{    _id, _type, title, "slug": slug.current, summary,    introduction, scope, process,    "faqs": faqs[]->{ _id, question, answer },    cta{ label, "href": link.href },    seo  }
+// Query: *[_type == "service" && slug.current == $slug][0]{    _id, _type, title, "slug": slug.current, summary,    introduction, benefits, scope, process,    "faqs": faqs[]->{ _id, question, answer },    cta{ label, "href": link.href },    seo  }
 export type SERVICE_QUERY_RESULT = {
   _id: string;
   _type: "service";
@@ -1077,6 +1078,7 @@ export type SERVICE_QUERY_RESULT = {
   slug: string | null;
   summary: string | null;
   introduction: RichTextBody | null;
+  benefits: RichTextBody | null;
   scope: RichTextBody | null;
   process: RichTextBody | null;
   faqs: Array<{
@@ -1108,7 +1110,7 @@ declare module "@sanity/client" {
     '*[_type == "homePage" && _id == "homePage"][0]{ _id, _type, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "gradientHeroSection" => { body },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body, contentAlignment, showGradientPattern },\n  _type == "splitTextSection" => { items[]{ _key, _type, heading, body } },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n } }': HOME_PAGE_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, seo, sections[]{ \n  _key, _type, anchor, surface,\n  _type == "heroSection" => {\n    eyebrow, heading, body, showLockup,\n    primaryCta{ label, "href": link.href },\n    secondaryCta{ label, "href": link.href },\n    image{ asset, hotspot, crop, alt, decorative, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  _type == "gradientHeroSection" => { body },\n  _type == "trustBarSection" => { items[]{ _key, icon, text } },\n  _type == "featureGridSection" => {\n    eyebrow, heading, intro,\n    cards[]{ _key, icon, badge, title, description, link{ label, "href": link.href } }\n  },\n  _type == "ctaBannerSection" => { heading, body, cta{ label, "href": link.href } },\n  _type == "contactSection" => { heading, intro },\n  _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },\n  _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ _id, question, answer } },\n  _type == "richTextSection" => { heading, body, contentAlignment, showGradientPattern },\n  _type == "splitTextSection" => { items[]{ _key, _type, heading, body } },\n  _type == "testimonialsSection" => {\n    heading,\n    "items": items[@->permission == true]->{\n      _id, quote, name, role, company, photo{ asset, hotspot, crop, alt }\n    }\n  }\n }\n  }': PAGE_QUERY_RESULT;
     '*[_type == "page" && defined(slug.current)].slug.current': PAGE_SLUGS_QUERY_RESULT;
-    '*[_type == "service" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, summary,\n    introduction, scope, process,\n    "faqs": faqs[]->{ _id, question, answer },\n    cta{ label, "href": link.href },\n    seo\n  }': SERVICE_QUERY_RESULT;
+    '*[_type == "service" && slug.current == $slug][0]{\n    _id, _type, title, "slug": slug.current, summary,\n    introduction, benefits, scope, process,\n    "faqs": faqs[]->{ _id, question, answer },\n    cta{ label, "href": link.href },\n    seo\n  }': SERVICE_QUERY_RESULT;
     '*[_type == "service" && defined(slug.current)].slug.current': SERVICE_SLUGS_QUERY_RESULT;
   }
 }

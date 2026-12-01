@@ -1,6 +1,20 @@
 # 006 — Services: Plan
 
-**Status:** Approved — Services form surface revision; Services grid surface revision previously approved · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — service detail layout revision; previous revisions approved · **Spec:** [spec.md](./spec.md)
+
+## Service detail layout revision (SERVICES-R3, SERVICES-R9, SERVICES-R12–R15)
+
+Use the existing uniform service-detail renderer for all six services; leave the Services overview unchanged. Render a primary-token gradient hero with the shared decorative pattern, the service title and summary. Follow it with a service explanation containing the existing introduction, scope and process; a separate gradient-pattern benefits section; the existing FAQ accordion; and the existing development-only contact form. Preserve the current heading hierarchy, editor content, contact behavior and service metadata.
+
+Add a dedicated Portable Text benefits field to the existing `service` schema and project it in `SERVICE_QUERY`; regenerate the schema extract and TypeGen types. Use the existing referenced `faq` documents and FAQ renderer, with validation requiring benefits and at least one FAQ for newly published service content. Continue to omit incomplete draft FAQ entries rather than inventing answers or rendering empty controls. Provisional benefits and distinct service-specific FAQ documents and references belong in local fixtures; keep current service fields and existing fixture content intact. Existing published documents will require the new content before all four requested sections appear.
+
+Use the shared `GradientHeroPattern`, `Section`, `RichText`, and `FaqSection` rather than duplicating their behavior. The gradient and pattern must remain decorative, accessible and readable in both themes. Reuse existing SEO and JSON-LD behavior, and preserve the correspondence between visible FAQs and any FAQ structured data.
+
+No dataset write is authorized by this plan. Separately inspect the actual published, draft and release versions of the six service documents and related FAQ references before proposing any content update; obtain explicit owner authorization before writes. Do not overwrite editor content. Any authorized update must be narrowly scoped and revision-guarded, with conflict checks and verification; stop if preservation cannot be guaranteed.
+
+Test all six fixture documents and the shared renderer for section order, distinct benefits and FAQs, preserved scope/process and contact form, accessible FAQ interaction and incomplete drafts. Verify the affected routes, both themes, responsive layout and axe, and run the applicable constitution §9 lint, typecheck, unit, browser, Lighthouse and build gates. Connected-content verification remains necessary after any separately authorized dataset update. Final copy approval and UX sign-off remain 011 gates.
+
+No new runtime dependencies, third-party origins or environment variables are planned.
 
 ## Services form surface revision (SERVICES-R1, SERVICES-R9; CONTACT-R2, CONTACT-R7; PB-R10)
 

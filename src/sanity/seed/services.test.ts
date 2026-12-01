@@ -3,6 +3,7 @@ import { evaluate, parse } from 'groq-js';
 import pages from '../../../sanity/seed/pages.json';
 import shell from '../../../sanity/seed/shell.json';
 import services from '../../../sanity/seed/services.json';
+import serviceFaqs from '../../../sanity/seed/service-faqs.json';
 import { HOME_PAGE_QUERY, PAGE_QUERY, SERVICE_QUERY } from '../queries';
 
 describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES-R2, SERVICES-R7]', () => {
@@ -70,10 +71,10 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
     })));
   });
 
-  it('provides complete, explicitly provisional detail fixtures with Contact destinations [SERVICES-R3, SERVICES-R4]', async () => {
+  it('provides complete, distinct provisional benefits and FAQs for each service [SERVICES-R3, SERVICES-R4, SERVICES-R13, SERVICES-R14]', async () => {
     const results = await Promise.all(services.map(async (service) => {
       const result = await evaluate(parse(SERVICE_QUERY), {
-        dataset: [...pages, ...services],
+        dataset: [...pages, ...services, ...serviceFaqs],
         params: { slug: service.slug.current },
       });
       return result.get();
@@ -85,13 +86,22 @@ describe('Services page-builder and service seed fixtures [SERVICES-R1, SERVICES
         title: expect.any(String),
         summary: expect.any(String),
         introduction: expect.any(Array),
+        benefits: expect.any(Array),
         scope: expect.any(Array),
         process: expect.any(Array),
         cta: { label: 'Contact', href: '/contact' },
         seo: { description: expect.any(String) },
       });
       expect(service.introduction[0].children[0].text).toContain('provisional');
+      expect(service.benefits[0].children[0].text.trim()).not.toBe('');
+      expect(service.faqs).toHaveLength(2);
+      for (const faq of service.faqs) {
+        expect(faq.question).toMatch(/\?$/);
+        expect(faq.answer[0].children[0].text.trim()).not.toBe('');
+      }
     }
+    expect(new Set(results.map((service) => service.benefits[0].children[0].text)).size).toBe(6);
+    expect(new Set(results.flatMap((service) => service.faqs.map((faq: { _id: string }) => faq._id))).size).toBe(12);
   });
 
   it('links all Home capability cards to the matching service routes and keeps navigation aligned [SERVICES-R7]', async () => {

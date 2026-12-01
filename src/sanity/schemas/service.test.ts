@@ -66,8 +66,10 @@ function validService() {
     slug: { _type: 'slug', current: 'accessibility' },
     summary: 'Practical website accessibility guidance and improvements for small business teams.',
     introduction: richText('A plain-language introduction to accessibility support.'),
+    benefits: richText('A more usable website for your customers.'),
     scope: richText('Clear scope and deliverables.'),
     process: richText('A practical process from discovery to implementation.'),
+    faqs: [{ _key: 'faq', _type: 'reference', _ref: 'faq-service-accessibility' }],
     cta: { _type: 'labelledLink', label: 'Contact', link: { _type: 'siteLink', href: '/contact' } },
   };
 }
@@ -89,6 +91,8 @@ describe('service document schema [SERVICES-R2, SERVICES-R3]', () => {
   it('requires the uniform content and CTA', async () => {
     const errors = await serviceErrors({ title: 'Accessibility', slug: { _type: 'slug', current: 'accessibility' } });
     expect(errors.some((error) => error.path[0] === 'introduction')).toBe(true);
+    expect(errors.some((error) => error.path[0] === 'benefits')).toBe(true);
+    expect(errors.some((error) => error.path[0] === 'faqs')).toBe(true);
     expect(errors.some((error) => error.path[0] === 'scope')).toBe(true);
     expect(errors.some((error) => error.path[0] === 'process')).toBe(true);
     expect(errors.some((error) => error.path[0] === 'summary')).toBe(true);

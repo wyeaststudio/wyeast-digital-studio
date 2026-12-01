@@ -97,7 +97,7 @@ export const PAGE_SLUGS_QUERY = defineQuery(`*[_type == "page" && defined(slug.c
 export const SERVICE_QUERY = defineQuery(
   `*[_type == "service" && slug.current == $slug][0]{
     _id, _type, title, "slug": slug.current, summary,
-    introduction, scope, process,
+    introduction, benefits, scope, process,
     "faqs": faqs[]->{ ${FAQ_PROJECTION} },
     cta{ label, "href": link.href },
     seo

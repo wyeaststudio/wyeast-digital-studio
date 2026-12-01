@@ -1,6 +1,7 @@
 import { FaqSection } from '@/components/sections/faq-section';
 import { Section } from '@/components/sections/section';
 import { ContactFormContainer } from '@/components/sections/contact-form-container';
+import { GradientHeroPattern } from '@/components/sections/gradient-hero-pattern';
 import { visibleFaqs } from '@/lib/page-sections';
 import { RichText } from '@/components/rich-text/rich-text';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
@@ -12,34 +13,46 @@ export function ServiceDetail({ service }: { service: Service }) {
 
   return (
     <article>
-      <Section headingId="service-title" surface="background">
+      <Section
+        headingId="service-title"
+        surface="primary"
+        className="relative isolate overflow-hidden bg-linear-to-br from-primary to-primary-hover py-20 lg:py-28"
+      >
+        <GradientHeroPattern />
         <div className="max-w-200 space-y-6">
           <p className="inline-block rounded-lg border px-2.5 py-0.5 text-xs font-medium">Services</p>
           <h1 id="service-title" className="font-heading text-4xl leading-tight lg:text-6xl">{service.title}</h1>
-          {service.summary && <p className="max-w-prose text-lg leading-8 text-muted-foreground">{service.summary}</p>}
-          <RichText
-            value={service.introduction}
-            variant="prose"
-            headingLevel={2}
-            className="max-w-prose text-base leading-7"
-          />
+          {service.summary && <p className="max-w-prose text-lg leading-8">{service.summary}</p>}
         </div>
       </Section>
 
-      {service.scope?.length ? (
-        <Section headingId="service-scope" surface="card">
-          <div className="grid gap-6 lg:grid-cols-3 lg:gap-12">
-            <h2 id="service-scope" className="font-heading text-3xl leading-9 lg:text-4xl">Scope and deliverables</h2>
-            <RichText value={service.scope} variant="prose" headingLevel={3} className="max-w-prose text-base leading-7 lg:col-span-2" />
+      <Section headingId="service-about" surface="background">
+        <div className="grid gap-6 lg:grid-cols-3 lg:gap-12">
+          <h2 id="service-about" className="font-heading text-3xl leading-9 lg:text-4xl">About {service.title}</h2>
+          <div className="max-w-prose space-y-8 lg:col-span-2">
+            <RichText value={service.introduction} variant="prose" headingLevel={3} className="text-base leading-7" />
+            {service.scope?.length ? <div className="space-y-4">
+              <h3 className="font-heading text-2xl">Scope and deliverables</h3>
+              <RichText value={service.scope} variant="prose" headingLevel={3} className="text-base leading-7" />
+            </div> : null}
+            {service.process?.length ? <div className="space-y-4">
+              <h3 className="font-heading text-2xl">Process</h3>
+              <RichText value={service.process} variant="prose" headingLevel={3} className="text-base leading-7" />
+            </div> : null}
           </div>
-        </Section>
-      ) : null}
+        </div>
+      </Section>
 
-      {service.process?.length ? (
-        <Section headingId="service-process" surface="background">
+      {service.benefits?.length ? (
+        <Section
+          headingId="service-benefits"
+          surface="primary"
+          className="relative isolate overflow-hidden bg-linear-to-br from-primary to-primary-hover"
+        >
+          <GradientHeroPattern />
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-12">
-            <h2 id="service-process" className="font-heading text-3xl leading-9 lg:text-4xl">Process</h2>
-            <RichText value={service.process} variant="prose" headingLevel={3} className="max-w-prose text-base leading-7 lg:col-span-2" />
+            <h2 id="service-benefits" className="font-heading text-3xl leading-9 lg:text-4xl">Benefits of {service.title}</h2>
+            <RichText value={service.benefits} variant="prose" headingLevel={3} className="max-w-prose text-base leading-7 lg:col-span-2" />
           </div>
         </Section>
       ) : null}

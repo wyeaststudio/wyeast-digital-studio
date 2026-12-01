@@ -45,6 +45,12 @@ export const service = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
+      name: 'benefits',
+      title: 'Client benefits',
+      type: 'richTextBody',
+      validation: (rule) => rule.required().min(1),
+    }),
+    defineField({
       name: 'scope',
       title: 'Scope / deliverables',
       type: 'richTextBody',
@@ -61,7 +67,7 @@ export const service = defineType({
       title: 'Service FAQs',
       type: 'array',
       of: [defineArrayMember({ type: 'reference', to: [{ type: 'faq' }] })],
-      validation: (rule) => rule.max(12).custom(uniqueRefs),
+      validation: (rule) => rule.required().min(1).max(12).custom(uniqueRefs),
     }),
     defineField({
       name: 'cta',

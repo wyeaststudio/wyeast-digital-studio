@@ -47,4 +47,15 @@ test.describe('Draft mode [FOUND-R12, FOUND-R13]', () => {
     expect(html).toContain('path=sections:hero');
     expect(html).toContain('"@type":"FAQPage"');
   });
+
+  test('draft mode renders service benefits and FAQs with Visual Editing [SERVICES-R8, SERVICES-R13, SERVICES-R14]', async ({ request }) => {
+    const response = await request.get('/services/accessibility', {
+      headers: { cookie: `__prerender_bypass=${previewModeId()}` },
+    });
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('VisualEditing');
+    expect(html).toContain('id="service-benefits"');
+    expect(html).toContain('id="service-faqs"');
+  });
 });
