@@ -11,6 +11,7 @@ import { heroSection } from './objects/hero-section';
 import { pageSections } from './objects/page-sections';
 import { processStepsSection } from './objects/process-steps-section';
 import { richTextBody, richTextSection } from './objects/rich-text-section';
+import { splitTextSection } from './objects/split-text-section';
 import { testimonialsSection } from './objects/testimonials-section';
 import { trustBarSection } from './objects/trust-bar-section';
 import { faqAnswer } from './objects/faq-answer';
@@ -38,6 +39,7 @@ export const schemaTypes = [
   processStepsSection,
   richTextBody,
   richTextSection,
+  splitTextSection,
   testimonialsSection,
   seo,
   faqAnswer,

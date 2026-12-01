@@ -10,6 +10,7 @@ import { HeroSection } from './hero-section';
 import { PageHeader } from './page-header';
 import { ProcessStepsSection } from './process-steps-section';
 import { RichTextSection } from './rich-text-section';
+import { SplitTextSection } from './split-text-section';
 import { TestimonialsSection } from './testimonials-section';
 import { TrustBarSection } from './trust-bar-section';
 import type { PageSection } from './types';
@@ -54,6 +55,7 @@ export function PageSections({ sections, title, documentId, documentType }: Page
           case 'contactSection': return <ContactSection key={section._key} section={section} {...props} />;
           case 'processStepsSection': return <ProcessStepsSection key={section._key} section={section} {...props} />;
           case 'richTextSection': return <RichTextSection key={section._key} section={section} {...props} />;
+          case 'splitTextSection': return <SplitTextSection key={section._key} section={section} {...props} />;
           case 'testimonialsSection': return <TestimonialsSection key={section._key} section={section} {...props} />;
           case 'faqSection':
             if (!section.heading) return null;

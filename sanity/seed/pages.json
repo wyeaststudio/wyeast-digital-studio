@@ -343,46 +343,58 @@
     "sections": [
       {
         "_key": "meet-kelly",
-        "_type": "richTextSection",
-        "surface": "background",
-        "heading": "Meet Kelly",
-        "body": [
-          { "_key": "intro", "_type": "block", "style": "normal", "markDefs": [], "children": [
-            { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east Digital Studio is a solo boutique web design and development studio founded by Kelly Gibbens. As founder, designer, and developer, Kelly creates custom, modern websites with accessibility and performance in mind." }
-          ] }
-        ]
-      },
-      {
-        "_key": "why-wyeast",
-        "_type": "richTextSection",
-        "surface": "card",
-        "heading": "Why Wy'east",
-        "body": [
-          { "_key": "story", "_type": "block", "style": "normal", "markDefs": [], "children": [
-            { "_key": "text", "_type": "span", "marks": [], "text": "After more than 10 years in enterprise development, Kelly started Wy'east to bring that experience to people who need a website. Based in the Portland metro area, the studio welcomes clients with different needs and considers projects on a case-by-case basis." }
-          ] }
-        ]
-      },
-      {
-        "_key": "approach",
-        "_type": "richTextSection",
-        "surface": "background",
-        "heading": "A thoughtful foundation",
+        "_type": "gradientHeroSection",
         "body": [
           { "_key": "services", "_type": "block", "style": "normal", "markDefs": [], "children": [
             { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east offers custom design with a focus on fast, accessible, modern websites. The studio also works with search engine optimization (SEO), answer engine optimization (AEO), and generative engine optimization (GEO) to help make information easier to find and understand." }
-          ] },
-          { "_key": "lighthouse", "_type": "block", "style": "normal", "markDefs": [], "children": [
-            { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east aims for Lighthouse scores of 95 or higher as a project target, not a guarantee. Results can vary by project." }
           ] }
         ]
       },
       {
-        "_key": "about-next-step",
-        "_type": "contactSection",
-        "surface": "primary",
-        "heading": "Take the next step",
-        "intro": "Use this development preview to check your project details. Nothing is sent or saved."
+        "_key": "mission-and-why",
+        "_type": "splitTextSection",
+        "surface": "background",
+        "items": [
+          {
+            "_key": "mission",
+            "_type": "splitTextItem",
+            "heading": "Our Mission",
+            "body": [
+              { "_key": "mission-copy", "_type": "block", "style": "normal", "markDefs": [], "children": [
+                { "_key": "text", "_type": "span", "marks": [], "text": "Wy'east Digital Studio creates custom websites with accessibility and performance in mind, and helps make information easier to find and understand through thoughtful search, answer, and AI-focused content." }
+              ] }
+            ]
+          },
+          {
+            "_key": "why-wyeast",
+            "_type": "splitTextItem",
+            "heading": "Why Wy'east",
+            "body": [
+              { "_key": "story", "_type": "block", "style": "normal", "markDefs": [], "children": [
+                { "_key": "text", "_type": "span", "marks": [], "text": "After more than 10 years in enterprise development, Kelly started Wy'east to bring that experience to people who need a website. Based in the Portland metro area, the studio welcomes clients with different needs and considers projects on a case-by-case basis." }
+              ] }
+            ]
+          }
+        ]
+      },
+      {
+        "_key": "our-story",
+        "_type": "richTextSection",
+        "surface": "background",
+        "contentAlignment": "left",
+        "showGradientPattern": false,
+        "heading": "Who We Are",
+        "body": [
+          { "_key": "founder-heading", "_type": "block", "style": "h3", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Kelly Gibbens" }
+          ] },
+          { "_key": "founder-roles", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Founder, Designer, Developer" }
+          ] },
+          { "_key": "founder-bio", "_type": "block", "style": "normal", "markDefs": [], "children": [
+            { "_key": "text", "_type": "span", "marks": [], "text": "Kelly Gibbens is the founder, designer, and developer of Wy'east Digital Studio. He brings more than 10 years of enterprise development experience to creating custom websites with accessibility and performance in mind." }
+          ] }
+        ]
       }
     ]
   },

@@ -2,18 +2,37 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/axe';
 
-test('About page presents the story, navigation, and shared Contact form [ABOUT-R1, ABOUT-R2, ABOUT-R3, CONTACT-R2]', async ({ page, isMobile }) => {
+test('About page presents the founder and navigation without a Contact section [ABOUT-R1, ABOUT-R2, ABOUT-R3, ABOUT-R10, ABOUT-R11, CONTACT-R2]', async ({ page, isMobile }) => {
   expect((await page.goto('/about'))?.status()).toBe(200);
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('About');
+  const hero = main.getByRole('region', { name: 'About' });
+  await expect(hero).toHaveCSS('background-image', /linear-gradient/);
+  await expect(hero.locator('svg[aria-hidden="true"] path')).toHaveCount(1);
+  await expect(hero.locator('[data-sanity*="path=sections:meet-kelly.body;"]')).not.toBeEmpty();
+  await expect(hero.getByText("Wy'east offers custom design with a focus on fast, accessible, modern websites. The studio also works with search engine optimization (SEO), answer engine optimization (AEO), and generative engine optimization (GEO) to help make information easier to find and understand.", { exact: true })).toBeVisible();
+  await expect(hero.getByRole('heading', { level: 2 })).toHaveCount(0);
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
-    'Meet Kelly', "Why Wy'east", 'A thoughtful foundation', 'Take the next step',
+    'Our Mission', "Why Wy'east", 'Who We Are',
   ]);
-  await expect(main.getByText(/founder, designer, and developer/i)).toBeVisible();
-  await expect(main.getByText(/95 or higher as a project target, not a guarantee/i)).toBeVisible();
-  await expect(main.getByRole('form', { name: 'Contact form' })).toBeVisible();
-  await expect(main.getByText('Development preview — this form cannot send or store your inquiry.')).toBeVisible();
+  const split = main.locator('section[data-sanity*="path=sections:mission-and-why;"]');
+  await expect(split).toHaveClass(/bg-background/);
+  await expect(split.getByRole('heading', { name: 'Our Mission' })).toBeVisible();
+  await expect(split.getByRole('heading', { name: "Why Wy'east" })).toBeVisible();
+  await expect(split.getByText("Wy'east Digital Studio creates custom websites with accessibility and performance in mind, and helps make information easier to find and understand through thoughtful search, answer, and AI-focused content.", { exact: true })).toBeVisible();
+  const story = main.getByRole('region', { name: 'Who We Are' });
+  await expect(story).toHaveClass(/bg-background/);
+  await expect(story).toHaveClass(/text-foreground/);
+  await expect(story).toHaveCSS('background-image', 'none');
+  await expect(story.locator('svg[aria-hidden="true"]')).toHaveCount(0);
+  await expect(story.getByRole('heading', { level: 3, name: 'Kelly Gibbens' })).toBeVisible();
+  await expect(story.getByText('Founder, Designer, Developer', { exact: true })).toBeVisible();
+  await expect(story.getByText("Kelly Gibbens is the founder, designer, and developer of Wy'east Digital Studio. He brings more than 10 years of enterprise development experience to creating custom websites with accessibility and performance in mind.", { exact: true })).toBeVisible();
+  await expect(story.locator('img')).toHaveCount(0);
+  await expect(main.getByText(/95 or higher as a project target/i)).toHaveCount(0);
+  await expect(main.getByRole('form', { name: 'Contact form' })).toHaveCount(0);
+  await expect(main.getByRole('heading', { name: 'Take the next step' })).toHaveCount(0);
 
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about');
@@ -48,6 +67,8 @@ test('About draft preview exposes section editing [ABOUT-R5]', async ({ request 
   expect(html).toContain('VisualEditing');
   expect(html).toContain('data-sanity="id=about');
   expect(html).toContain('path=sections:meet-kelly');
+  expect(html).toContain('path=sections:mission-and-why');
+  expect(html).toContain('path=sections:our-story');
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

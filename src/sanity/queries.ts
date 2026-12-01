@@ -72,7 +72,8 @@ export const SECTIONS_PROJECTION = `
   _type == "contactSection" => { heading, intro },
   _type == "processStepsSection" => { heading, intro, showPattern, steps[]{ _key, icon, title, description } },
   _type == "faqSection" => { eyebrow, heading, intro, "items": faqs[]->{ ${FAQ_PROJECTION} } },
-  _type == "richTextSection" => { heading, body },
+  _type == "richTextSection" => { heading, body, contentAlignment, showGradientPattern },
+  _type == "splitTextSection" => { items[]{ _key, _type, heading, body } },
   _type == "testimonialsSection" => {
     heading,
     "items": items[@->permission == true]->{

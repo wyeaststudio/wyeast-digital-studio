@@ -15,6 +15,7 @@ export const pageSections = defineType({
     'faqSection',
     'contactSection',
     'richTextSection',
+    'splitTextSection',
     'testimonialsSection',
   ].map((type) => defineArrayMember({ type })),
   validation: (rule) => rule.max(20).custom(pageSectionsRule),

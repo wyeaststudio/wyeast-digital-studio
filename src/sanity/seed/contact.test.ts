@@ -69,7 +69,7 @@ describe('Contact page fixture [CONTACT-R1, R5, R6]', () => {
     );
   });
 
-  it('uses the shared form in Home, Services, and About while keeping Home contact links targeted [CONTACT-R2, R3]', () => {
+  it('uses the shared form in Home and Services but not About while keeping Home contact links targeted [CONTACT-R2, R3, ABOUT-R11]', () => {
     const sectionsFor = (id: string) => {
       const document = pages.find((item) => item._id === id);
       if (!document || !('sections' in document)) throw new Error(`Missing page-builder fixture: ${id}`);
@@ -84,7 +84,7 @@ describe('Contact page fixture [CONTACT-R1, R5, R6]', () => {
       'booking-placeholder',
     ]);
     expect(services.find((section) => section._key === 'services-next-step')?._type).toBe('contactSection');
-    expect(about.find((section) => section._key === 'about-next-step')?._type).toBe('contactSection');
+    expect(about.some((section) => section._type === 'contactSection')).toBe(false);
 
     const homeDocument = pages.find((document) => document._id === 'homePage');
     if (!homeDocument || !('sections' in homeDocument)) throw new Error('Home fixture is missing');

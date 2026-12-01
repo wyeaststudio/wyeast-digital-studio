@@ -25,6 +25,29 @@ const client = getCliClient({ apiVersion: '2026-07-05' }).withConfig({
 const about = pages.find((doc) => doc._id === 'about');
 if (!about?.slug || !about.sections || !about.seo) throw new Error('About fixture is incomplete.');
 const fixture = { ...about, slug: about.slug, sections: about.sections, seo: about.seo };
+function getHeroIntroductionSpan(section: unknown): { text: string; setText: (value: string) => void } | undefined {
+  if (
+    typeof section !== 'object' || section === null ||
+    !('_type' in section) || section._type !== 'gradientHeroSection' ||
+    !('body' in section) || !Array.isArray(section.body)
+  ) return;
+  const [block]: unknown[] = section.body;
+  if (typeof block !== 'object' || block === null || !('children' in block) || !Array.isArray(block.children)) return;
+  const [span]: unknown[] = block.children;
+  if (
+    typeof span !== 'object' || span === null ||
+    !('_type' in span) || span._type !== 'span' ||
+    !('text' in span)
+  ) return;
+  const text = span.text;
+  if (typeof text !== 'string') return;
+  return { text, setText: (value) => { span.text = value; } };
+}
+
+const publishedHeroIntroduction = getHeroIntroductionSpan(fixture.sections[0]);
+if (!publishedHeroIntroduction) throw new Error('About hero introduction is missing.');
+const publishedIntroduction = publishedHeroIntroduction.text;
+const draftIntroduction = 'Draft-only About introduction for lifecycle verification.';
 const owned = new Map<string, string>();
 
 async function create(document: typeof fixture) {
@@ -90,16 +113,17 @@ async function main() {
 
     const draft = structuredClone(fixture);
     draft._id = 'drafts.about';
-    const firstSection = draft.sections[0];
-    if (!firstSection || firstSection._type !== 'richTextSection') throw new Error('About introduction is missing.');
-    firstSection.heading = 'Booking details coming soon';
+    const draftHeroIntroduction = getHeroIntroductionSpan(draft.sections[0]);
+    if (!draftHeroIntroduction) throw new Error('About hero introduction is missing.');
+    draftHeroIntroduction.setText(draftIntroduction);
     await create(draft);
 
     await previewPage.goto(`${url}/about`);
-    const draftHeadings = stegaClean(await previewPage.locator('main h2').allTextContents());
-    assert.equal(draftHeadings[0], 'Booking details coming soon');
+    const draftHeroParagraphs = await previewPage.getByRole('region', { name: 'About' }).locator('p').allTextContents();
+    assert.deepEqual(stegaClean(draftHeroParagraphs), [draftIntroduction]);
     await page.reload();
-    assert.equal((await page.locator('main h2').allTextContents())[0], 'Meet Kelly');
+    const publishedHeroParagraphs = await page.getByRole('region', { name: 'About' }).locator('p').allTextContents();
+    assert.deepEqual(stegaClean(publishedHeroParagraphs), [publishedIntroduction]);
 
     const testDraft = structuredClone(fixture);
     testDraft._id = `drafts.${testId}`;

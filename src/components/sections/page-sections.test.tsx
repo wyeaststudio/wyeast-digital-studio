@@ -53,14 +53,14 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     );
   });
 
-  it('renders the shared form in Services and About contact sections [CONTACT-R2, R3]', () => {
-    for (const page of [fixtures.services, fixtures.about]) {
-      const { container, unmount } = renderPage(page.sections);
-      expect(container.querySelectorAll('form')).toHaveLength(1);
-      expect(container.querySelectorAll('[data-sanity*="path=sections:services-next-step;"], [data-sanity*="path=sections:about-next-step;"]')).toHaveLength(1);
-      expect(container.textContent).not.toMatch(/booking details|scheduling details/i);
-      unmount();
-    }
+  it('keeps the shared Services form but omits it from About [CONTACT-R2, R3, ABOUT-R11]', () => {
+    const services = renderPage(fixtures.services.sections);
+    expect(services.container.querySelectorAll('form')).toHaveLength(1);
+    expect(services.container.querySelector('[data-sanity*="path=sections:services-next-step;"]')).toBeInTheDocument();
+    services.unmount();
+    const about = renderPage(fixtures.about.sections);
+    expect(about.container.querySelector('form')).not.toBeInTheDocument();
+    expect(about.container.textContent).not.toMatch(/booking details|scheduling details/i);
   });
 
   it('renders the Services grid on the background surface while keeping its cards on card [SERVICES-R1, PB-R10]', () => {
@@ -151,6 +151,72 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     expect(container.querySelector('header')).not.toBeInTheDocument();
   });
 
+  it('renders the About introduction in the shared gradient hero [ABOUT-R1, ABOUT-R6, ABOUT-R7]', () => {
+    const { container } = render(
+      <PageSections sections={fixtures.about.sections} title="About" documentId="about" documentType="page" />,
+    );
+    const region = screen.getByRole('region', { name: 'About' });
+    expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument();
+    expect(region.querySelector('h2')).not.toBeInTheDocument();
+    expect(region).toHaveClass('bg-linear-to-br', 'from-primary', 'to-primary-hover');
+    expect(region).toHaveTextContent('Wy\'east offers custom design with a focus on fast, accessible, modern websites.');
+    expect(container).not.toHaveTextContent('95 or higher as a project target');
+    expect(region.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
+    expect(container.querySelector('header')).not.toBeInTheDocument();
+  });
+
+  it('places the split Mission and Why section before the founder section [ABOUT-R1, ABOUT-R2, ABOUT-R6, ABOUT-R9, ABOUT-R10, ABOUT-R11]', () => {
+    const { container } = render(
+      <PageSections sections={fixtures.about.sections} title="About" documentId="about" documentType="page" />,
+    );
+    const headings = [...container.querySelectorAll('section h1, section h2')].map((heading) => heading.textContent);
+    expect(headings).toEqual(['About', 'Our Mission', "Why Wy'east", 'Who We Are']);
+    const split = screen.getByRole('heading', { name: 'Our Mission' }).closest('section');
+    expect(split).toContainElement(screen.getByRole('heading', { name: "Why Wy'east" }));
+    expect(split).toHaveClass('bg-background', 'text-foreground');
+    expect(split).toHaveTextContent(
+      "Wy'east Digital Studio creates custom websites with accessibility and performance in mind, and helps make information easier to find and understand through thoughtful search, answer, and AI-focused content.",
+    );
+    const story = screen.getByRole('region', { name: 'Who We Are' });
+    expect(story).toHaveClass('bg-background', 'text-foreground');
+    expect(story).not.toHaveClass('bg-linear-to-br');
+    expect(story.querySelector('svg[aria-hidden="true"]')).not.toBeInTheDocument();
+    expect(story).toContainElement(screen.getByRole('heading', { level: 3, name: 'Kelly Gibbens' }));
+    expect(story).toHaveTextContent('Founder, Designer, Developer');
+    expect(story).toHaveTextContent("Kelly Gibbens is the founder, designer, and developer of Wy'east Digital Studio. He brings more than 10 years of enterprise development experience to creating custom websites with accessibility and performance in mind.");
+    expect(story.querySelector('img')).not.toBeInTheDocument();
+  });
+
+  it('renders two editable split-text columns in order with nested headings [ABOUT-R5, ABOUT-R9]', () => {
+    const split: PageSection = {
+      _type: 'splitTextSection', _key: 'split', anchor: null, surface: 'background',
+      items: [
+        {
+          _type: 'splitTextItem', _key: 'first', heading: 'First',
+          body: [{ _type: 'block', _key: 'p', style: 'normal', markDefs: [], children: [{ _type: 'span', _key: 's', text: 'First text', marks: [] }] }],
+        },
+        {
+          _type: 'splitTextItem', _key: 'second', heading: 'Second',
+          body: [{ _type: 'block', _key: 'h', style: 'h3', markDefs: [], children: [{ _type: 'span', _key: 's', text: 'More detail', marks: [] }] }],
+        },
+      ],
+    };
+    const { container } = renderPage([split]);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent)).toEqual(['First', 'Second']);
+    expect(screen.getByRole('heading', { level: 3, name: 'More detail' })).toBeInTheDocument();
+    expect(container.querySelector('section')).toHaveAttribute('data-sanity', expect.stringContaining('path=sections:split;'));
+    expect(container.querySelector('section')).not.toHaveAttribute('aria-labelledby');
+  });
+
+  it('skips an incomplete split-text section in draft content [ABOUT-R9]', () => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    renderPage([{ _type: 'splitTextSection', _key: 'split', anchor: null, surface: null, items: [
+      { _type: 'splitTextItem', _key: 'one', heading: 'First', body: null },
+    ] }]);
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+    expect(log).toHaveBeenCalledOnce();
+  });
+
   it('maps a Home gradient hero title to site settings and skips misplaced heroes [PB-R7, PB-R9, PB-R25]', () => {
     const log = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const gradientHero: PageSection = { _type: 'gradientHeroSection', _key: 'gradient', anchor: null, surface: null, body: null };
@@ -205,6 +271,7 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
         case 'processStepsSection': return { ...section, steps: null };
         case 'faqSection': return { ...section, items: null };
         case 'richTextSection': return { ...section, body: null };
+        case 'splitTextSection': return { ...section, items: null };
         case 'testimonialsSection': return { ...section, items: null };
       }
     });
