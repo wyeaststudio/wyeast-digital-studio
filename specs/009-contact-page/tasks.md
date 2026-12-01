@@ -1,8 +1,10 @@
 # 009 — Contact page: Tasks
 
-**Status:** Approved — revised field inventory (2026-11-28) · **Plan:** [plan.md](./plan.md)
+**Status:** Approved — About Contact removal (2026-11-29) · **Plan:** [plan.md](./plan.md)
 
 The owner approved the spec, plan, and tasks on 2026-11-28. Work on one task at a time; check it off only after its applicable Definition of Done passes. Dataset writes require explicit owner authorization.
+
+The revised 008 tasks remove the About Contact section while preserving forms at the remaining CONTACT-R2 locations. The completed 009 task logs below describe the historical integration; deferred verification applies to the current approved locations.
 
 ## Phase A — Prerequisites and design
 

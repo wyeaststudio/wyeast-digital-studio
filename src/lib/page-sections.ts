@@ -40,6 +40,11 @@ export function isRenderableSection(section: PageSection | null | undefined): se
       return hasText(section.heading) && visibleFaqs(section.items).length > 0;
     case 'richTextSection':
       return Boolean(section.body?.length && stegaClean(toPlainText(section.body)).trim());
+    case 'splitTextSection':
+      return Boolean(section.items?.length === 2 && section.items.every((item) =>
+        item && item._key && hasText(item.heading) && item.body?.length &&
+        stegaClean(toPlainText(item.body)).trim(),
+      ));
     case 'testimonialsSection':
       return Boolean(section.items?.some((item) => item && hasText(item.quote) && hasText(item.name)));
     default:

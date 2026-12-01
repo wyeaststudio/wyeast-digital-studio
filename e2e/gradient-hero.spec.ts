@@ -71,8 +71,8 @@ for (const theme of ['light', 'dark'] as const) {
 
       const region = page.getByRole('region', { name: 'About' });
       await expect(region.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
-      await expect(region.getByRole('heading', { level: 2, name: 'Meet Kelly' })).toBeVisible();
-      await expect(region.getByText(/Wy'east Digital Studio is a solo boutique/)).toBeVisible();
+      await expect(region.getByRole('heading', { level: 2 })).toHaveCount(0);
+      await expect(region.getByText(/Wy'east offers custom design with a focus on fast, accessible, modern websites/)).toBeVisible();
       await expect(region).toHaveCSS('background-image', /linear-gradient/);
       const pattern = region.locator('svg[aria-hidden="true"]');
       await expect(pattern.locator('path')).toHaveCount(1);

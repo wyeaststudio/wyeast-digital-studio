@@ -3,6 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { defineConfig, resolveConfig, validateDocument, type Workspace } from 'sanity';
 import { createClient } from 'next-sanity';
 import { of } from 'rxjs';
+import { evaluate, parse } from 'groq-js';
+import { PAGE_QUERY } from '../queries';
 import { schemaTypes } from './index';
 
 let workspace: Workspace;
@@ -63,6 +65,15 @@ const contact = {
   intro: 'Supporting content.',
 };
 
+const split = {
+  _key: 'split',
+  _type: 'splitTextSection',
+  items: [
+    { _key: 'first', _type: 'splitTextItem', heading: 'First', body: prose.body },
+    { _key: 'second', _type: 'splitTextItem', heading: 'Second', body: prose.body },
+  ],
+};
+
 async function sectionErrors(type: string, sections: unknown[]) {
   const markers = await validateDocument({
     document: {
@@ -105,9 +116,25 @@ describe.each(['homePage', 'page'])('%s section field validation [PB-R9, PB-R11]
     expect(await sectionErrors(type, [{ ...contact, surface: 'invalid' }])).not.toEqual([]);
   });
 
+  it('validates exactly two complete split-text columns and the story layout [ABOUT-R9, ABOUT-R10]', async () => {
+    expect(await sectionErrors(type, [split, { ...prose, surface: 'primary', contentAlignment: 'left', showGradientPattern: true }])).toEqual([]);
+    expect(await sectionErrors(type, [{ ...split, items: split.items.slice(0, 1) }])).not.toEqual([]);
+    expect(await sectionErrors(type, [{ ...split, items: [split.items[0], { ...split.items[1], heading: '' }] }])).not.toEqual([]);
+    expect(await sectionErrors(type, [{ ...prose, contentAlignment: 'invalid' }])).not.toEqual([]);
+  });
+
   it('rejects repeated heroes through the compiled document schema', async () => {
     const errors = await sectionErrors(type, [hero, { ...hero, _key: 'second-hero' }]);
     expect(errors.map((error) => error.message)).toContain('A hero can only appear once, as the first section.');
+  });
+
+  it('projects split-text columns and rich-text alignment through the page query [ABOUT-R5, ABOUT-R9, ABOUT-R10]', async () => {
+    const dataset = [{ _id: 'test-page', _type: 'page', title: 'Test', slug: { current: 'test' }, sections: [
+      split, { ...prose, surface: 'primary', contentAlignment: 'left', showGradientPattern: true },
+    ] }];
+    const result = await (await evaluate(parse(PAGE_QUERY), { dataset, params: { slug: 'test' } })).get();
+    expect(result.sections[0].items).toMatchObject(split.items);
+    expect(result.sections[1]).toMatchObject({ surface: 'primary', contentAlignment: 'left', showGradientPattern: true });
   });
 
   it('accepts a gradient hero first and rejects mixed hero types [PB-R25]', async () => {

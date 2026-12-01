@@ -1,6 +1,6 @@
 # 009 — Contact page: Plan
 
-**Status:** Approved — revised field inventory (2026-11-28) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — About Contact removal (2026-11-29) · **Spec:** [spec.md](./spec.md)
 
 The owner approved this plan on 2026-11-28. The task list requires separate approval before implementation. The site remains in development; release-server setup and deployed integration checks belong to 011.
 
@@ -16,7 +16,7 @@ Use existing site tokens and patterns to build the Contact page and reusable for
 - Preview status: "Development preview — this form cannot send or store your inquiry."
 - The previously generated light/dark images are superseded and are not visual implementation references. Use the existing site's approved design tokens and section patterns; keep the Contact layout mobile-first, with an introductory heading and copy above the form on mobile and alongside it on wider screens. Do not infer fields or copy from the superseded images.
 
-Add a reusable contact section to the existing page builder for `/contact` and the identified Home, Services overview, and About contact sections. Use the same form in the service-detail contact section without converting the structured service document into a page-builder page. Keep unrelated CTA banners unchanged. The hero, header, and footer remain navigation links, with accurate non-booking wording and working destinations.
+Use the reusable contact section on `/contact` and the identified Home and Services overview contact sections. Use the same form in the service-detail contact section without converting the structured service document into a page-builder page. The revised 008 plan removes the About Contact section without adding a replacement. Keep unrelated CTA banners unchanged. The hero, header, and footer remain navigation links, with accurate non-booking wording and working destinations.
 
 The form is a development-only preview: validation runs in the browser, but there is no submission endpoint, delivery, persistence, tracking of entered values, or simulated success. The rendered page clearly explains that inquiries cannot be sent. Design the no-JavaScript and pre-hydration behavior so entered values cannot be sent by a native browser submission; test both explicitly. No scheduling embed is included.
 
@@ -33,7 +33,8 @@ The approved 005 Home spec, plan, and tasks still require a real booking section
 | Queries and types | Extend `SECTIONS_PROJECTION` in `src/sanity/queries.ts`, regenerate schema/TypeGen output, and use generated section types in the existing renderer and renderability guard. Preserve Visual Editing attributes. |
 | Form | Use a small client-side container for per-instance state and validation and a typed presentational form component; keep pages and content loading on the server. Provide unique field, hint, and error IDs per instance and announce validation errors. The exact inputs and rules follow the approved design decision, not assumptions. |
 | Contact page | Use the existing `page` route and metadata system; add a uniquely slugged fixture with the reusable contact section and owner-reviewed provisional copy. Preserve the existing site shell. |
-| Home, Services, About | Update the identified contact-oriented sections to the new block while preserving unrelated sections and general-purpose banners. Preserve a working Home anchor or update all dependent links consistently; avoid duplicate anchors. Replace booking claims with truthful preview language. |
+| Home and Services | Keep the identified contact-oriented sections on the reusable block while preserving unrelated sections and general-purpose banners. Preserve a working Home anchor or update all dependent links consistently; avoid duplicate anchors. Keep wording truthful about the preview. |
+| About | Remove its Contact section under the revised 008 plan; preserve shared navigation and Contact sections on other pages. |
 | Service details | Replace the existing contact CTA presentation with the same reusable form and service-specific heading, without duplicating form logic or changing unrelated structured service fields. Keep content ownership and existing preview behavior explicit in the implementation. |
 | Navigation | Update the seeded header CTA and any affected links/labels so they do not promise booking or a functional inquiry. Keep header/footer navigation as links. |
 

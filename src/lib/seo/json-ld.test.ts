@@ -254,7 +254,7 @@ describe('faqPage [SEO-R11, R13]', () => {
 
     it('collects FAQs from all visible FAQ blocks in their section order', () => {
       const other: BlockData<'richTextSection'> = {
-        _type: 'richTextSection', _key: 'text', anchor: null, surface: null, heading: null, body: null,
+        _type: 'richTextSection', _key: 'text', anchor: null, surface: null, heading: null, body: null, contentAlignment: null, showGradientPattern: null,
       };
       const result = faqPageForSections([
         { ...section, items: [faqs[1]] }, other,
