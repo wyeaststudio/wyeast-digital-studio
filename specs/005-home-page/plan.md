@@ -2,6 +2,14 @@
 
 **Status:** Approved — 009 reconciliation (2026-11-28) · **Spec:** [spec.md](./spec.md)
 
+## Subtle black Home hero overlay plan (approved 2026-12-01)
+
+**35% revision — Approved (2026-12-01):** Add a dedicated `home-hero-overlay` design token, black at 35% opacity in both themes, and use it only for the Home image hero. Leave the shared 30% `overlay` token unchanged. Update the existing renderer and actual-color browser assertions; retain the image, crop, typography, and non-Home behavior. Repeat applicable task verification and Definition of Done gates. No CMS write or dependency change is needed.
+
+Reuse the existing `overlay` design token, which is black at 30% opacity in both themes, for a Home-only overlay between the responsive picture and hero content. Preserve the existing white foreground, dark text outline, image optimization, layout, and crops. Keep the existing theme-colored gradient on other image heroes. No schema, dependency, or Sanity dataset changes are needed.
+
+Update the focused renderer and connected Home tests to assert the overlay's actual black color and 30% alpha, continued white text and outline contrast, responsive image loading, and unchanged non-Home behavior. Review screenshots at 375, 768, 1280, and 1920 px in both themes for readability and mountain clarity; verify public/draft rendering, control contrast, and applicable Definition of Done gates. Stop for owner direction if the proposed opacity does not provide suitable readability. Implementation requires an approved task.
+
 ## Unfiltered Home hero plan (approved 2026-12-01)
 
 Keep the Home-only presentational treatment selection in `PageSections`, but replace its temporary overlay with no overlay. Retain the existing overlay for all non-Home image heroes. Use the existing white `semantic-foreground` token for Home hero content and the dark `semantic-background` token for text outlines in each theme. Apply a 2 px text stroke painted behind the fill to the heading, body, and optional eyebrow, yielding an outside outline of at least 1 CSS pixel; the width is necessary for the approved contrast treatment. Do not apply a stroke to CTA buttons. Keep the existing layout, crop, Sanity content, image URL builder, responsive sources, preloads, LQIP, and loading priority.

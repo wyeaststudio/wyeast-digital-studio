@@ -25,14 +25,20 @@ test.describe('Home [FOUND-R18]', () => {
   for (const theme of ['light', 'dark'] as const) {
     test(`Home image hero preserves contrast and responsive loading in ${theme} [HOME-R3, HOME-R10]`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
-      for (const width of [375, 1280]) {
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      for (const width of [375, 768, 1280, 1920]) {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto('/');
         const image = page.locator('main picture img');
         await expect(image).toHaveAttribute('alt', 'Trillium Lake Mt Hood Oregon at Sunset');
         await expect(image).toHaveAttribute('loading', 'eager');
         await expect(image).toHaveAttribute('fetchpriority', 'high');
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+        await expect(async () => {
+          const currentSrc = await image.evaluate((img: HTMLImageElement) => img.currentSrc);
+          expect(currentSrc).not.toBe('');
+          const current = new URL(currentSrc);
+          expect(Number(current.searchParams.get('h')) / Number(current.searchParams.get('w'))).toBeCloseTo(width < 1024 ? 2 : 0.7, 2);
+        }).toPass({ timeout: 15_000 });
         const source = new URL(await image.evaluate((img: HTMLImageElement) => img.currentSrc));
         expect(source.hostname).toBe('cdn.sanity.io');
         expect(source.pathname).toContain('8f92158d079770ee8730a3a4e50d009aaa606f7a');
@@ -73,7 +79,17 @@ test.describe('Home [FOUND-R18]', () => {
           expect(text.paintOrder).toMatch(/^stroke(?:\s|$)/);
           expect(text.ratio).toBeGreaterThanOrEqual(7);
         }
-        await expect(page.locator('main picture + div')).toHaveCount(0);
+        const overlay = await page.locator('main picture + div').evaluate((element) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 1;
+          const context = canvas.getContext('2d');
+          if (!context) throw new Error('Canvas is unavailable');
+          context.fillStyle = getComputedStyle(element).backgroundColor;
+          context.fillRect(0, 0, 1, 1);
+          return [...context.getImageData(0, 0, 1, 1).data];
+        });
+        expect(overlay.slice(0, 3)).toEqual([0, 0, 0]);
+        expect(overlay[3] / 255).toBeCloseTo(0.35, 2);
       }
     });
   }

@@ -53,7 +53,10 @@ export function HeroSection({ section, headingId, homeTreatment = false, ...prop
           <source media="(width >= 64rem)" srcSet={desktop.srcSet} sizes="100vw" />
           <img {...mobile} alt={mobile.alt} />
         </picture>
-        {!homeTreatment && <div className="absolute inset-0 bg-linear-to-r from-background/95 via-background/95 to-background/90" />}
+        <div className={cn(
+          'absolute inset-0',
+          homeTreatment ? 'bg-home-hero-overlay' : 'bg-linear-to-r from-background/95 via-background/95 to-background/90',
+        )} />
       </div>
       <div className="flex max-w-195 flex-col items-center gap-4 text-center lg:items-start lg:text-left">
         {section.showLockup && <BrandLockup className="w-62 max-w-full lg:w-89" />}

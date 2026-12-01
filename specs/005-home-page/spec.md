@@ -2,6 +2,14 @@
 
 **Status:** Approved — 009 reconciliation (2026-11-28) | **Owner:** Wy'east Digital Studio
 
+## Subtle black Home hero overlay (approved 2026-12-01)
+
+**Owner revision (2026-12-01):** Set the Home-only black overlay to 35% opacity in both themes, superseding 30%. Preserve all other treatment and verification requirements below.
+
+The owner reports that the outlined text still needs better readability and requests a subtle black overlay that keeps Mount Hood clear. Add a neutral black overlay at 30% opacity to the Home image hero only, identical in both themes. Retain the existing white text and dark text outline, photograph, responsive crops, layout, and optimized image loading. Do not restore the former 85–95% theme-colored overlay or change other pages.
+
+This revision supersedes the earlier prohibition on a Home overlay. Verify readable text and controls, the existing contrast requirements, and clearly visible mountain detail at 375, 768, 1280, and 1920 px in both themes. Verify public and draft rendering and applicable Definition of Done gates. If 30% is insufficient, obtain owner direction before increasing opacity or changing typography. Final crop, treatment, and release sign-off remain in T6–T8. Implementation requires an approved plan and task revision.
+
 ## Home hero text-outline revision (approved 2026-12-01)
 
 To keep the photo unfiltered while protecting white text over bright parts of the image, add a dark outline around the Home image hero's heading, body, and optional eyebrow in both themes. Use an outline at least one CSS pixel wide outside the white letter fill, consistent with [W3C technique G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18). The foreground-to-outline contrast must reach at least 4.5:1, with 7:1 targeted for body text. The photograph remains free of any color overlay. Other image heroes remain unchanged.

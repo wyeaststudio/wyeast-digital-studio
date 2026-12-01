@@ -58,12 +58,14 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     const hero = fixtures.demo.sections?.[0];
     if (!hero || hero._type !== 'heroSection') throw new Error('Expected seeded image hero');
     const home = render(<PageSections sections={[hero]} title="Home" documentId="homePage" documentType="homePage" />);
-    expect(home.container.querySelector('picture + div')).not.toBeInTheDocument();
+    expect(home.container.querySelector('picture + div')).toHaveClass('bg-home-hero-overlay');
+    expect(home.container.querySelector('picture + div')).not.toHaveClass('bg-linear-to-r');
     expect(home.container.querySelector('section')).toHaveClass('text-semantic-foreground');
     expect(home.container.querySelector('h1')).toHaveClass('[-webkit-text-stroke:2px_var(--semantic-background)]', '[paint-order:stroke_fill]');
     home.unmount();
     const page = renderPage([hero]);
     expect(page.container.querySelector('picture + div')).toHaveClass('bg-linear-to-r', 'from-background/95', 'via-background/95', 'to-background/90');
+    expect(page.container.querySelector('picture + div')).not.toHaveClass('bg-home-hero-overlay');
     expect(page.container.querySelector('h1')).not.toHaveClass('[-webkit-text-stroke:2px_var(--semantic-background)]');
   });
 
