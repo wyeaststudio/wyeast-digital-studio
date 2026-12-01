@@ -33,11 +33,11 @@ export function ServiceDetail({ service }: { service: Service }) {
             <RichText value={service.introduction} variant="prose" headingLevel={3} className="text-base leading-7" />
             {service.scope?.length ? <div className="space-y-4">
               <h3 className="font-heading text-2xl">Scope and deliverables</h3>
-              <RichText value={service.scope} variant="prose" headingLevel={3} className="text-base leading-7" />
+              <RichText value={service.scope} variant="prose" headingLevel={4} className="text-base leading-7" />
             </div> : null}
             {service.process?.length ? <div className="space-y-4">
               <h3 className="font-heading text-2xl">Process</h3>
-              <RichText value={service.process} variant="prose" headingLevel={3} className="text-base leading-7" />
+              <RichText value={service.process} variant="prose" headingLevel={4} className="text-base leading-7" />
             </div> : null}
           </div>
         </div>

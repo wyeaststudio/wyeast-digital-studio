@@ -36,8 +36,9 @@ const components: PortableTextComponents = {
   unknownMark: ({ children }) => <>{children}</>,
 };
 
-function proseComponents(value: FaqAnswer | RichTextBody, headingLevel: 2 | 3): PortableTextComponents {
-  const headings = new Map<string, 'h2' | 'h3' | 'h4'>();
+function proseComponents(value: FaqAnswer | RichTextBody, headingLevel: 2 | 3 | 4): PortableTextComponents {
+  const headings = new Map<string, 'h2' | 'h3' | 'h4' | 'h5'>();
+  const headingTags: Record<number, 'h2' | 'h3' | 'h4' | 'h5'> = { 2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5' };
   let hasParent = false;
   for (const block of value) {
     if (block._type !== 'block') continue;
@@ -45,7 +46,7 @@ function proseComponents(value: FaqAnswer | RichTextBody, headingLevel: 2 | 3): 
     if (block.style !== 'h3' && block.style !== 'h4') continue;
     // Leading h4 siblings stay at the starting level until an h3 establishes their parent.
     const nested = block.style === 'h4' && hasParent;
-    headings.set(block._key, headingLevel === 2 ? (nested ? 'h3' : 'h2') : (nested ? 'h4' : 'h3'));
+    headings.set(block._key, headingTags[headingLevel + Number(nested)]);
   }
   const ProseBlock: PortableTextBlockComponent = ({ children, value: block }) => {
     const className = block.style === 'h4' ? 'pt-3 text-xl leading-7' : 'pt-4 text-2xl leading-8';
@@ -53,6 +54,7 @@ function proseComponents(value: FaqAnswer | RichTextBody, headingLevel: 2 | 3): 
       case 'h2': return <h2 className={className}>{children}</h2>;
       case 'h3': return <h3 className={className}>{children}</h3>;
       case 'h4': return <h4 className={className}>{children}</h4>;
+      case 'h5': return <h5 className={className}>{children}</h5>;
       default: return <p>{children}</p>;
     }
   };
@@ -64,7 +66,7 @@ export function RichText({ value, className, variant = 'faq', headingLevel = 3 }
   value: FaqAnswer | RichTextBody | null | undefined;
   className?: string;
   variant?: 'faq' | 'prose';
-  headingLevel?: 2 | 3;
+  headingLevel?: 2 | 3 | 4;
 }) {
   if (!value || value.length === 0) return null;
   return (
