@@ -6,7 +6,6 @@ const validValues: ContactFormValues = {
   email: 'taylor@example.com',
   company: '',
   website: '',
-  projectType: '',
   message: 'I would like to discuss a website project.',
 };
 

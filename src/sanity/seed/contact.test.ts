@@ -25,7 +25,7 @@ describe('Contact page fixture [CONTACT-R1, R5, R6]', () => {
       sections: [{
         _key: 'contact-form',
         _type: 'contactSection',
-        heading: "Let's talk about your website",
+        heading: 'Ready to get started? Tell us about your project.',
       }],
     });
   });

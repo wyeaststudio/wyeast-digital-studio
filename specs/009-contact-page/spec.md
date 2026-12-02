@@ -1,6 +1,17 @@
 # 009 — Contact page: Spec
 
-**Status:** Approved — About Contact removal (2026-11-29) · **Owner:** Wy'east Digital Studio · **Design:** Existing site design system; original generated 009 reference images superseded
+**Status:** Approved — Contact page and form revision (2026-12-02) · **Owner:** Wy'east Digital Studio · **Design:** Existing site design system; original generated 009 reference images superseded
+
+## Contact page and form revision (approved 2026-12-02)
+
+This revision supersedes conflicting field and Contact-page layout guidance below; the remaining requirements, including the development-only preview and existing validation rules, continue to apply.
+
+- The Contact page has one section, with a heading encouraging visitors to fill out the form to get started.
+- The shared form uses one field per row, stacked vertically, everywhere it appears.
+- The fields are Name (required), Email (required), Company (optional), Website (optional), and Message (required). Remove Project type from every instance.
+- Retain the existing validation rules for the remaining fields and the truthful preview status. No actual submission or storage is enabled.
+
+Acceptance criteria: `/contact` renders exactly one visible section with the heading and shared form, including exactly one `h1`; every form instance displays the five fields in the stated order, each on its own row at mobile and desktop widths; required and optional status and validation remain correct; Project type is absent.
 
 ## Home CTA revision (approved 2026-12-01)
 

@@ -40,7 +40,7 @@ export function ContactForm({
         Development preview — this form cannot send or store your inquiry.
       </p>
 
-      <h3 id={`${instanceId}-title`} className="sr-only">Contact form</h3>
+      <p id={`${instanceId}-title`} className="sr-only">Contact form</p>
       <form
         aria-labelledby={`${instanceId}-title`}
         noValidate
@@ -57,7 +57,7 @@ export function ContactForm({
             </ul>
           </div>
         )}
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5">
           <div>
             <FieldLabel htmlFor={fieldIds.name} required>Name</FieldLabel>
             <FieldDescription id={`${fieldIds.name}-hint`}>Enter your name.</FieldDescription>
@@ -120,21 +120,7 @@ export function ContactForm({
             <FieldError id={`${fieldIds.website}-error`} message={errors.website} />
           </div>
 
-          <div className="sm:col-span-2">
-            <FieldLabel htmlFor={fieldIds.projectType}>Project type</FieldLabel>
-            <FieldDescription id={`${fieldIds.projectType}-hint`}>What kind of website project do you have in mind?</FieldDescription>
-            <input
-              id={fieldIds.projectType}
-              type="text"
-              aria-invalid={Boolean(errors.projectType)}
-              aria-describedby={describedBy('projectType')}
-              className={controlClass}
-              onChange={() => onFieldChange('projectType')}
-            />
-            <FieldError id={`${fieldIds.projectType}-error`} message={errors.projectType} />
-          </div>
-
-          <div className="sm:col-span-2">
+          <div>
             <FieldLabel htmlFor={fieldIds.message} required>Message</FieldLabel>
             <FieldDescription id={`${fieldIds.message}-hint`}>Tell us a little about the project.</FieldDescription>
             <textarea

@@ -25,6 +25,7 @@ type PageSectionsProps = {
 export function PageSections({ sections, title, documentId, documentType }: PageSectionsProps) {
   const first = sections?.[0];
   const hasHero = (first?._type === 'heroSection' || first?._type === 'gradientHeroSection') && isRenderableSection(first);
+  const hasContactHeading = documentType === 'page' && first?._type === 'contactSection' && isRenderableSection(first);
   const dataAttribute = createDataAttribute({ id: documentId, type: documentType, projectId, dataset, baseUrl: '/studio' });
   const titleDataAttribute = documentType === 'page'
     ? dataAttribute('title')
@@ -32,7 +33,7 @@ export function PageSections({ sections, title, documentId, documentType }: Page
 
   return (
     <>
-      {!hasHero && <PageHeader title={title} />}
+      {!hasHero && !hasContactHeading && <PageHeader title={title} />}
       {sections?.map((section, index) => {
         if (!isRenderableSection(section) ||
           ((section._type === 'heroSection' || section._type === 'gradientHeroSection') && index !== 0)) {
@@ -52,7 +53,7 @@ export function PageSections({ sections, title, documentId, documentType }: Page
           case 'trustBarSection': return <TrustBarSection key={section._key} section={section} {...props} />;
           case 'featureGridSection': return <FeatureGridSection key={section._key} section={section} {...props} />;
           case 'ctaBannerSection': return <CtaBannerSection key={section._key} section={section} {...props} />;
-          case 'contactSection': return <ContactSection key={section._key} section={section} {...props} />;
+          case 'contactSection': return <ContactSection key={section._key} section={section} isPageHeading={hasContactHeading && index === 0} {...props} />;
           case 'processStepsSection': return <ProcessStepsSection key={section._key} section={section} {...props} />;
           case 'richTextSection': return <RichTextSection key={section._key} section={section} {...props} />;
           case 'splitTextSection': return <SplitTextSection key={section._key} section={section} {...props} />;
