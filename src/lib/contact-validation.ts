@@ -3,7 +3,6 @@ export type ContactFormValues = {
   email: string;
   company: string;
   website: string;
-  projectType: string;
   message: string;
 };
 

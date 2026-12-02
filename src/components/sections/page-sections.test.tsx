@@ -99,8 +99,9 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     const section = container.querySelector('section');
 
     expect(section).toHaveAttribute('data-sanity', expect.stringContaining('path=sections:contact-form;'));
-    expect(screen.getByRole('heading', { level: 1, name: 'Demo page' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Let\'s talk about your website' })).toBeInTheDocument();
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(container.querySelector('header')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ready to get started? Tell us about your project.' })).toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'Contact form' })).toBeInTheDocument();
     expect(screen.getByText('Development preview — this form cannot send or store your inquiry.')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -113,13 +114,24 @@ describe('PageSections [PB-R7, PB-R8, PB-R9, PB-R18, PB-R22, PB-R23]', () => {
     const intro = withStega('Contact introduction');
     const { container } = renderPage([{ ...contact, heading, intro, surface: 'primary' }]);
     const section = container.querySelector('section');
-    const headingElement = section?.querySelector('h2');
+    const headingElement = section?.querySelector('h1');
     const introElement = headingElement?.nextElementSibling;
 
     expect(headingElement?.textContent).toBe(heading);
     expect(introElement?.textContent).toBe(intro);
     expect(section).toHaveClass('bg-primary', 'text-primary-foreground');
     expect(introElement).not.toHaveClass('text-muted-foreground');
+  });
+
+  it('uses the fallback page heading for an incomplete first contact section and h2 for a later one [CONTACT-R1, R6]', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const contact = fixtures.contact.sections?.find((section) => section._type === 'contactSection');
+    if (!contact) throw new Error('Expected seeded Contact section');
+    renderPage([{ ...contact, _key: 'incomplete', heading: null }, contact]);
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: 'Demo page' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: contact.heading! })).toBeInTheDocument();
   });
 
   it('skips unknown, incomplete and misplaced blocks, while supplying one fallback h1', () => {

@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { ContactForm } from './contact-form';
 import { validateContactForm, type ContactField, type ContactFormValues } from '@/lib/contact-validation';
 
-const fields: ContactField[] = ['name', 'email', 'company', 'website', 'projectType', 'message'];
+const fields: ContactField[] = ['name', 'email', 'company', 'website', 'message'];
 
 export function ContactFormContainer() {
   const instanceId = useId();
@@ -13,7 +13,6 @@ export function ContactFormContainer() {
     email: `${instanceId}-email`,
     company: `${instanceId}-company`,
     website: `${instanceId}-website`,
-    projectType: `${instanceId}-projectType`,
     message: `${instanceId}-message`,
   };
   const [errors, setErrors] = useState<ReturnType<typeof validateContactForm>>({});
@@ -30,7 +29,6 @@ export function ContactFormContainer() {
       email: readValue('email'),
       company: readValue('company'),
       website: readValue('website'),
-      projectType: readValue('projectType'),
       message: readValue('message'),
     };
     const nextErrors = validateContactForm(values);

@@ -1,6 +1,16 @@
 # 009 — Contact page: Plan
 
-**Status:** Approved — About Contact removal (2026-11-29) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — Contact page and form revision (2026-12-02) · **Spec:** [spec.md](./spec.md)
+
+## Contact page and form revision (approved 2026-12-02)
+
+This plan revision supersedes conflicting field and layout decisions below.
+
+- Remove Project type from the shared form, its container, and its validation value type. Stack the remaining five fields in one column at every viewport, preserving their labels, hints, validation, independent instance state, and development-only behavior.
+- When a renderable contact section is the first section of a page, use its editor-managed heading as the page `h1` and omit the separate page header. Keep subsequent contact section headings as `h2`, preserve Visual Editing, and retain the existing fallback header for pages without a renderable first contact section.
+- Keep the Contact fixture's single contact section and use a heading that encourages visitors to fill out the form to get started. The section remains editable; do not overwrite existing Sanity content without separate authorization. A local fixture change alone does not update the connected dataset.
+- Add focused requirement-tagged tests for field order and absence of Project type, responsive single-column layout, the first-section heading and fallback behavior, and the Contact fixture. Continue protecting against transmission and preserving existing validation.
+- Use existing dependencies and design tokens. Run the applicable checks; the existing 009 validation exception applies to T3–T5 only and does not by itself defer checks for new tasks. Previously deferred checks remain release gates.
 
 ## Home CTA revision (approved 2026-12-01)
 

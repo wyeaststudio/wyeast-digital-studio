@@ -5,6 +5,20 @@ import { describe, expect, it } from 'vitest';
 import { ContactFormContainer } from './contact-form-container';
 
 describe('Contact form [CONTACT-R2, R3, R4]', () => {
+  it('renders only the approved fields in order [CONTACT-R4]', () => {
+    render(<ContactFormContainer />);
+    const form = screen.getByRole('form', { name: 'Contact form' });
+    expect(within(form).getAllByRole('textbox').map((field) => field.id.split('-').at(-1))).toEqual([
+      'name', 'email', 'company', 'website', 'message',
+    ]);
+    expect(within(form).queryByLabelText(/project type/i)).not.toBeInTheDocument();
+    expect(within(form).getByLabelText('Name (required)')).toBeRequired();
+    expect(within(form).getByLabelText('Email (required)')).toBeRequired();
+    expect(within(form).getByLabelText('Company (optional)')).not.toBeRequired();
+    expect(within(form).getByLabelText('Website (optional)')).not.toBeRequired();
+    expect(within(form).getByLabelText('Message (required)')).toBeRequired();
+  });
+
   it('announces field errors and focuses the first invalid field without success messaging', async () => {
     const user = userEvent.setup();
     render(<ContactFormContainer />);

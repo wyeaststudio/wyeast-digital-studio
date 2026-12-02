@@ -65,7 +65,7 @@ describe('builder routes [PB-R2, R3, R4, R5, R6, R18]', () => {
     const metadata = await pageMetadata(props('contact'));
 
     expect(html.match(/<h1\b/g)).toHaveLength(1);
-    expect(html).toMatch(/<h1\b[^>]*>Contact<\/h1>/);
+    expect(html).toMatch(/<h1\b[^>]*>Ready to get started\? Tell us about your project\.<\/h1>/);
     expect(html).toContain('Contact form');
     expect(html).toContain('Development preview — this form cannot send or store your inquiry.');
     expect(html).not.toContain('Budget range');

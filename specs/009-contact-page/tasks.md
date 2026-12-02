@@ -1,6 +1,20 @@
 # 009 — Contact page: Tasks
 
-**Status:** Approved — About Contact removal (2026-11-29) · **Plan:** [plan.md](./plan.md)
+**Status:** Approved — heading scroll behavior (2026-12-02) · **Plan:** [plan.md](./plan.md)
+
+## Heading scroll behavior (approved 2026-12-02)
+
+- [x] **T10 — Remove the pinned contact heading** · _Covers:_ CONTACT-R1, CONTACT-R7 · _Prerequisites:_ owner approval of this task · _Verify:_ remove the sticky positioning from the shared contact section heading and introduction so they scroll naturally at all viewport widths. Preserve the existing responsive layout, heading hierarchy, and content. Add a focused browser check and complete applicable Constitution §9 checks.
+  - **Task log (2026-12-02):** Lint, typecheck, 445 Vitest tests, build, and the Chromium scroll test pass. All nine affected routes pass axe in both themes; mobile and desktop Lighthouse pass on the four affected templates.
+
+## Contact page and form tasks (approved 2026-12-02)
+
+Preserve the completed historical task records below; do not make dataset writes without separate authorization.
+
+- [x] **T8 — Revise the shared form** · _Covers:_ CONTACT-R2–R4, CONTACT-R7 · _Prerequisites:_ approval of this task revision · _Verify:_ remove Project type everywhere and present the five approved fields, in order, one per row at mobile and desktop widths. Preserve validation, accessible feedback, independent instances, and the inability to send or store data. Add requirement-tagged focused tests and complete the applicable Constitution §9 checks.
+  - **Task log (2026-12-02):** Lint, typecheck, all 444 Vitest tests, and build pass. Chromium verifies field layout at 375 and 1280 px and axe in both themes on all nine affected routes. Mobile and desktop Lighthouse pass all four category and LCP/CLS budgets on Home, Contact, Services overview, and a service detail template (three runs per route). No dataset writes were made.
+- [x] **T9 — Make Contact a single section** · _Covers:_ CONTACT-R1, CONTACT-R6, CONTACT-R7 · _Prerequisites:_ T8 · _Verify:_ render a first contact section as the sole visible Contact section, with its editor-managed heading as the only `h1`; keep fallback headers and later section heading levels correct. Update the local Contact fixture with an inviting heading, preserving other content. Add requirement-tagged tests for heading hierarchy, preview attributes, fixture, and fallback; complete the applicable Constitution §9 checks. Changes to existing connected content require separate owner authorization.
+  - **Task log (2026-12-02):** Lint, typecheck, all 445 Vitest tests, and build pass. Chromium verifies the connected Contact page structure, form layout across all nine affected routes, and axe in both themes. Mobile and desktop Lighthouse pass all four category and LCP/CLS budgets on Home, Contact, Services overview, and a service detail template (three runs per route). The new heading is in the local fixture only; no dataset writes were made.
 
 ## Home CTA task revision (approved 2026-12-01)
 
