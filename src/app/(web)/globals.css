@@ -106,7 +106,7 @@
   --sidebar-border: oklch(0.922 0 0); /* #E5E5E5 */
   --sidebar-ring: oklch(0.556 0 0); /* #737373 */
   --overlay: oklch(0 0 0 / 30%); /* #000000 */
-  --home-hero-overlay: oklch(0 0 0 / 35%);
+  --home-hero-overlay: oklch(0 0 0 / 50%);
   --semantic-background: oklch(0.4574 0.0021 67.7722); /* #585756 */
   --semantic-border: oklch(0.627 0.002 67.788); /* #898887 */
   --semantic-foreground: oklch(1 0 0); /* #FFFFFF */
@@ -156,7 +156,7 @@
   --sidebar-border: oklch(0.371 0 0); /* #404040 */
   --sidebar-ring: oklch(0.556 0 0); /* #737373 */
   --overlay: oklch(0 0 0 / 30%); /* #000000 */
-  --home-hero-overlay: oklch(0 0 0 / 35%);
+  --home-hero-overlay: oklch(0 0 0 / 45%);
   --semantic-background: oklch(0.269 0.002 67.725); /* #272625 */
   --semantic-border: oklch(0.437 0.003 17.257); /* #535151 */
   --semantic-foreground: oklch(1 0 0); /* #FFFFFF */
@@ -173,7 +173,9 @@
   html {
     @apply font-sans;
     /* Keeps focused elements and anchor targets clear of the sticky header (SHELL-R9). */
-    scroll-padding-top: calc(var(--spacing-navbar) + var(--header-offset) + 1rem);
+    scroll-padding-top: calc(
+      var(--spacing-navbar) + var(--header-offset) + 1rem
+    );
   }
   @media (width >= 64rem) {
     :root {
