@@ -69,7 +69,9 @@ test.describe('Theming [FOUND-R6, FOUND-R7]', () => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
     const dark = await themeOption(page, 'Dark theme');
+    await expect(dark).toBeEnabled();
     await dark.focus();
+    await expect(dark).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('html')).toHaveClass(/\bdark\b/);
     const box = await dark.boundingBox();
