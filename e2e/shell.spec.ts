@@ -54,8 +54,11 @@ test.describe('Desktop header [SHELL-R4..R7]', () => {
 
   test('the Services submenu opens with the keyboard and closes with Escape', async ({ page }) => {
     await page.goto('/');
+    // The disabled theme switch becomes enabled when the header has hydrated.
+    await expect(page.getByRole('banner').getByRole('button', { name: 'Dark theme' }).filter({ visible: true })).toBeEnabled();
     const services = page.getByRole('button', { name: 'Services' });
     await services.focus();
+    await expect(services).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(services).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('link', { name: 'Services overview' })).toBeVisible();
