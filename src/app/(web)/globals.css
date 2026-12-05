@@ -156,7 +156,7 @@
   --sidebar-border: oklch(0.371 0 0); /* #404040 */
   --sidebar-ring: oklch(0.556 0 0); /* #737373 */
   --overlay: oklch(0 0 0 / 30%); /* #000000 */
-  --home-hero-overlay: oklch(0 0 0 / 45%);
+  --home-hero-overlay: oklch(0 0 0 / 50%);
   --semantic-background: oklch(0.269 0.002 67.725); /* #272625 */
   --semantic-border: oklch(0.437 0.003 17.257); /* #535151 */
   --semantic-foreground: oklch(1 0 0); /* #FFFFFF */
