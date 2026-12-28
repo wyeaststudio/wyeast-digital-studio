@@ -10,6 +10,8 @@ Features are built in this order. Each one goes through the spec → plan → ta
 
 **Updated 009–010 direction (owner, 2026-11-28):** Build the Contact page and a reusable form design in all contact sections; do not include a Google booking embed. The form is design and client-side validation only for now, without live delivery. Determine its fields during development. Remove 010 from the current roadmap; it may be reconsidered in a future roadmap. Existing feature specifications that require a booking integration or 010 must be reconciled through their approval gates before 009 implementation.
 
+**009 live inquiry amendment (owner, 2026-12-28):** The owner approved the live inquiry spec, plan, tasks, and exact privacy wording using Resend and Upstash Redis, with `contact@wyeast.studio` as both sender and fixed recipient. The owner selected one-month inquiry retention and a privacy/deletion contact recorded in 009, and directed work to start with T11. Sender and service verification remain enablement gates. This does not authorize service provisioning, dataset writes, DNS changes, release setup, or real test email.
+
 | # | Feature | Depends on | Status |
 | --- | --- | --- | --- |
 | 001 | **Foundation**: testing toolchain (Vitest, Playwright, axe, Lighthouse CI), fonts, theme toggle, TypeGen, Sanity Visual Editing and draft mode, the `.dark` class wired through `next-themes` | — | In progress |
@@ -20,5 +22,5 @@ Features are built in this order. Each one goes through the spec → plan → ta
 | 006 | **Services**: overview and service detail pages | 004 | Provisional Phase D content implemented and seeded; latest non-UX checks pass. Final copy approval and UX testing remain deferred to 011 |
 | 007 | **Process section on Services overview** | 004, 006 | Implementation complete; final UX review deferred to 011 |
 | 008 | **About page** | 004 | Development content published to the `production` dataset and locally validated; Phase C complete. Final copy and UX review remain in 011; deployed publish refresh is a separate release-environment check |
-| 009 | **Contact**: Contact page and reusable, development-only contact form in contact sections | 002, 003, 004 | T3–T5 complete; authorized T6 content applied, with remaining verification and UX review deferred to 011 |
+| 009 | **Contact**: Contact page and reusable contact form; approved live inquiry amendment | 002, 003, 004 | Preview and T11 guarded endpoint implemented; T12 form integration and T13 service verification remain open. Remaining T6 verification and UX review deferred to 011 |
 | 011 | **Release readiness**: design revisions, final copy and imagery, optimization, Lighthouse and axe audits, deferred UX reviews, CSP review, analytics and consent; after the owner is ready for release, Vercel production setup and deployed integration checks | all | Not started |

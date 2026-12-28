@@ -30,11 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files 
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# env files
+.env
+.env.*
 
 # Explicitly ensure the example file gets tracked in the template repo
 !.env.example
