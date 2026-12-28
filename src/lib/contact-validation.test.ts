@@ -50,4 +50,27 @@ describe('validateContactForm [CONTACT-R3, R4]', () => {
       message: 'M'.repeat(2000),
     })).toEqual({});
   });
+
+  it('enforces email and website limits at their exact boundaries [CONTACT-R10]', () => {
+    const email = `${'a'.repeat(242)}@example.com`;
+    const prefix = 'https://example.com/';
+    const website = `${prefix}${'a'.repeat(2048 - prefix.length)}`;
+    expect(validateContactForm({ ...validValues, email, website })).toEqual({});
+    expect(validateContactForm({ ...validValues, email: `a${email}`, website: `${website}a` })).toEqual({
+      email: 'Email must be no more than 254 characters.',
+      website: 'Website must be no more than 2,048 characters.',
+    });
+  });
+
+  it.each(['\r', '\n', '\0', '\u007f', '\u0085'])('rejects email header control %j even if trimming would remove it [CONTACT-R10]', (control) => {
+    expect(validateContactForm({ ...validValues, email: `${control}taylor@example.com` })).toEqual({
+      email: 'Enter a valid email address.',
+    });
+  });
+
+  it.each(['Taylor <taylor@example.com>', 'taylor@example.com,other@example.com', 'taylor@example.com;other', 'taylor@<example.com>'])(
+    'rejects display names, mailbox lists and header syntax in %j [CONTACT-R10]', (email) => {
+      expect(validateContactForm({ ...validValues, email })).toEqual({ email: 'Enter a valid email address.' });
+    },
+  );
 });

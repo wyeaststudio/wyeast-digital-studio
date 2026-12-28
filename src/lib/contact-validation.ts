@@ -9,7 +9,14 @@ export type ContactFormValues = {
 export type ContactField = keyof ContactFormValues;
 export type ContactFieldErrors = Partial<Record<ContactField, string>>;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
+
+function hasHeaderControls(value: string): boolean {
+  return Array.from(value).some((character) => {
+    const code = character.charCodeAt(0);
+    return code < 32 || (code >= 127 && code <= 159);
+  });
+}
 
 function isAbsoluteWebsiteUrl(value: string): boolean {
   try {
@@ -32,11 +39,13 @@ export function validateContactForm(values: ContactFormValues): ContactFieldErro
   else if (name.length < 2 || name.length > 80) errors.name = 'Name must be between 2 and 80 characters.';
 
   if (!email) errors.email = 'Enter your email address.';
-  else if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email address.';
+  else if (email.length > 254) errors.email = 'Email must be no more than 254 characters.';
+  else if (hasHeaderControls(values.email) || !EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email address.';
 
   if (company && company.length > 120) errors.company = 'Company must be no more than 120 characters.';
 
-  if (website && !isAbsoluteWebsiteUrl(website)) errors.website = 'Enter a full website URL, including https://.';
+  if (website.length > 2048) errors.website = 'Website must be no more than 2,048 characters.';
+  else if (website && !isAbsoluteWebsiteUrl(website)) errors.website = 'Enter a full website URL, including https://.';
 
   if (!message) errors.message = 'Enter a message.';
   else if (message.length < 20 || message.length > 2000) {

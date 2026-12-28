@@ -1,6 +1,81 @@
 # 009 — Contact page: Plan
 
-**Status:** Approved — Contact page and form revision (2026-12-02) · **Spec:** [spec.md](./spec.md)
+**Status:** Approved — live inquiry amendment (2026-12-28) · **Spec:** [spec.md](./spec.md)
+
+## Live inquiry implementation (approved 2026-12-28)
+
+This amendment implements approved CONTACT-R9–R16 and supersedes preview-only technical restrictions below only after plan and task approval. It does not authorize service provisioning, real email, DNS changes, dataset writes, or release setup. Keep the existing preview as the default until live collection is explicitly enabled.
+
+### Architecture and dependencies
+
+- Add a Node.js `POST /api/contact` Route Handler using standard Web Request/Response APIs. A route is preferable to a Server Action here because it permits explicit streamed body-size enforcement and a small, testable JSON contract. The endpoint remains public; origin checks are not authentication.
+- Keep the presentational form free of business logic. Move the current client container into a narrow client module, and use the existing container entry point as a server wrapper that passes only public availability and approved disclosure text. Reuse it in both page-builder and service-detail sections without changing Sanity schemas or content.
+- Reuse and extend `src/lib/contact-validation.ts` for field rules, including the approved Email and Website length limits. Add a server-only contact module for configuration, bounded request parsing, trusted-address extraction, Redis limits, and email delivery. Split only if its size warrants it; do not introduce a generic service framework.
+- Use native `fetch` for the Resend and Upstash REST APIs, with explicit timeouts, disabled caching, rejected redirects, bounded response reads, runtime response guards, and no automatic retries. These are small fixed JSON integrations; no email rendering, Redis connection pool, or additional validation framework is needed.
+- **Proposed new runtime dependency:** `server-only`, to enforce that provider credentials and integration code cannot be imported into client bundles. Declare it directly rather than relying on a transitive package. No Resend, Redis, rate-limit, CAPTCHA, or analytics SDK is proposed.
+- Add `Cache-Control: no-store` to API responses. Preserve existing CSP and headers; neither integration runs in the browser, so no additional browser origins are required.
+
+### Request flow and error contract
+
+1. Require explicitly enabled delivery and complete valid server configuration. Otherwise return `503` without invoking either provider.
+2. Match Origin exactly against an explicit server-configured allowlist. Reject absent, null, malformed, credential-bearing, or untrusted origins with `403`; never derive the allowlist from Host, forwarded host, or incoming Origin.
+3. Determine a trusted client network address, normalize its representation, and derive an HMAC-SHA-256 digest using Node's established crypto implementation and a dedicated server secret.
+4. Before reading the request body or contacting Resend, atomically account for both client and global attempts in Redis. Invalid content types, malformed or oversized bodies, invalid fields, and honeypots consume the attempt budget. Requests already rejected for unavailable configuration, untrusted origin, or untrusted address never reach delivery.
+5. Accept only `application/json`, allowing its standard charset parameter. Read at most 16 KiB from the request stream, cancel on overflow, impose a read timeout, and reject invalid UTF-8/JSON or a non-object body. Reject unsupported content encodings. Content-Length may reject an obviously oversized request early but is not the enforcement mechanism.
+6. Require the exact five string fields plus documented `honeypot`, `submissionId` (UUID), and `submittedAt` (integer timestamp) metadata. Reject unknown properties and malformed metadata. A filled honeypot returns a generic rejection, never success.
+7. Normalize approved field whitespace consistently, validate all fields, and prohibit control characters in the email header value. Preserve message line breaks as plain text. Return `400` for invalid input, `413` for size excess, `415` for unsupported content type/encoding, `429` for exhausted limits, and `503` for unavailable dependencies. Next.js supplies `405` for unsupported methods. Include safe, typed field errors where appropriate and Retry-After for rate limits.
+8. Send a fixed plain-text email from and to `contact@wyeast.studio`, with a fixed subject such as "Website inquiry" and only the validated visitor email in `reply_to`. No HTML, arbitrary headers, cc/bcc, attachments, autoresponders, or URL fetches.
+9. Return `200` with an accepted status only for a valid successful Resend response containing a message identifier. Rejection, ambiguous timeout, malformed responses, and network failures are not success. Log only predefined non-sensitive categories, never exception objects, request bodies, tokens, addresses, or raw provider responses.
+
+### Shared rate limiting and trusted hosting
+
+- Use the Upstash REST command interface with a single bounded Redis Lua script following the standard atomic counter-and-expiry pattern. Increment client and global counters together and return counts plus reset times; do not use non-atomic GET/SET logic or a non-atomic pipeline.
+- Use **UTC-aligned fixed windows**: five attempts per client per 15-minute window and 50 attempts per global hourly window. Limits reset at window boundaries, so adjacent windows can permit a boundary burst; these are not claimed to be rolling-window caps. Test the exact approved caps, concurrent access, and boundary behavior.
+- Counter keys contain a feature/environment namespace, window identifier, and, for client keys, only the keyed address digest. Set absolute expiry at each window end. Store counters only, with rate-limit analytics disabled and no inquiry fields or raw addresses.
+- Use one shared Redis database/primary for this feature, not independent per-instance or eventually consistent per-region quotas. Any Redis HTTP error, command error, malformed result, or timeout returns unavailable; no memory cache, timeout allowance, or fallback success.
+- On the intended Vercel deployment, accept only the platform-overwritten `x-vercel-forwarded-for` address while the server environment identifies Vercel. Require one valid IP, not a caller-controlled address list; ignore other address headers. Confirm the documented overwrite behavior in the actual deployment before enabling collection.
+- For local development, ignore all forwarded-address headers and use a single constant local client identity only when explicitly running in development on an allowed loopback origin. Production-like local browser validation uses mocked provider traffic and a separately controlled test harness, not a production bypass flag. Unsupported hosting returns unavailable until an approved trusted-address adapter exists.
+- Origin checks, honeypots, and network-address quotas reduce abuse but cannot eliminate distributed spam or denial of service. The global cap limits email volume and can temporarily prevent legitimate inquiries; expose a truthful email alternative, not a claim that the service is abuse-proof.
+
+### Retry safety and form behavior
+
+- Create a random per-instance submission UUID and timestamp only when attempting a valid send. Keep both in component memory for retries of unchanged normalized values; editing values starts a new intentional submission. Do not persist inquiry contents in storage or URLs.
+- Derive the provider idempotency key on the server from the UUID, timestamp, and canonical normalized email payload using HMAC. The key contains no field values. Identical retries use the same Resend key; changed contents cannot reuse the same provider key.
+- Resend retains idempotency keys for 24 hours. Restrict retries to 23 hours from the validated submission timestamp, reject timestamps more than five minutes in the future, and require a fresh deliberate submission after expiry with a warning that the earlier message may have been accepted. Do not claim exactly-once delivery beyond the provider window.
+- Use a synchronous in-flight guard as well as a disabled pending button. Abort excessively long browser requests without implying server cancellation; retain values and the same retry identity after an ambiguous failure. Do not automatically retry sends.
+- Keep the five approved fields, single-column layout, unique IDs, inline errors, and focus management. The honeypot has no label exposed to assistive technology, is excluded from tab order, and does not add another visible field.
+- Maintain the current safe native behavior: fields do not have successful native form names, and the send button is non-submitting until hydration. Handle hydrated click and submit through the container; never allow a native GET with inquiry values.
+- Provide accessible pending and result announcements. Success copy: "Your inquiry was accepted by our email provider. This does not confirm inbox delivery." Keep values on failure and provide an explicit route to an intentional new inquiry after acceptance.
+- Include a no-JavaScript explanation and a `mailto:contact@wyeast.studio` alternative without prefilled personal data. When delivery is disabled or misconfigured, retain truthful preview/unavailable behavior and do not claim the send service is operational.
+
+### Privacy, secrets, and enablement
+
+- Publish an inline privacy notice shared by every form instance before collection. It must identify inquiry-response processing, the five fields, Resend email processing, Upstash's short-lived pseudonymous abuse-prevention counters, and mailbox retention. No application inquiry database or marketing subscription is introduced.
+- **Owner decisions (2026-12-28):** retain inquiry messages for one month and direct privacy/deletion requests to `kelly.gibbens@wyeast.studio`. These are the owner's operational commitments, not application-enforced mailbox deletion. The application stores no inquiry database. A separate privacy route is not required by this plan; the full approved notice must be readable at every form.
+- **Exact notice approved with tasks (2026-12-28):** "We use your name, email, optional company and website, and message to respond to your inquiry. Resend processes the email sent to our studio. Upstash processes short-lived, pseudonymous rate-limit records to help prevent abuse; we do not store your inquiry in an application database. We keep inquiry messages in our mailbox for one month. Provider records are subject to their own retention policies. For privacy questions or deletion requests, email kelly.gibbens@wyeast.studio." Link provider names to their privacy policies and make the privacy email a mailto link without prefilled personal data.
+- Add documented empty placeholders for `RESEND_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `CONTACT_FORM_SECRET`, `CONTACT_ALLOWED_ORIGINS`, and `CONTACT_FORM_ENABLED`. Fixed sender/recipient are server constants, not client-controlled configuration. Separate local/test and deployed rate-limit namespaces.
+- The enable switch defaults off and must be explicitly true; configuration parsing must reject partial or malformed settings. Render only a public availability boolean, never secrets. Reading configuration must not throw during unrelated builds or log values.
+- Broaden `.gitignore` to cover `.env` and `.env.*` while preserving example-file tracking; document local `.env.local` and deployment secret configuration. Inspect tracked secret-file names without printing values. Do not open existing local secret files as part of this work.
+- Document least-privilege Resend sending access, secure secret generation/rotation, Upstash credential handling, provider quotas/cost monitoring, DNS sender verification without replacing existing mailbox MX records, and explicit enable/disable steps. Actual account, DNS, and deployment changes remain separately authorized.
+
+### Files and verification
+
+Expected changes: the shared form and container, one new client-container module, shared validation and tests, a server-only contact module and focused tests, `src/app/api/contact/route.ts` and handler tests, existing Contact browser tests, `.gitignore`, `env.example`, setup instructions in the root README, and directly related specs. Preserve unrelated components, content, and historical task logs.
+
+- Use Vitest with mocked outbound fetches to exercise Resend/Redis success, failures, timeouts, malformed results, size limits, method/content/origin checks, spoofed headers, HMAC key stability without exposing values, and retry identity. For Redis atomicity, use the real script against a disposable local Redis instance if available or an explicitly authorized isolated test database; mocks alone do not prove concurrency correctness.
+- Extend existing component tests for enabled/disabled forms, pending duplicate prevention, exact request shape, accessible field errors/statuses, preserved values on failure, independent instances, honeypot behavior, and safe SSR/native submission.
+- Extend existing Playwright coverage with browser-intercepted endpoint responses for UI states and no-JavaScript/pre-hydration checks. Test actual endpoint guard paths separately in controlled request tests. Do not add a production-accessible mock or bypass switch, and never invoke live email from automated suites.
+- Run targeted checks while working, then the applicable full constitution gates once the connected feature is ready. Test exact limits and response shapes, not only helper presence. Build without real mail credentials, and verify server secrets are not reachable from client code using synthetic test values rather than printing local/deployment secrets.
+- Record unrun or blocked gates honestly; do not mark tasks complete on mock-only evidence for real provider/DNS/hosting verification. Existing deferred preview work and final UX sign-off remain open.
+
+### References checked for this proposal
+
+- Bundled Next.js forms guide and Route Handlers guide in `node_modules/next/dist/docs/`.
+- [Resend send-email API](https://resend.com/docs/api-reference/emails/send-email) and [24-hour idempotency behavior](https://resend.com/docs/dashboard/emails/idempotency-keys).
+- [Upstash Redis REST API](https://upstash.com/docs/redis/features/restapi), including the distinction between atomic scripts and non-atomic pipelines.
+- [Vercel request headers](https://vercel.com/docs/headers/request-headers), including platform address-header handling.
+
+## Previously approved preview plan
 
 ## Contact page and form revision (approved 2026-12-02)
 
