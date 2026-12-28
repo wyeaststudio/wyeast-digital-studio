@@ -12,6 +12,7 @@ import { GET as llmsTxt } from '../llms.txt/route';
 vi.mock('@/sanity/loaders/pages', () => ({ getHomePage: vi.fn(), getPage: vi.fn(), getPageSlugs: vi.fn() }));
 vi.mock('@/sanity/loaders/seo', () => ({ getSiteSeo: vi.fn(), getRoutableDocs: vi.fn() }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); } }));
+vi.mock('server-only', () => ({}));
 vi.mock('next/server', async (importOriginal) => ({
   ...await importOriginal<typeof import('next/server')>(),
   connection: vi.fn().mockResolvedValue(undefined),

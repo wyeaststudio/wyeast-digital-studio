@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
 import { withStega } from '@/test-utils/stega';
 import { ServiceDetail } from './service-detail';
+
+vi.mock('server-only', () => ({}));
 
 const richText = (text: string) => [{
   _key: 'paragraph',
