@@ -90,7 +90,7 @@ function getConfig(): ContactConfig {
     process.env.CONTACT_FORM_ENABLED !== 'true' ||
     !secret || !/^[a-f0-9]{64}$/i.test(secret) ||
     !resendKey || !/^re_[a-z0-9_-]+$/i.test(resendKey) ||
-    !redisToken || !/^[a-z0-9._-]+$/i.test(redisToken) ||
+    !redisToken || !/^[a-z0-9._~+\/-]+=*$/i.test(redisToken) ||
     !redisUrl || !allowedOrigins
   ) throw unavailable('configuration');
 
