@@ -111,6 +111,16 @@ function getConfig(): ContactConfig {
   return { origins, secret, resendKey, redisUrl, redisToken, namespace: `{contact:${environment}}`, vercel };
 }
 
+export function isContactDeliveryConfigured(): boolean {
+  try {
+    getConfig();
+    return true;
+  } catch (error) {
+    if (error instanceof ContactFailure) return false;
+    throw error;
+  }
+}
+
 function clientIdentity(request: Request, config: ContactConfig, origin: string): string {
   if (config.vercel) {
     const address = request.headers.get('x-vercel-forwarded-for')?.trim() ?? '';

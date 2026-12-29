@@ -8,6 +8,8 @@ import { faqPageForSections } from '@/lib/seo/json-ld';
 import { PageSections } from './page-sections';
 import type { PageSection } from './types';
 
+vi.mock('server-only', () => ({}));
+
 let fixtures: Awaited<ReturnType<typeof pageBuilderFixtures>>;
 beforeAll(async () => { fixtures = await pageBuilderFixtures(); });
 afterEach(() => vi.restoreAllMocks());

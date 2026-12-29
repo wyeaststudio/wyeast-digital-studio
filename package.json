@@ -14,7 +14,7 @@
     "typegen": "sanity schema extract && sanity typegen generate",
     "test:lh": "lhci autorun --config=lighthouserc.json && lhci autorun --config=lighthouserc.desktop.json",
     "ux:screens": "node scripts/ux-screens.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build && E2E_SKIP_BUILD=1 npm run test:e2e && npm run test:lh"
+    "check": "npm run lint && npm run typecheck && npm run test && CONTACT_FORM_ENABLED=true CONTACT_FORM_SECRET=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa RESEND_API_KEY=re_test_only UPSTASH_REDIS_REST_URL=https://contact-test.upstash.io UPSTASH_REDIS_REST_TOKEN=test_only_redis_token CONTACT_ALLOWED_ORIGINS=https://wyeast.studio npm run build && E2E_SKIP_BUILD=1 npm run test:e2e && npm run test:lh"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

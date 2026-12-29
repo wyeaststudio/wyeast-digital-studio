@@ -4,6 +4,14 @@ const isCI = !!process.env.CI;
 // Override with PORT when another local server already occupies 3000.
 const port = process.env.PORT ?? '3000';
 const baseURL = `http://localhost:${port}`;
+const contactTestEnvironment = {
+  CONTACT_FORM_ENABLED: 'true',
+  CONTACT_FORM_SECRET: 'a'.repeat(64),
+  RESEND_API_KEY: 're_test_only',
+  UPSTASH_REDIS_REST_URL: 'https://contact-test.upstash.io',
+  UPSTASH_REDIS_REST_TOKEN: 'test_only_redis_token',
+  CONTACT_ALLOWED_ORIGINS: 'https://wyeast.studio',
+};
 
 export default defineConfig({
   testDir: './e2e',
@@ -21,6 +29,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !isCI,
     timeout: 180000,
+    env: contactTestEnvironment,
   },
   projects: [
     {
