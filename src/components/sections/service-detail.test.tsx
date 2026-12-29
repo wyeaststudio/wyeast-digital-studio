@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { SERVICE_QUERY_RESULT } from '../../../sanity.types';
+import * as contactServer from '@/lib/contact-server';
 import { withStega } from '@/test-utils/stega';
 import { ServiceDetail } from './service-detail';
 
@@ -60,6 +61,18 @@ describe('ServiceDetail [SERVICES-R3, SERVICES-R4, SERVICES-R9, SERVICES-R12–R
     expect(screen.getByText('Scope and deliverables stay clear.')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Benefits of/ })).not.toBeInTheDocument();
     expect(container.querySelector('details')).not.toBeInTheDocument();
+  });
+
+  it('does not claim that inquiries stay unsent when delivery is enabled [CONTACT-R14]', () => {
+    const availability = vi.spyOn(contactServer, 'isContactDeliveryConfigured').mockReturnValue(true);
+    try {
+      render(<ServiceDetail service={service} />);
+      expect(screen.getByText('Share a few details about your project.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Send inquiry' })).toBeInTheDocument();
+      expect(screen.queryByText(/nothing is sent or saved/i)).not.toBeInTheDocument();
+    } finally {
+      availability.mockRestore();
+    }
   });
 
   it('omits incomplete draft FAQs while retaining complete ones [SERVICES-R3, SERVICES-R8]', () => {

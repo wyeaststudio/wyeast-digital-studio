@@ -74,7 +74,7 @@ export function ServiceDetail({ service }: { service: Service }) {
               Explore {service.title?.toLowerCase()} for your project
             </h2>
             <p className="max-w-prose text-base leading-7">
-              Use this development preview to check your project details. Nothing is sent or saved.
+              Share a few details about your project.
             </p>
           </div>
           <ContactFormContainer />

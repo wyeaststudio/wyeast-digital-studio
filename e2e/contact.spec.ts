@@ -124,6 +124,32 @@ test('the browser reuses retry identity after a mocked rate limit [CONTACT-R14]'
   expect(payloads[1]!.submittedAt).toBe(payloads[0]!.submittedAt);
 });
 
+test('a service form retains retry identity after whitespace-only edits [CONTACT-R14]', async ({ page }) => {
+  const payloads: Record<string, unknown>[] = [];
+  await page.route('**/api/contact', async (route) => {
+    payloads.push(JSON.parse(route.request().postData() ?? '{}') as Record<string, unknown>);
+    await route.fulfill({
+      status: payloads.length === 1 ? 503 : 200,
+      contentType: 'application/json',
+      body: JSON.stringify(payloads.length === 1
+        ? { status: 'error', code: 'email_service' }
+        : { status: 'accepted' }),
+    });
+  });
+  await page.goto('/services/accessibility');
+  const form = page.getByRole('form', { name: 'Contact form' });
+  await expect(page.getByText('Share a few details about your project.')).toBeVisible();
+  await expect(page.getByText(/nothing is sent or saved/i)).toHaveCount(0);
+  await fillValidForm(form);
+  await form.getByRole('button', { name: 'Send inquiry' }).click();
+  await expect(form.locator('p[role="alert"]')).toContainText('could not confirm');
+  await form.getByLabel('Name (required)').fill('Taylor ');
+  await form.getByRole('button', { name: 'Send inquiry' }).click();
+  await expect(page.getByText(acceptedMessage)).toBeVisible();
+  expect(payloads).toHaveLength(2);
+  expect(payloads[1]).toEqual(payloads[0]);
+});
+
 test('the form does not submit values with JavaScript disabled [CONTACT-R14, R15]', async ({ browser, baseURL }) => {
   if (!baseURL) throw new Error('Playwright baseURL is required');
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });

@@ -244,6 +244,27 @@ describe('Contact form [CONTACT-R2, R3, R4, R13–R16]', () => {
     expect(secondPayload.company).toBe('Acme Studio');
   });
 
+  it('keeps retry identity when edits leave normalized values unchanged [CONTACT-R14]', async () => {
+    enableDelivery();
+    fetchMock
+      .mockRejectedValueOnce(new TypeError('network unavailable'))
+      .mockResolvedValueOnce(Response.json({ status: 'accepted' }));
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    render(<ContactFormContainer />);
+    await fillValidForm(user);
+
+    await user.click(screen.getByRole('button', { name: 'Send inquiry' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Your details are still here; you can safely retry.');
+    const firstPayload = JSON.parse(String(fetchMock.mock.calls[0]![1]?.body)) as Record<string, unknown>;
+    await user.type(screen.getByLabelText('Name (required)'), ' ');
+
+    await user.click(screen.getByRole('button', { name: 'Send inquiry' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('does not confirm inbox delivery');
+    const secondPayload = JSON.parse(String(fetchMock.mock.calls[1]![1]?.body)) as Record<string, unknown>;
+    expect(secondPayload).toEqual(firstPayload);
+  });
+
   it('offers an explicit new inquiry after acceptance [CONTACT-R14]', async () => {
     enableDelivery();
     fetchMock.mockResolvedValue(Response.json({ status: 'accepted' }));
@@ -277,6 +298,10 @@ describe('Contact form [CONTACT-R2, R3, R4, R13–R16]', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'This attempt has expired. Check whether your earlier inquiry arrived before starting a new one.',
     );
+    await user.type(screen.getByLabelText('Name (required)'), ' ');
+    expect(screen.getByRole('alert')).toHaveTextContent('This attempt has expired.');
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole('button', { name: 'Prepare a new attempt' }));
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Your earlier attempt may have been accepted. Check whether it arrived before sending a new inquiry.',

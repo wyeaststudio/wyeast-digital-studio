@@ -104,9 +104,7 @@ export function ContactFormClient({ deliveryAvailable }: { deliveryAvailable: bo
   }
 
   function clearFieldError(field: ContactField) {
-    submissionIdentityRef.current = null;
-    setExpiredAttempt(false);
-    setStatus(null);
+    if (!expiredAttempt) setStatus(null);
     setErrors((current) => {
       if (!current[field]) return current;
       const next = { ...current };
@@ -135,7 +133,7 @@ export function ContactFormClient({ deliveryAvailable }: { deliveryAvailable: bo
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!deliveryAvailable || accepted || inFlightRef.current) return;
+    if (!deliveryAvailable || accepted || expiredAttempt || inFlightRef.current) return;
 
     const values = readCurrentValues();
     const nextErrors = validateContactForm(values);
